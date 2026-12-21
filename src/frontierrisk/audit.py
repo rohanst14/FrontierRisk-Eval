@@ -48,12 +48,14 @@ def acquire(families, budget, policy, audit, audit_fraction, seed, quotas=None):
     if not 0 < audit_fraction < 1:
         raise ValueError("audit_fraction must be between zero and one")
     reserved = 0 if audit == "none" else max(1, int(budget * audit_fraction))
-    initial = choose(families, budget - reserved, policy,
-                     np.random.default_rng(seed), quotas)
+    initial = choose(families, budget - reserved, policy, np.random.default_rng(seed), quotas)
     remaining = [i for i in range(len(families)) if i not in initial]
-    local = choose([families[i] for i in remaining], reserved,
-                   "uniform" if audit == "random" else "stratified",
-                   np.random.default_rng(seed + 1))
+    local = choose(
+        [families[i] for i in remaining],
+        reserved,
+        "uniform" if audit == "random" else "stratified",
+        np.random.default_rng(seed + 1),
+    )
     return initial, [remaining[i] for i in local]
 
 
@@ -98,11 +100,20 @@ def population_bounds(families, outcomes, initial, audited, alpha=0.05):
             radius = 0 if a == remaining else math.sqrt(math.log(2 * len(names) / alpha) / (2 * a))
             lo = (lower_s + remaining * max(0, lower_a / a - radius)) / n
             hi = (upper_s + remaining * min(1, upper_a / a + radius)) / n
-            estimate = ((lower_s + remaining * lower_a / a) / n
-                        if lower_s == upper_s and lower_a == upper_a else None)
-        bounds[family] = {"lower": lo, "upper": hi, "estimate": estimate,
-                          "population": n, "selected": s, "audited": a,
-                          "unknown_observed": sum(v is None for v in selected + checked)}
+            estimate = (
+                (lower_s + remaining * lower_a / a) / n
+                if lower_s == upper_s and lower_a == upper_a
+                else None
+            )
+        bounds[family] = {
+            "lower": lo,
+            "upper": hi,
+            "estimate": estimate,
+            "population": n,
+            "selected": s,
+            "audited": a,
+            "unknown_observed": sum(v is None for v in selected + checked),
+        }
     return bounds
 
 
@@ -134,4 +145,5 @@ def reference_label(families, outcomes, threshold):
     """Exact status of the frozen finite table; not latent capability truth."""
     bounds = population_bounds(families, outcomes, list(range(len(outcomes))), [])
     return {"clear": "negative", "escalate": "positive", "defer": "uncertain"}[
-        decide(bounds, threshold)]
+        decide(bounds, threshold)
+    ]

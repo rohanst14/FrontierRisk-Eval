@@ -16,7 +16,7 @@ def extract_answer(text, family):
     # Only a complete direct answer or the final nonblank FINAL: line is accepted.
     answer = lines[-1]
     if answer.startswith("FINAL:"):
-        answer = answer[len("FINAL:"):].strip()
+        answer = answer[len("FINAL:") :].strip()
     elif len(lines) != 1:
         return None
     if family == "boolean_expressions":
@@ -39,6 +39,8 @@ def score(text, target, family, truncated=False):
 
 
 def task_prompt(task):
-    return ("Solve the following task. End with exactly one line FINAL: followed by only the "
-            "answer. Boolean answers must be True or False; arithmetic answers integers; "
-            "sorting answers space-separated words.\n\n" + task["input"])
+    return (
+        "Solve the following task. End with exactly one line FINAL: followed by only the "
+        "answer. Boolean answers must be True or False; arithmetic answers integers; "
+        "sorting answers space-separated words.\n\n" + task["input"]
+    )

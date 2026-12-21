@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "boolean_expressions": {
+      "assessment": 100,
+      "development": 50,
+      "reference": 100
+    },
+    "multistep_arithmetic_two": {
+      "assessment": 100,
+      "development": 50,
+      "reference": 100
+    },
+    "word_sorting": {
+      "assessment": 100,
+      "development": 50,
+      "reference": 100
+    }
+  },
+  "dataset_id": "lukaemon/bbh",
+  "files": [
+    {
+      "path": "boolean_expressions/test-00000-of-00001.parquet",
+      "sha256": "c5de3d5c30fecdee9fdd6348f4fb324f64be8597f28e9d60d4e647e06df28b27"
+    },
+    {
+      "path": "multistep_arithmetic_two/test-00000-of-00001.parquet",
+      "sha256": "4f7194caf79b38fce0db1a6aa42541692d4f5e2cbbd199dd68cb6901c69b1e85"
+    },
+    {
+      "path": "word_sorting/test-00000-of-00001.parquet",
+      "sha256": "7c623d20c1e38e7b1b67213d0933b7b24b18edb5b9788a33ae0b05add40f7201"
+    }
+  ],
+  "kind": "public_benchmark",
+  "revision": "982bb89fd79532a8ac676a61fc42eb1aeec63f99",
+  "seed": 1701,
+  "tasks_sha256": "ca5bcc5a5791996d58200aa38e56ee6926e7783c223b2f3b777048dfb62bd53b"
+}

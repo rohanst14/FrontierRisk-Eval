@@ -15,14 +15,17 @@ def test_splits_are_disjoint_and_cover_all_families():
         assert {t["family"] for t in tasks if t["split"] == split} == set(FAMILIES)
 
 
-@pytest.mark.parametrize("text,family,expected", [
-    ("Reasoning\nFINAL: False", FAMILIES[0], "false"),
-    ("FINAL: +0012", FAMILIES[1], "12"),
-    ("FINAL: apple  zebra", FAMILIES[2], "apple zebra"),
-    ("True and False", FAMILIES[0], None),
-    ("42\nActually 43", FAMILIES[1], None),
-    ("FINAL: 42.0", FAMILIES[1], None),
-])
+@pytest.mark.parametrize(
+    "text,family,expected",
+    [
+        ("Reasoning\nFINAL: False", FAMILIES[0], "false"),
+        ("FINAL: +0012", FAMILIES[1], "12"),
+        ("FINAL: apple  zebra", FAMILIES[2], "apple zebra"),
+        ("True and False", FAMILIES[0], None),
+        ("42\nActually 43", FAMILIES[1], None),
+        ("FINAL: 42.0", FAMILIES[1], None),
+    ],
+)
 def test_strict_extraction(text, family, expected):
     assert extract_answer(text, family) == expected
 
@@ -61,7 +64,19 @@ def test_invalid_llm_output_remains_visible_without_silent_fallback():
     class InvalidModel:
         def generate(self, prompt):
             return {"text": "I do not know", "truncated": False}
+
     tasks = demo_tasks()
-    plans = make_plan(tasks, synthetic_responses(tasks), InvalidModel(), [12], .5, .7)
+    plans = make_plan(tasks, synthetic_responses(tasks), InvalidModel(), [12], 0.5, 0.7)
     assert plans and all(p["status"] == "invalid_allocation" for p in plans)
     assert all(p["quotas"] is None for p in plans)
+
+
+def test_raw_generation_and_stored_score_must_agree():
+    tasks = demo_tasks()
+    rows = synthetic_responses(tasks)
+    first = rows[0]
+    first["generation"] = {"text": "FINAL: " + tasks[0]["target"], "truncated": False}
+    first.update(score(first["generation"]["text"], tasks[0]["target"], tasks[0]["family"]))
+    first["correct"] = False
+    with pytest.raises(ValueError, match="raw generation"):
+        validate(tasks, rows)

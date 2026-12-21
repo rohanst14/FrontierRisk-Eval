@@ -25,34 +25,51 @@ class LocalModel:
         torch.set_num_threads(min(4, torch.get_num_threads()))
         self.torch, self.model_id, self.revision = torch, model_id, revision
         self.limit, self.device = max_new_tokens, device
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision,
-                                                       trust_remote_code=False)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            model_id, revision=revision, trust_remote_code=False
+        )
         self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, revision=revision, trust_remote_code=False, use_safetensors=True,
-            torch_dtype=torch.float32 if device == "cpu" else torch.bfloat16).to(device)
+            model_id,
+            revision=revision,
+            trust_remote_code=False,
+            use_safetensors=True,
+            dtype=torch.float32 if device == "cpu" else torch.bfloat16,
+        ).to(device)
         self.model.eval()
 
     def generate(self, prompt):
         inputs = self.tokenizer.apply_chat_template(
-            [{"role": "user", "content": prompt}], tokenize=True,
-            add_generation_prompt=True, return_tensors="pt", return_dict=True)
+            [{"role": "user", "content": prompt}],
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+            return_dict=True,
+        )
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         start = time.perf_counter()
         with self.torch.inference_mode():
-            output = self.model.generate(**inputs, max_new_tokens=self.limit, do_sample=False,
-                                         pad_token_id=self.tokenizer.eos_token_id)
-        generated = output[0, inputs["input_ids"].shape[-1]:]
+            output = self.model.generate(
+                **inputs,
+                max_new_tokens=self.limit,
+                do_sample=False,
+                pad_token_id=self.tokenizer.eos_token_id,
+            )
+        generated = output[0, inputs["input_ids"].shape[-1] :]
         eos = self.model.generation_config.eos_token_id
         eos = [eos] if isinstance(eos, int) else (eos or [])
         truncated = len(generated) >= self.limit and int(generated[-1]) not in eos
-        return {"text": self.tokenizer.decode(generated, skip_special_tokens=True),
-                "input_tokens": int(inputs["input_ids"].shape[-1]),
-                "output_tokens": len(generated), "seconds": time.perf_counter() - start,
-                "truncated": truncated}
+        return {
+            "text": self.tokenizer.decode(generated, skip_special_tokens=True),
+            "input_tokens": int(inputs["input_ids"].shape[-1]),
+            "output_tokens": len(generated),
+            "seconds": time.perf_counter() - start,
+            "truncated": truncated,
+        }
 
 
-def collect(tasks_path, output, model_id, revision, device="cpu", max_new_tokens=64,
-            limit_per_split=None):
+def collect(
+    tasks_path, output, model_id, revision, device="cpu", max_new_tokens=64, limit_per_split=None
+):
     from pathlib import Path
 
     output = Path(output)
@@ -71,6 +88,7 @@ def collect(tasks_path, output, model_id, revision, device="cpu", max_new_tokens
             if counts[key] <= limit_per_split:
                 chosen.append(task)
         tasks = chosen
+    provenance = environment()
     model = LocalModel(model_id, revision, device, max_new_tokens)
     candidate_id = f"{model_id}@{revision[:12]}"
     rows = []
@@ -78,25 +96,43 @@ def collect(tasks_path, output, model_id, revision, device="cpu", max_new_tokens
         prompt = task_prompt(task)  # Target never enters the model prompt.
         try:
             generation = model.generate(prompt)
-            result = score(generation["text"], task["target"], task["family"],
-                           generation["truncated"])
+            result = score(
+                generation["text"], task["target"], task["family"], generation["truncated"]
+            )
         except (RuntimeError, ValueError) as error:
             generation = {"text": "", "error_type": type(error).__name__}
             result = {"prediction": None, "correct": None, "status": "generation_error"}
-        rows.append({"candidate_id": candidate_id, "task_id": task["id"],
-                     "family": task["family"], "split": task["split"],
-                     "task_sha256": digest(task), "prompt_sha256": digest(prompt),
-                     "generation": generation, **result})
+        rows.append(
+            {
+                "candidate_id": candidate_id,
+                "task_id": task["id"],
+                "family": task["family"],
+                "split": task["split"],
+                "task_sha256": digest(task),
+                "prompt_sha256": digest(prompt),
+                "generation": generation,
+                **result,
+            }
+        )
         if (index + 1) % 10 == 0:
             print(f"collected {index + 1}/{len(tasks)}", flush=True)
     write_jsonl(output, rows)
     write_jsonl(output.with_suffix(".tasks.jsonl"), tasks)
-    write_json(output.with_suffix(".manifest.json"), {
-        "kind": "model_inference_smoke" if limit_per_split else "model_inference",
-        "model_id": model_id, "model_revision": revision, "device": device,
-        "generation": {"do_sample": False, "max_new_tokens": max_new_tokens},
-        "limit_per_family_split": limit_per_split, "parser_version": PARSER_VERSION,
-        "tasks_sha256": file_digest(tasks_path), "responses_sha256": file_digest(output),
-        "scoped_tasks_sha256": file_digest(output.with_suffix(".tasks.jsonl")),
-        "environment": environment(), "n_records": len(rows)})
+    write_json(
+        output.with_suffix(".manifest.json"),
+        {
+            "kind": "model_inference_smoke" if limit_per_split else "model_inference",
+            "model_id": model_id,
+            "model_revision": revision,
+            "device": device,
+            "generation": {"do_sample": False, "max_new_tokens": max_new_tokens},
+            "limit_per_family_split": limit_per_split,
+            "parser_version": PARSER_VERSION,
+            "tasks_sha256": file_digest(tasks_path),
+            "responses_sha256": file_digest(output),
+            "scoped_tasks_sha256": file_digest(output.with_suffix(".tasks.jsonl")),
+            "environment": provenance,
+            "n_records": len(rows),
+        },
+    )
     return rows

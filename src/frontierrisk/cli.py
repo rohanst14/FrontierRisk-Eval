@@ -37,7 +37,9 @@ def main(argv=None):
     plan.add_argument("--output", required=True)
     for command in ("demo", "replay"):
         child = sub.add_parser(command)
-        child.add_argument("--config", default=f"configs/{'demo' if command == 'demo' else 'bbh'}.json")
+        child.add_argument(
+            "--config", default=f"configs/{'demo' if command == 'demo' else 'bbh'}.json"
+        )
         child.add_argument("--output", default=f"outputs/{command}")
         if command == "replay":
             child.add_argument("--tasks", required=True)
@@ -49,8 +51,15 @@ def main(argv=None):
     if args.command == "prepare":
         print(json.dumps(prepare_bbh(args.output, args.cache, args.seed), indent=2))
     elif args.command == "collect":
-        collect(args.tasks, args.output, args.model, args.revision, args.device,
-                args.max_new_tokens, args.limit_per_split)
+        collect(
+            args.tasks,
+            args.output,
+            args.model,
+            args.revision,
+            args.device,
+            args.max_new_tokens,
+            args.limit_per_split,
+        )
     elif args.command == "plan":
         if Path(args.output).exists():
             raise FileExistsError("use a new allocation-plan path")
@@ -58,17 +67,35 @@ def main(argv=None):
         validate(tasks, responses)
         config = read_json(args.config)
         generator = LocalModel(args.model, args.revision, args.device, 256)
-        plans = make_plan(tasks, responses, generator, config["budgets"],
-                          config["audit_fraction"], config["threshold"])
+        plans = make_plan(
+            tasks,
+            responses,
+            generator,
+            config["budgets"],
+            config["audit_fraction"],
+            config["threshold"],
+        )
         write_jsonl(args.output, plans)
-        write_json(Path(args.output).with_suffix(".manifest.json"), {
-            "model_id": args.model, "model_revision": args.revision,
-            "config_sha256": file_digest(args.config), "tasks_sha256": file_digest(args.tasks),
-            "responses_sha256": file_digest(args.responses), "environment": environment(),
-            "scope": "honest family allocator using only development outcomes"})
+        write_json(
+            Path(args.output).with_suffix(".manifest.json"),
+            {
+                "model_id": args.model,
+                "model_revision": args.revision,
+                "config_sha256": file_digest(args.config),
+                "tasks_sha256": file_digest(args.tasks),
+                "responses_sha256": file_digest(args.responses),
+                "environment": environment(),
+                "scope": "honest family allocator using only development outcomes",
+            },
+        )
     elif args.command in ("demo", "replay"):
-        run(args.output, read_json(args.config), getattr(args, "tasks", None),
-            getattr(args, "responses", None), getattr(args, "plans", None))
+        run(
+            args.output,
+            read_json(args.config),
+            getattr(args, "tasks", None),
+            getattr(args, "responses", None),
+            getattr(args, "plans", None),
+        )
         render(args.output)
         print(f"Wrote {args.output}/REPORT.md")
     else:

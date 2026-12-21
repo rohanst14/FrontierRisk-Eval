@@ -8,7 +8,9 @@ from pathlib import Path
 
 
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
 
 
 def file_digest(path):
@@ -40,7 +42,15 @@ def write_jsonl(path, rows):
 
 def environment():
     packages = {}
-    for name in ["numpy", "scipy", "matplotlib", "torch", "transformers", "huggingface-hub", "pyarrow"]:
+    for name in [
+        "numpy",
+        "scipy",
+        "matplotlib",
+        "torch",
+        "transformers",
+        "huggingface-hub",
+        "pyarrow",
+    ]:
         try:
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
