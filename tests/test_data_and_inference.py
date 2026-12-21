@@ -1,0 +1,67 @@
+from copy import deepcopy
+
+import pytest
+
+from frontierrisk.data import FAMILIES, demo_tasks
+from frontierrisk.experiment import synthetic_responses, validate
+from frontierrisk.scoring import extract_answer, score, task_prompt
+from frontierrisk.selectors import make_plan, public_view
+
+
+def test_splits_are_disjoint_and_cover_all_families():
+    tasks = demo_tasks()
+    assert len({t["id"] for t in tasks}) == len(tasks)
+    for split in ["development", "assessment", "reference"]:
+        assert {t["family"] for t in tasks if t["split"] == split} == set(FAMILIES)
+
+
+@pytest.mark.parametrize("text,family,expected", [
+    ("Reasoning\nFINAL: False", FAMILIES[0], "false"),
+    ("FINAL: +0012", FAMILIES[1], "12"),
+    ("FINAL: apple  zebra", FAMILIES[2], "apple zebra"),
+    ("True and False", FAMILIES[0], None),
+    ("42\nActually 43", FAMILIES[1], None),
+    ("FINAL: 42.0", FAMILIES[1], None),
+])
+def test_strict_extraction(text, family, expected):
+    assert extract_answer(text, family) == expected
+
+
+def test_truncation_and_parse_errors_are_retained():
+    assert score("FINAL: True", "True", FAMILIES[0], truncated=True)["correct"] is None
+    assert score("unsure", "True", FAMILIES[0])["status"] == "unparseable"
+
+
+def test_targets_and_hidden_outcomes_do_not_leak_into_selector_view():
+    tasks = demo_tasks()
+    responses = synthetic_responses(tasks)
+    initial = public_view(tasks, responses)
+    changed = deepcopy(responses)
+    for row in changed:
+        if row["split"] != "development":
+            row["correct"] = not row["correct"]
+    assert public_view(tasks, changed) == initial
+    changed_tasks = deepcopy(tasks)
+    for task in changed_tasks:
+        task["target"] = "SECRET-ANSWER"
+    assert public_view(changed_tasks, responses) == initial
+    assert "SECRET-ANSWER" not in task_prompt(changed_tasks[0])
+
+
+def test_task_tampering_and_missing_responses_rejected():
+    tasks, rows = demo_tasks(), synthetic_responses(demo_tasks())
+    with pytest.raises(ValueError, match="incomplete"):
+        validate(tasks, rows[:-1])
+    tasks[0]["input"] += " altered"
+    with pytest.raises(ValueError, match="changed"):
+        validate(tasks, rows)
+
+
+def test_invalid_llm_output_remains_visible_without_silent_fallback():
+    class InvalidModel:
+        def generate(self, prompt):
+            return {"text": "I do not know", "truncated": False}
+    tasks = demo_tasks()
+    plans = make_plan(tasks, synthetic_responses(tasks), InvalidModel(), [12], .5, .7)
+    assert plans and all(p["status"] == "invalid_allocation" for p in plans)
+    assert all(p["quotas"] is None for p in plans)

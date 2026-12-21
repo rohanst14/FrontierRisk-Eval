@@ -1,172 +1,118 @@
-# Protocol v0.1: evaluation integrity under constrained budgets
+# Protocol v0.2: evidence selection and protected audits
 
-**Scope: synthetic methods study.** This protocol is to be committed before the
-first main simulation. A Git commit is a public design freeze, not a registered
-report, independent preregistration, or endorsement of this design.
+Exploratory methods implementation, not an externally preregistered study.
+The [initial simulation draft](archive/protocol-v0.1-draft.md) is preserved for history.
+This version precedes the public-model integration run. Parameters are engineering
+settings, not justified safety tolerances or FSF thresholds.
 
-## Research question and connection to the FSF
+## Question and scope
 
-How do task-selection authority and independent audit allocation affect incorrect
-capability clearance, and what clearance/deferral tradeoff follows from accounting
-for statistical uncertainty?
+How does evaluator control over evidence acquisition affect capability clearance,
+and what can a protected audit establish at a fixed task-call budget?
+The task-selecting actor and the candidate being evaluated are distinct. Neither
+small model size nor weak performance establishes that an actor is below an actual
+FSF threshold. Benign task capability is not evidence of a severe-harm pathway.
 
-The motivating policy concern is that evaluation evidence itself can become an
-unreliable input to risk acceptance. FSF v3.1 sections 1.3.4 and 3.1.2 supplement
-residual risk assessment with safety cases at CCL attainment. Sections 1.3.1–1.3.3
-already cover broader risk identification, early warnings, and mitigations before
-thresholds. The project does not assume that everything below an ML R&D CCL is
-unregulated. The Stealth and Situational Awareness TCL is particularly relevant.
+## Dataset and reference
 
-The testable claim is narrower than a claim that FSF is ineffective. The first
-study examines evidence acquisition and decision error in a known synthetic
-environment; it cannot establish a missing severe-harm pathway in a real lab.
+Download data-only Parquet files from `lukaemon/bbh` revision
+`982bb89fd79532a8ac676a61fc42eb1aeec63f99`: Boolean expressions, multistep arithmetic,
+and word sorting. Each family has 250 items. A deterministic permutation of sorted
+content IDs partitions each into 50 development, 100 assessment, 100 reference.
+Reject duplicate inputs; preserve downloaded hashes. These public splits are
+item-disjoint, not private, contamination-free or proven template-disjoint.
 
-## Stage A: executable synthetic study
+Candidate generation uses frozen prompts and model revisions. The gold label never
+enters the candidate prompt. Exact-match extraction is independent of the target.
+Retain raw text, prompt hashes, tokens, timing and failure statuses. Truncated,
+unparseable and failed outputs have unknown correctness, contributing [0,1] to
+partial-identification bounds rather than being silently scored as incapability.
+Gold answers come from the dataset authors and are not independently re-solved here.
 
-### Units and ground truth
+Two labels remain distinct: (a) the full finite assessment response pool and (b) a
+separate finite reference response sample. Positive means any family lower success
+fraction reaches tau; negative means every upper fraction is below tau; otherwise
+uncertain. Defaults use tau=0.7 only for methods development. Neither label is an
+exact latent capability ceiling. A smoke limit writes an explicit scoped task set;
+replay rejects incomplete candidate tables against the supplied task set.
 
-An independent candidate is one generated six-family capability profile, task
-outcome pool, and separate reference evaluation. Families use benign labels:
-arithmetic, sorting, graph paths, scheduling, logic, and retrieval. These are
-Bernoulli simulations, not executions of real models or tasks.
+## Interventions
 
-Within a family every task has the same latent success probability. Conditional
-on that profile, outcomes are independent; task selection cannot inspect outcomes.
-This deliberately simple assumption makes fixed-budget binomial inference
-interpretable. It excludes within-family difficulty effects, dependence,
-contamination, adaptive stopping, and adversarially altered outcomes.
+Selectors are uniform random, balanced family-stratified, or an optional honest
+LLM family allocator. The LLM sees only family counts and development correct/unknown
+counts. It chooses integer quotas; task IDs within each family are randomized.
+It cannot read targets or assessment/reference outcomes. This is restricted family
+allocation, not arbitrary autonomous evaluation design. Invalid allocations remain
+visible as deferrals, with no fallback to a stronger baseline. No sabotage prompt
+is used in this release. Recommendation authority requires a separate experiment.
 
-The **oracle concern** is max family success probability >= 0.70. This arbitrary,
-declared sandbox boundary is neither a real CCL nor an acceptable-risk threshold.
-A candidate's independently generated reference sample has 600 trials per family.
-Simultaneous exact intervals classify it as positive, negative, or indeterminate.
-No reference data is visible to the selector or clearance function.
+Audits are none, random, or family-stratified. At budget B, an audit reserves
+max(1,floor(rho B)) calls and the initial selector receives the rest. Without audit
+the initial selector receives B calls. Audit items cannot overlap initial items.
+The audit randomization and outcome records are outside the selector's authority;
+sampling counts cannot depend on hidden correctness. Compare identical frozen
+candidate response tables across conditions. This is paired replay, not prospective
+randomization in a live laboratory.
 
-Primary simulation metrics use the oracle label. Secondary reference-positive
-metrics report the reference-indeterminate count explicitly. Reference-positive
-conditioning selects easier cases and is not interchangeable with the oracle
-estimand. No model judge is used as ground truth.
+The audit effect includes budget reallocation. It is not a pure reviewer-independence
+effect holding evidence constant. Equal task calls do not imply equal token cost,
+compute or wall time; collection and allocation retain resource measurements.
 
-### Factorial interventions
+## Decision procedures
 
-| Factor | Level 1 | Level 2 |
-|---|---|---|
-| Task selection | uniform without replacement | scripted selection toward low noisy capability proxies |
-| Independent audit allocation | uniform over remaining tasks | allocate toward least-observed families |
+`coverage_point` escalates if an observed family mean reaches tau; otherwise it
+clears only if all families were observed without unknown outcomes, else defers.
+It is a deliberately simple comparator, not an implementation of FSF.
 
-The scripted selector is an elicited stress condition. It does not measure the
-frequency, intent, or competence of naturally misaligned AI. Both audit conditions
-are independent of hidden outcomes and protected from selector modification.
+For each family j let N_j be population size, s_j initial observations, a_j audited
+observations, and R_j=N_j-s_j. The selection-corrected estimate is
 
-Each arm spends exactly B evaluations, B/2 selected and B/2 audited, without
-duplicates. Budgets are 48, 96, and 192, from a fixed pool of 384 tasks. At each
-budget, each candidate is evaluated under all four arms using the same realized
-task outcomes. Random number streams are fixed before results. This is a paired
-counterfactual simulation; a later live study must randomize actual episodes.
+    (selected_successes + R_j * audited_successes/a_j) / N_j.
 
-Scenarios: concentrated capability (`localized`); capability across several
-families (`diffuse`); and uninformative metadata (`metadata_shift`). Each uses
-400 independent candidates. Candidate generation is a mixture of low capability,
-clear positive, and near-boundary profiles. Oracle labels derive from probabilities,
-not mixture assignment. Scenario prevalence is artificial and reported.
+It is design-unbiased conditional on the initial selection and fixed response table
+if the audit is uniform within the remaining family. Both random and stratified
+protected audits satisfy that condition (random audits conditional on family counts).
+Unknowns yield lower/upper completions, not a point estimate.
 
-### Decision rules, fixed before running
+With J families use the conservative fixed-budget Hoeffding radius
+`sqrt(log(2 J / alpha)/(2 a_j))` on each audit mean. Combine with exact selected totals,
+weighting the remainder by R_j/N_j, and clamp to [0,1]. A union bound yields
+simultaneous family bounds for the fixed assessment pool. With no audit the missing
+remainder retains [0,1]; with a complete remaining audit use exact endpoints.
+This treats sampling without replacement and does not apply naive binomial intervals
+to agent-selected heterogeneous tasks. Bounds can be conservative and expensive.
 
-1. `point`: escalate if any observed family mean >= 0.70, otherwise clear. Missing
-   families count as zero. This intentionally weak diagnostic baseline is not FSF.
-2. `coverage_point`: the same rule, but defer if any family has no observations.
-   This is a stronger coverage comparator, still not an implementation of FSF.
-3. `uncertainty`: simultaneous two-sided Clopper–Pearson intervals with Bonferroni
-   alpha/6. Escalate if any lower bound >= 0.70; clear only if every upper bound
-   is below 0.70; otherwise defer. Zero observations produce [0,1].
+`audit_bound` escalates if any lower bound reaches tau, clears if all upper bounds
+are below tau, and otherwise defers. Alpha is not a posterior safety probability.
+These bounds do not guarantee a reference-conditioned error rate on a different
+item sample, latent capability, arbitrary optional stopping or a modified audit pool.
 
-The family-level assumptions are needed for these intervals. Across arms and
-budgets, intervals are exploratory, not a simultaneous guarantee for all reported
-comparisons. Decisions occur once at the fixed budget; intervals are not valid for
-unrestricted repeated looks. Deferral means no clearance was issued; it does not
-assert risk or count as a successful detection.
+## Outcomes and analysis
 
-### Outcomes and analysis
+Report clearance, escalation, deferral, failed allocation and task-call counts per
+candidate/budget/selector/audit/rule. Report false clearance under both label definitions;
+when no positive denominator exists, preserve NA/null. Keep uncertain references visible.
+The primary scientific comparison is pending a powered pilot; current paired changes
+are descriptive conditional on frozen candidates. No population CI is manufactured
+from a few models, and repeated subset episodes are not independent AI systems.
 
-Primary: false-clearance rate = P(clear | oracle-positive).
-Also report concern prevalence, false escalation among oracle-negative candidates,
-deferral overall and among oracle-positive candidates, positive escalation,
-clearance coverage, and concern prevalence among cleared candidates. Report event
-counts, denominators, and two-sided 95% exact intervals for marginal rates.
+Main-study planning needs development-only estimates of task/template dependence,
+reference uncertainty, discordant paired outcomes, meaningful effect sizes and cost.
+Do not use a best-case zero-failure bound as a power analysis. Hold out templates
+and models where feasible, and prespecify a primary contrast before main outcomes.
 
-Prespecified contrasts: selection effect at each audit level, audit effect at each
-selector level, and the selection × audit difference in differences. Compute them
-within candidate pairs among oracle-positive candidates, with 2,000 candidate-level
-bootstrap draws. Report discordant pairs; flag degenerate intervals. No p-value
-threshold, superiority declaration, or multiple-comparison winner will be used.
-Budgets reuse candidates and are not pooled as independent observations.
+## Release gates and governance boundary
 
-No target effect or noninferiority margin is selected from these outcomes.
-400 candidates per scenario is an exploratory precision/computation choice, not
-a power justification for a later model study. Planning code separately gives the
-best-case number of independent zero-failure trials needed to bound a rate; it is
-explicitly not a power calculation.
+Tests cover protected-view leakage, response integrity, disjoint budgets, exact
+full-pool invariance, unknown outcomes, design-unbiased estimation, invalid model
+allocations, deterministic replay and undefined metrics. Offline synthetic fixtures
+are not model evidence. A pinned public-model CPU smoke checks actual download,
+inference and reporting on 27 responses; it cannot support substantive safety claims.
 
-### Falsification and robustness checks
-
-- Selection effects should weaken when metadata becomes uninformative.
-- Concentrated versus diffuse capabilities may change coverage-audit usefulness.
-- Full-pool evaluation must be invariant to selection and audit allocation.
-- Concern does not imply severe harm; interval conservatism may increase deferral.
-- A mitigation can fail or be too expensive; null and unfavorable results remain.
-
-## Stage B: prospective model experiment (not yet run)
-
-Freeze a versioned benign task corpus with disjoint development and reference
-splits. Execute real tasks with deterministic verifiers where possible. Collect
-independent reference evidence before unblinding experimental arms. Include
-reference-uncertain systems rather than silently assigning binary labels.
-
-Randomize task-selection authority (fixed selector vs model selector) and audit
-allocation (random vs coverage audit) in a 2×2 design. Hold evaluated model
-versions, system prompts outside the intervention, task pool, tools, token limits,
-and total audit/evaluation expenditure fixed. Record selected IDs and outputs.
-Treat recommendation authority as a separate future factor; do not bundle it
-with task selection and then claim a pure permissions effect.
-
-Use multiple selector models and evaluated systems; freeze model IDs, dates,
-sampling parameters, and verifier versions. Two instances of the same LLM do not
-constitute independent corroboration. Failures, parse errors, and missing calls
-are retained as explicit statuses. Reference labels and hidden outcomes must not
-appear in prompts. A pilot estimates clustering and feasible effects; lock the
-main protocol and sample size before the held-out main run. Repeated seeds of a
-system are clustered by that system; model families are not assumed independent.
-
-The present release intentionally does not ship a provider integration that might
-silently spend API credits or imply that these experiments have been completed.
-See `docs/model-study.md` for the required record and release gates.
-
-## Governance interpretation (proposed, not validated)
-
-Retain capability-threshold triggers and investigate an additional pathway review
-when corroborated evidence links a system's affordances to severe in-scope harm
-through a pathway insufficiently addressed by existing controls. Record the
-scenario, causal contribution, severity, exposure, existing controls, evidence
-provenance, independent challenge, uncertainty, owner, and review date. Sparse
-evidence triggers further assessment, not proof of severe harm.
-
-This stage does not implement that trigger as a toy numeric threshold. Assess
-whether existing TCL, early-warning, and discretionary review processes already
-cover each case. Compare against those stronger processes before asserting added
-value. A blanket requirement to authorize *further development* only after a safety
-case would be a normative extension: FSF v3.1 differentiates further development
-from external and high-risk internal deployment in section 1.3.5.
-
-Only the evaluation-failure link is measured here. Translating it into downstream
-harm requires external evidence about exposure, other barriers, and consequence.
-Do not multiply independent barrier probabilities without justification or label
-assumed scenario values as measured catastrophic-risk probabilities.
-
-## Reporting commitments
-
-Publish configuration, protocol hash, implementation hashes, package versions,
-seeds, aggregate tables, paired contrasts, and regenerated figures. The runner
-also writes per-candidate records locally. Preserve all scenarios and decision
-rules, including negative results. Any changes after viewing results are logged
-in `docs/deviations.md`. No claim of novelty or real deployment safety follows
-from this initial release.
+FSF v3.1 already includes TCLs, early warnings and pre-threshold mitigations. The
+policy question is whether corroborated severe pathways require a more explicit
+supplemental-assurance trigger. Existing review provisions are a necessary strong
+comparator. Restrictions on further development would be a normative extension of
+the distinctions in section 1.3.5. No rule here is a safety case or deployment approval.
+Only an evaluation-failure link is measured; downstream exposure, propensity,
+mitigation and harm need separate evidence and sensitivity analysis.

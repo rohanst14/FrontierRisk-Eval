@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env*
+build/
+dist/
+tmp/
+results/*/episodes.csv.gz
+data/cache/
+data/prepared/
+outputs/
+.ruff_cache/
+.pytest_cache/
