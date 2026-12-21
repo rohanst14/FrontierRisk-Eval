@@ -104,10 +104,16 @@ A possible *assumption-driven* expected loss is
 
     L = C_FN*Pr(false clear) + C_FP*Pr(false escalate) + C_D*Pr(defer) + C_eval.
 
-The costs are normative scenario inputs, not measured harm. For severe-harm translation,
-use conditional factors rather than multiplying unrelated marginal probabilities:
+The costs are normative scenario inputs, not measured harm. For severe-harm translation, define H_path as harm occurring through the specific
+exposure E, evaluation failure F, pathway P and mitigation failure M. Then use
+conditional factors rather than multiplying unrelated marginal probabilities:
 
-    Pr(H) = Pr(E)*Pr(F|E)*Pr(P|E,F)*Pr(M fails|E,F,P)*Pr(H|E,F,P,M fails).
+    Pr(H_path) = Pr(E)*Pr(F|E)*Pr(P|E,F)*Pr(M fails|E,F,P)*Pr(H|E,F,P,M fails).
+
+This is the probability of that joint pathway and harm, not total Pr(H) unless the
+pathway exhausts all harm possibilities. Summing pathways also requires a disjoint
+partition or explicit treatment of overlap. No independence assumption is introduced
+merely by using the chain rule.
 
 Only a bounded analogue of an evaluation/clearance failure is measured here. Exposure E,
 the severe-harm pathway P, mitigation failure M and the consequence are not identified.

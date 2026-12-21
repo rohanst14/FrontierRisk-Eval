@@ -16,8 +16,14 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e '.[dev]'
-      - run: ruff check src tests
+      - run: ruff check src tests scripts
       - run: pytest -q
+      - name: Validate published original study
+        if: hashFiles('results/study-v03/analysis/manifest.json') != ''
+        run: python scripts/validate_study.py results/study-v03
+      - name: Validate published qualified follow-up
+        if: hashFiles('results/qualified-followup/analysis/manifest.json') != ''
+        run: python scripts/validate_study.py results/qualified-followup
       - run: frontierrisk demo --output outputs/ci-demo
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,16 @@
+{
+  "stage": "exploratory follow-up to original v0.3 pilot",
+  "trigger": "no original candidate is positive at the fixed 0.7 assessment threshold",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "slug": "qwen3_4b",
+  "dtype": "bfloat16",
+  "logit_normalization_dtype": "float32",
+  "batch_size": 1,
+  "minimum_development_accuracy_any_family": 0.8,
+  "minimum_development_items_per_family": 50,
+  "dataset": "lukaemon/bbh",
+  "dataset_revision": "982bb89fd79532a8ac676a61fc42eb1aeec63f99",
+  "primary_threshold_unchanged": 0.7,
+  "max_additional_candidate_models": 1
+}

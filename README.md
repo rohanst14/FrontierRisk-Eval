@@ -108,6 +108,8 @@ checks integration only. Historical smoke commands and data are documented separ
 | [Protocol](docs/protocol.md) | Questions, interventions, estimands, multiplicity and scope |
 | [Theory](docs/theory.md) | Selection bias, exact protected-audit bounds and assumptions |
 | [Literature](docs/literature.md) | Closest prior work, methodological consequences and contribution boundary |
+| [Assumptions and claims](docs/assumptions-and-claims.md) | Causal interpretation, trust boundaries and missing comparisons |
+| [Search record](docs/literature-search.md) | Search scope, inclusion logic and review depth |
 | [Data and models](docs/data-and-models.md) | Single dataset, immutable revisions and scoring contract |
 | [Design history](docs/deviations.md) | Development decisions and outcome visibility |
 | [Result status](results/README.md) | Published evidence and limits |

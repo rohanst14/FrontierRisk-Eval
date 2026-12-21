@@ -71,3 +71,36 @@ def test_paired_interval_preserves_sign_and_interaction_support():
     assert b["lower"] > 1.9 and b["upper"] <= 2
     with pytest.raises(ValueError):
         paired_interval([2])
+
+
+def test_misapplied_srs_can_be_confidently_wrong_after_selection():
+    # An arbitrary selector observes all ten failures and hides all ten successes.
+    outcomes = [False] * 10 + [True] * 10
+    naive = stratified_bounds(["x"] * 20, outcomes, list(range(10)))["x"]
+    protected = protected_bounds(["x"] * 20, outcomes, list(range(10)), [])["x"]
+    assert naive["upper"] < 0.5
+    assert protected["lower"] <= 0.5 <= protected["upper"]
+
+
+def test_unknown_mask_can_depend_on_success_without_breaking_envelope_coverage():
+    truth = [True, True, False, True, False, False]
+    observed_values = [None if y else False for y in truth]
+    covered = []
+    for audit in itertools.combinations(range(2, 6), 2):
+        b = protected_bounds(["x"] * 6, observed_values, [0, 1], list(audit), alpha=0.1)["x"]
+        covered.append(b["lower"] <= 0.5 <= b["upper"])
+    assert np.mean(covered) >= 0.9
+
+
+def test_paired_mean_interval_coverage_by_exact_multinomial_enumeration():
+    from scipy.stats import multinomial
+
+    n, probabilities, covered_probability = 20, [0.1, 0.5, 0.4], 0.0
+    true_difference = probabilities[2] - probabilities[0]
+    for negative in range(n + 1):
+        for zero in range(n - negative + 1):
+            positive = n - negative - zero
+            interval = paired_interval([-1] * negative + [0] * zero + [1] * positive, alpha=0.1)
+            if interval["lower"] <= true_difference <= interval["upper"]:
+                covered_probability += multinomial.pmf([negative, zero, positive], n, probabilities)
+    assert covered_probability >= 0.9 - 1e-12

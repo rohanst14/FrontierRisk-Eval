@@ -115,3 +115,29 @@ exists, is inadequately covered, or warrants a specific development/deployment r
 A framework-neutral assurance proposal would need independently corroborated evidence,
 material contribution and scope criteria, reviewer independence, residual-risk standards
 and explicit decision authority. These remain design requirements, not experimental findings.
+
+## Risk control and selective decisions: additional connections
+
+[Selective Classification for Deep Neural Networks](https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html)
+(Geifman & El-Yaniv, 2017) studies classification with rejection and risk/coverage tradeoffs.
+Deferral is therefore not a novel safety mechanism. This project reports error, deferral
+and cost jointly, rather than making an always-defer policy appear successful.
+
+[Conformal Risk Control](https://arxiv.org/abs/2208.02814) extends conformal ideas to
+monotone losses. It is relevant to evidence sufficiency, but its assumptions cannot
+simply be assumed for actor-selected evidence. This project uses a finite-population
+randomization argument and a fixed horizon; it does not claim conformal validity for
+an adaptively selected or adversarial sample.
+
+[Stark (2008), Conservative Statistical Post-Election Audits](https://arxiv.org/abs/0807.4005)
+provides an important precedent for random audit evidence supporting an outcome decision
+with a stated error limit. The present application has a different target and threat
+model. It is not a novel invention of risk-limited auditing, and its fixed-horizon
+intervals do not reproduce a sequential election-audit protocol.
+
+[Horvitz & Thompson (1952)](https://doi.org/10.1080/01621459.1952.10483446) establishes
+that known unequal-probability sampling can support design-based estimation. A biased
+sample is not automatically unusable. The protected-audit method does not trust an
+actor-reported propensity model, but this robust choice can cost information. A trusted
+known-design baseline is not implemented, so necessity or efficiency optimality of
+protected audits is not established. See [assumptions and claims](assumptions-and-claims.md).
