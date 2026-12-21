@@ -23,7 +23,10 @@ def test_development_gate_never_reads_held_out_tests_on_failure(tmp_path):
                 {
                     "prediction": labels[0],
                     "prompt_sha256": digest(prompts[0]),
-                    "choice_log_probabilities": {labels[0]: -0.1, labels[1]: -2.0},
+                    "choice_log_probabilities": {
+                        labels[0]: -0.2231435513142097,
+                        labels[1]: -1.6094379124341003,
+                    },
                 }
             ]
 

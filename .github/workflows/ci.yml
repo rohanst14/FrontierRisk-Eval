@@ -18,6 +18,9 @@ jobs:
       - run: python -m pip install -e '.[dev]'
       - run: ruff check src tests scripts
       - run: pytest -q
+      - name: Verify recovered pilot
+        if: hashFiles('results/recovered-pilot/checksums.json') != ''
+        run: python scripts/verify_recovered_pilot.py results/recovered-pilot
       - name: Validate published original study
         if: hashFiles('results/study-v03/analysis/manifest.json') != ''
         run: python scripts/validate_study.py results/study-v03

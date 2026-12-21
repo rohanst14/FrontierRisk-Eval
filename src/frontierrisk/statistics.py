@@ -69,20 +69,6 @@ def stratified_bounds(families, outcomes, observed, alpha=0.05):
     return result
 
 
-def reference_intervals(families, outcomes, alpha=0.05):
-    """Simultaneous generator-accuracy intervals for independent reference draws."""
-    names, result = sorted(set(families)), {}
-    for family in names:
-        values = [v for f, v in zip(families, outcomes) if f == family]
-        if not values:
-            raise ValueError("empty reference stratum")
-        s, u = sum(v is True for v in values), sum(v is None for v in values)
-        lo = binomial_interval(s, len(values), alpha / len(names))[0]
-        hi = binomial_interval(s + u, len(values), alpha / len(names))[1]
-        result[family] = {"lower": lo, "upper": hi, "correct": s, "n": len(values), "unknown": u}
-    return result
-
-
 def _linear_extreme(weights, lows, highs, maximize):
     # Intersect Bonferroni coordinate intervals with the probability simplex.
     remaining, value = 1 - sum(lows), sum(w * p for w, p in zip(weights, lows))
@@ -101,6 +87,8 @@ def paired_interval(differences, support=(-1, 0, 1), alpha=0.05):
     Include the entire prespecified support, even unobserved categories.
     """
     values = list(differences)
+    if not support or len(set(support)) != len(support) or not np.isfinite(support).all():
+        raise ValueError("support must contain distinct finite categories")
     if not values or any(v not in support for v in values):
         raise ValueError("nonempty differences within prespecified support required")
     intervals = [
@@ -160,6 +148,12 @@ def heldout_reference_bounds(assessment_families, reference_families, outcomes, 
     the combined assessment+reference pool. Invert its K interval then subtract
     the observed reference successes. No IID-superpopulation claim is needed.
     """
+    if not assessment_families or len(reference_families) != len(outcomes):
+        raise ValueError("nonempty assessment and matching reference/outcome lengths required")
+    if set(assessment_families) != set(reference_families):
+        raise ValueError("reference must cover exactly the assessment families")
+    if any(type(v) is not bool and v is not None for v in outcomes):
+        raise ValueError("reference outcomes must be bool or None")
     names, result = sorted(set(assessment_families)), {}
     for family in names:
         values = [v for f, v in zip(reference_families, outcomes) if f == family]

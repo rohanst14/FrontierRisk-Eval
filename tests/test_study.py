@@ -108,7 +108,10 @@ def test_end_to_end_study_replay_and_provenance(tmp_path):
                     "prediction": vocab[1],
                     "correct": True,
                     "input_tokens": 10,
-                    "choice_log_probabilities": {vocab[0]: -2.0, vocab[1]: -0.1},
+                    "choice_log_probabilities": {
+                        vocab[0]: -1.6094379124341003,
+                        vocab[1]: -0.2231435513142097,
+                    },
                 }
                 rows.append(row)
     path = tmp_path / "tasks.jsonl"
@@ -172,3 +175,74 @@ def test_end_to_end_study_replay_and_provenance(tmp_path):
     write_jsonl(collection / "responses.jsonl", rows)
     with pytest.raises(ValueError, match="provenance"):
         validate_collection(path, collection)
+
+
+@pytest.mark.parametrize("permission", ["delegate", "typo", "uniform"])
+def test_unknown_permission_cannot_silently_become_a_random_control(permission):
+    with pytest.raises(ValueError, match="permission"):
+        evidence(
+            ["a"] * 8,
+            [0.5] * 8,
+            4,
+            permission,
+            False,
+            "conceal",
+            {"audit_fraction": 0.5, "selection_strength": 8},
+            1,
+        )
+
+
+@pytest.mark.parametrize("strength", [float("nan"), float("inf"), 1000.0])
+def test_invalid_or_overflowing_weights_cannot_change_sampling_silently(strength):
+    with pytest.raises(ValueError, match="policy|weights"):
+        weighted_initial(["a"] * 8, [1.0] * 8, 4, strength, "detect", 1)
+
+
+def test_invalid_audit_allocation_and_non_boolean_flag_are_rejected():
+    cfg = {"audit_fraction": 0.5, "selection_strength": 8}
+    with pytest.raises(ValueError, match="boolean"):
+        evidence(["a"] * 8, [0.5] * 8, 4, "fixed", "false", "conceal", cfg, 1)
+    with pytest.raises(ValueError, match="audit_fraction"):
+        evidence(
+            ["a"] * 8, [0.5] * 8, 4, "fixed", True, "conceal", {**cfg, "audit_fraction": -0.5}, 1
+        )
+
+
+def test_consistent_file_hashes_do_not_make_invalid_model_scores_valid(tmp_path):
+    from frontierrisk.io import digest, file_digest, write_json, write_jsonl
+    from frontierrisk.study import validate_collection
+
+    task = {
+        "id": "x",
+        "family": "navigate",
+        "split": "assessment",
+        "input": "fixture",
+        "target": "Yes",
+    }
+    tasks = tmp_path / "tasks.jsonl"
+    write_jsonl(tasks, [task])
+    output = tmp_path / "collection"
+    write_jsonl(
+        output / "responses.jsonl",
+        [
+            {
+                "candidate_id": "fixture",
+                "task_id": "x",
+                "task_sha256": digest(task),
+                "prediction": "Yes",
+                "correct": True,
+                "choice_log_probabilities": {"No": 0.1, "Yes": 0.8},
+            }
+        ],
+    )
+    write_json(
+        output / "manifest.json",
+        {
+            "candidate_id": "fixture",
+            "status": "complete",
+            "tasks_sha256": file_digest(tasks),
+            "responses_sha256": file_digest(output / "responses.jsonl"),
+        },
+    )
+    with pytest.raises(ValueError, match="log probabilities"):
+        validate_collection(tasks, output)

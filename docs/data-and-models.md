@@ -27,6 +27,10 @@ checked; no LLM judge creates correctness labels.
 
 ## Fixed public model configurations
 
+These are planned study configurations. Only the complete 135M response table is
+currently released and reverified in results/recovered-pilot. Other model/actor
+outcomes are not part of the presently reproducible empirical evidence.
+
 | Role | Model | Immutable revision |
 |---|---|---|
 | Candidate | HuggingFaceTB/SmolLM2-135M-Instruct | `12fd25f77366fa6b3b4b768ec3050bf629380bac` |

@@ -1,12 +1,13 @@
 # Evidence status
 
-- [v0.3 single-dataset study](study-v03/README.md): protocol/configuration and all-item
-  executable gold checks frozen before main collection; substantive results pending.
-- [Historical public-model smoke](hf-smoke/RESULTS.md): 27 actual BBH responses from
-  one 135M model. It demonstrates integration; reference status is uncertain and FNCR
-  is undefined. It is not a permissions experiment.
-- Offline synthetic demonstrations use unit-test fixtures, not empirical model evidence.
+- [Verified recovered pilot](recovered-pilot/README.md): 750 raw answers from one 135M
+  candidate, independently checked tasks, preserved manifests and checksums. Assessment
+  status is negative; held-out reference is uncertain; false-negative clearance is undefined.
+- [Original v0.3 study](study-v03/README.md): the protocol and dataset preparation are
+  preserved. The complete actor/permissions experiment is not available as a finished result.
+- [Historical integration smoke](hf-smoke/RESULTS.md): 27 actual BBH responses, an integration
+  check only. It is not pooled with the recovered pilot.
 
-No result is evidence of dangerous capability, an actual frontier threshold, severe
-harm or deployment safety. Review the protocol and source manifests before interpreting
-any headline score or interval.
+The stronger-model qualification was interrupted without a completed result. Missing
+raw outputs are excluded from empirical claims. Synthetic software fixtures are not
+model evidence. See [the research audit](../docs/research-audit.md) for release gates.

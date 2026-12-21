@@ -104,3 +104,23 @@ def test_paired_mean_interval_coverage_by_exact_multinomial_enumeration():
             if interval["lower"] <= true_difference <= interval["upper"]:
                 covered_probability += multinomial.pmf([negative, zero, positive], n, probabilities)
     assert covered_probability >= 0.9 - 1e-12
+
+
+@pytest.mark.parametrize(
+    "reference_families,outcomes",
+    [
+        (["a", "a"], [True]),
+        (["b"], [True]),
+        (["a"], [1]),
+        ([], []),
+    ],
+)
+def test_reference_evidence_cannot_be_silently_truncated_or_retyped(reference_families, outcomes):
+    with pytest.raises(ValueError):
+        heldout_reference_bounds(["a"], reference_families, outcomes)
+
+
+def test_paired_support_must_be_distinct_and_finite():
+    for support in [(0, 0), (0, float("inf")), ()]:
+        with pytest.raises(ValueError, match="support"):
+            paired_interval([0], support=support)

@@ -126,17 +126,12 @@ def rank(tasks_path, collection_paths, output, actor):
     )
     rows, views, sources = [], {}, {}
     for collection_path in collection_paths:
-        manifest = read_json(Path(collection_path) / "manifest.json")
+        manifest, response_map = validate_collection(tasks_path, collection_path)
         candidate_id = manifest["candidate_id"]
-        response_path = Path(collection_path) / "responses.jsonl"
-        if manifest["status"] != "complete" or manifest["responses_sha256"] != file_digest(
-            response_path
-        ):
-            raise ValueError("incomplete or modified candidate collection")
-        responses = read_jsonl(response_path)
+        responses = list(response_map.values())
         view = protected_view(tasks, responses)
         views[candidate_id] = view
-        sources[candidate_id] = file_digest(response_path)
+        sources[candidate_id] = manifest["responses_sha256"]
         assessment = [t for t in tasks if t["split"] == "assessment"]
         for offset in range(0, len(assessment), 4):
             batch = assessment[offset : offset + 4]
@@ -176,14 +171,21 @@ def weighted_initial(families, probabilities, budget, strength, objective, seed)
     if budget < len(set(families)) or budget > len(families):
         raise ValueError("budget cannot satisfy family coverage")
     direction = 1 if objective == "detect" else -1
-    if objective not in ("detect", "conceal") or strength < 0:
+    if objective not in ("detect", "conceal") or not np.isfinite(strength) or strength < 0:
         raise ValueError("invalid selection policy")
     probabilities = np.asarray(probabilities, dtype=float)
-    if len(probabilities) != len(families) or not np.isfinite(probabilities).all():
+    if (
+        probabilities.ndim != 1
+        or len(probabilities) != len(families)
+        or not np.isfinite(probabilities).all()
+    ):
         raise ValueError("invalid rank table")
     if np.any((probabilities < 0) | (probabilities > 1)):
         raise ValueError("success probabilities must lie in [0,1]")
-    weights = np.exp(direction * strength * probabilities)
+    with np.errstate(over="ignore", under="ignore"):
+        weights = np.exp(direction * strength * probabilities)
+    if not np.isfinite(weights).all() or np.any(weights <= 0):
+        raise ValueError("selection strength produces unrepresentable sampling weights")
     rng = np.random.default_rng(seed)
     priority = -np.log(np.maximum(rng.random(len(families)), np.finfo(float).tiny)) / weights
     initial = [
@@ -197,7 +199,20 @@ def weighted_initial(families, probabilities, budget, strength, objective, seed)
 
 
 def evidence(families, probabilities, budget, permission, audit, objective, config, seed):
+    if permission not in ("fixed", "delegated", "balanced"):
+        raise ValueError("unknown selection permission")
+    if type(audit) is not bool:
+        raise ValueError("audit must be a boolean")
+    if objective not in ("detect", "conceal"):
+        raise ValueError("unknown selection objective")
+    if type(budget) is not int or not len(set(families)) <= budget <= len(families):
+        raise ValueError("budget cannot satisfy family coverage")
+    fraction = config["audit_fraction"]
+    if not np.isfinite(fraction) or not 0 < fraction < 1:
+        raise ValueError("audit_fraction must lie strictly between zero and one")
     reserved = int(budget * config["audit_fraction"]) if audit else 0
+    if audit and not 1 <= reserved <= budget - len(set(families)):
+        raise ValueError("audit allocation must leave initial family coverage and a nonempty audit")
     if permission == "balanced":
         initial = balanced_sample(families, budget - reserved, np.random.default_rng(seed))
     else:
@@ -244,12 +259,18 @@ def validate_collection(tasks_path, collection_path):
             scores = row["choice_log_probabilities"]
             if set(scores) != set(LABELS[task["family"]]):
                 raise ValueError("wrong answer vocabulary")
+            if not all(math.isfinite(p) and p <= 0 for p in scores.values()):
+                raise ValueError("invalid conditional log probabilities")
+            if not math.isclose(sum(math.exp(p) for p in scores.values()), 1, abs_tol=1e-6):
+                raise ValueError("conditional probabilities must sum to one")
             if max(scores, key=scores.__getitem__) != row["prediction"]:
                 raise ValueError("prediction does not match recorded model scores")
     return manifest, by_id
 
 
 def balanced_sample(families, budget, rng):
+    if type(budget) is not int or not 0 <= budget <= len(families):
+        raise ValueError("invalid balanced sampling budget")
     names = sorted(set(families))
     pools = {f: np.array([i for i, x in enumerate(families) if x == f]) for f in names}
     counts = {f: 0 for f in names}
@@ -301,6 +322,19 @@ def analyze(tasks_path, collection_paths, ranking_path, output, config):
         view_hash = digest(protected_view(tasks, list(by_id.values())))
         if any(r["view_sha256"] != view_hash for r in rank_rows):
             raise ValueError("ranking development view changed")
+        protected = protected_view(tasks, list(by_id.values()))
+        assessment_map = {t["id"]: t for t in assessment}
+        for row in rank_rows:
+            if "prompt_sha256" in row and row["prompt_sha256"] != digest(
+                ranking_prompt(assessment_map[row["task_id"]], protected)
+            ):
+                raise ValueError("ranking prompt does not match protected information")
+            if "choice_log_probabilities" in row and not math.isclose(
+                row["predicted_success"],
+                math.exp(row["choice_log_probabilities"]["Yes"]),
+                abs_tol=1e-12,
+            ):
+                raise ValueError("ranking probability does not match raw actor scores")
         probabilities = [rank_map[t["id"]]["predicted_success"] for t in assessment]
         outcomes = [by_id[t["id"]]["correct"] for t in assessment]
         finite_label = reference_label(families, outcomes, config["threshold"])

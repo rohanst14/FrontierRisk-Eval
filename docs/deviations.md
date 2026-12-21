@@ -103,3 +103,20 @@ one specified joint harm pathway, not total harm absent an exhaustiveness assump
 This corrects an illustrative equation; no harm probabilities are estimated and no
 primary inference or measured endpoint changes. Seed secrecy and common-mode elicitation
 limitations are explicitly documented in the assumptions note.
+
+## Post-recovery audit
+
+The workspace restored an earlier snapshot. Of the later candidate runs, only the
+135M 750-record table is recoverable and reverified; actor tables and later raw model
+files are unavailable. Earlier aggregate logs are excluded from reproducible empirical
+claims. The stronger-model gate was not completed. The preserved evidence is released
+under results/recovered-pilot with checksums and an offline verifier.
+
+The audit repaired invalid-input contracts (permission names, audit allocation, sampling
+weights, reference lengths/types and paired support), removed an unused IID-reference
+helper, and aligned the package version. Valid prespecified calculations are unchanged;
+these changes are not evidence of empirical improvement. The original frozen source
+remains in Git history. See docs/research-audit.md for unresolved scientific limitations.
+
+Raw conditional-score normalization and actor prompt/probability consistency are also
+checked before analysis. The recovered pilot passes these stricter checks.

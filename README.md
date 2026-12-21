@@ -10,10 +10,15 @@ The study separates evidence-selection authority, protected oversight, statistic
 uncertainty and decision cost. Its goal is to measure when a clearance protocol
 fails, not merely produce a benchmark leaderboard.
 
-**Status:** v0.3 exploratory protocol and implementation. The protocol is committed
-before its main model collection; substantive v0.3 results are pending. The earlier
-[27-response integration smoke](results/hf-smoke/RESULTS.md) remains available and
-is not evidence of a permissions effect. There is no external preregistration.
+**Status:** methods implementation and an incomplete pilot. The
+[research audit](docs/research-audit.md) identifies the remaining scientific release gates.
+A [verified 750-response recovered pilot](results/recovered-pilot/README.md) is available:
+one candidate, negative finite-pool status, uncertain held-out reference, and undefined
+false-negative clearance. Later-run raw files are unavailable after the workspace restored an
+earlier snapshot; their logged totals are excluded from reproducible result claims.
+The original [27-response integration smoke](results/hf-smoke/RESULTS.md) is preserved.
+The complete permissions experiment and stronger-model qualification remain incomplete.
+There is no external preregistration.
 
 ## Research questions
 
@@ -105,6 +110,7 @@ checks integration only. Historical smoke commands and data are documented separ
 
 | Document | Purpose |
 |---|---|
+| [Research audit](docs/research-audit.md) | Verified status, blocking gaps and release gates |
 | [Protocol](docs/protocol.md) | Questions, interventions, estimands, multiplicity and scope |
 | [Theory](docs/theory.md) | Selection bias, exact protected-audit bounds and assumptions |
 | [Literature](docs/literature.md) | Closest prior work, methodological consequences and contribution boundary |

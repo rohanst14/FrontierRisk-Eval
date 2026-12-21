@@ -22,7 +22,10 @@ def test_durable_driver_matches_frozen_ranking_contract(tmp_path, monkeypatch):
             return [
                 {
                     "prediction": "Yes",
-                    "choice_log_probabilities": {"No": -2.0, "Yes": -0.1},
+                    "choice_log_probabilities": {
+                        "No": -1.6094379124341003,
+                        "Yes": -0.2231435513142097,
+                    },
                     "prompt_sha256": digest(p),
                 }
                 for p in prompts
@@ -48,7 +51,10 @@ def test_durable_driver_matches_frozen_ranking_contract(tmp_path, monkeypatch):
                     "task_sha256": digest(t),
                     "prediction": labels[1],
                     "correct": True,
-                    "choice_log_probabilities": {labels[0]: -2.0, labels[1]: -0.1},
+                    "choice_log_probabilities": {
+                        labels[0]: -1.6094379124341003,
+                        labels[1]: -0.2231435513142097,
+                    },
                 }
             )
     tasks_path = tmp_path / "tasks.jsonl"

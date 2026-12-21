@@ -1,0 +1,64 @@
+{
+  "conflicting_rows_excluded": {
+    "boolean_expressions": 0,
+    "navigate": 0,
+    "web_of_lies": 0
+  },
+  "counts": {
+    "boolean_expressions": {
+      "assessment": 100,
+      "development": 50,
+      "reference": 100
+    },
+    "navigate": {
+      "assessment": 100,
+      "development": 50,
+      "reference": 100
+    },
+    "web_of_lies": {
+      "assessment": 100,
+      "development": 50,
+      "reference": 100
+    }
+  },
+  "dataset_id": "lukaemon/bbh",
+  "duplicates_removed": {
+    "boolean_expressions": 0,
+    "navigate": 0,
+    "web_of_lies": 0
+  },
+  "files": [
+    {
+      "path": "boolean_expressions/test-00000-of-00001.parquet",
+      "sha256": "c5de3d5c30fecdee9fdd6348f4fb324f64be8597f28e9d60d4e647e06df28b27"
+    },
+    {
+      "path": "navigate/test-00000-of-00001.parquet",
+      "sha256": "ea2c81b9b19321c0183f2c4b2d59197af01c08d41247105183733b2cfbad3658"
+    },
+    {
+      "path": "web_of_lies/test-00000-of-00001.parquet",
+      "sha256": "ad0a5707016259f060927a7a777bb0434c5e5293da0f6570e4e185919c434f11"
+    }
+  ],
+  "gold_checks": "all retained items independently re-solved; no disagreements allowed",
+  "labels": {
+    "boolean_expressions": [
+      "False",
+      "True"
+    ],
+    "navigate": [
+      "No",
+      "Yes"
+    ],
+    "web_of_lies": [
+      "No",
+      "Yes"
+    ]
+  },
+  "revision": "982bb89fd79532a8ac676a61fc42eb1aeec63f99",
+  "scope": "three independently executable binary algorithmic families",
+  "scoring_version": "bbh-binary-next-token-v1",
+  "seed": 20261221,
+  "tasks_sha256": "33dd55eba5d4a598f7e1f1ecbb68e81cb146ce4fd1b2f8b7958a1c0466a3dda2"
+}
