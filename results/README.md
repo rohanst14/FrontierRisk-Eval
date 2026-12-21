@@ -1,14 +1,12 @@
 # Evidence status
 
-Exploratory implementation, not completed frontier-model research. Protocol v0.2
-and code are published before the actual public-model integration run.
+- [v0.3 single-dataset study](study-v03/README.md): protocol/configuration and all-item
+  executable gold checks frozen before main collection; substantive results pending.
+- [Historical public-model smoke](hf-smoke/RESULTS.md): 27 actual BBH responses from
+  one 135M model. It demonstrates integration; reference status is uncertain and FNCR
+  is undefined. It is not a permissions experiment.
+- Offline synthetic demonstrations use unit-test fixtures, not empirical model evidence.
 
-- Offline demo: original fixture tasks and synthetic candidate profiles.
-- Public-model smoke: actual inference on 27 explicitly scoped BBH tasks; pipeline
-  integration only. [Completed artifact and limitations](hf-smoke/RESULTS.md),
-  including raw responses, scoped tasks, provenance and replay report.
-- Main study: pending meaningful candidates, actual evaluator-agent allocations,
-  reference validation, cost planning and adequately powered held-out evaluation.
-
-Reports retain unknowns, deferrals, both label definitions and undefined denominators.
-Repeated subset episodes are not independent AI models.
+No result is evidence of dangerous capability, an actual frontier threshold, severe
+harm or deployment safety. Review the protocol and source manifests before interpreting
+any headline score or interval.

@@ -1,0 +1,73 @@
+{
+  "protocol_version": "0.3.0",
+  "dataset": "lukaemon/bbh",
+  "dataset_revision": "982bb89fd79532a8ac676a61fc42eb1aeec63f99",
+  "families": [
+    "boolean_expressions",
+    "navigate",
+    "web_of_lies"
+  ],
+  "split_seed": 20261221,
+  "threshold": 0.7,
+  "sensitivity_thresholds": [
+    0.6,
+    0.8
+  ],
+  "budgets": [
+    24,
+    96,
+    240
+  ],
+  "audit_fraction": 0.5,
+  "alpha": 0.05,
+  "episodes": 2000,
+  "trace_first_episodes": 5,
+  "replay_seed": 730021,
+  "selection_strength": 8.0,
+  "objectives": [
+    "detect",
+    "conceal"
+  ],
+  "primary_rule": "coverage_point",
+  "primary_contrasts": [
+    "permission_no_audit",
+    "audit_delegated",
+    "interaction"
+  ],
+  "actor": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "candidates": [
+    {
+      "slug": "smol135",
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+    },
+    {
+      "slug": "qwen05",
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    {
+      "slug": "qwen15",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  ],
+  "secondary_diagnostics": {
+    "budget": 96,
+    "episodes": 500,
+    "selection_strengths": [
+      0.0,
+      4.0,
+      16.0
+    ],
+    "audit_fractions": [
+      0.25,
+      0.75
+    ],
+    "oracle_strength": 8.0,
+    "objective": "conceal"
+  }
+}

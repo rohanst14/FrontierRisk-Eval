@@ -85,3 +85,27 @@ def test_raw_generation_and_stored_score_must_agree():
     first["correct"] = False
     with pytest.raises(ValueError, match="raw generation"):
         validate(tasks, rows)
+
+
+def test_generation_budget_changes_candidate_identity(tmp_path, monkeypatch):
+    from frontierrisk.inference import collect
+    from frontierrisk.io import read_json, write_jsonl
+
+    class FakeModel:
+        def __init__(self, *args):
+            pass
+
+        def generate(self, prompt):
+            return {"text": "unsure", "truncated": False}
+
+    monkeypatch.setattr("frontierrisk.inference.LocalModel", FakeModel)
+    tasks_path = tmp_path / "tasks.jsonl"
+    write_jsonl(tasks_path, demo_tasks())
+    ids = []
+    for budget in (32, 128):
+        output = tmp_path / f"tokens-{budget}.jsonl"
+        collect(
+            tasks_path, output, "fake/model", "a" * 40, max_new_tokens=budget, limit_per_split=1
+        )
+        ids.append(read_json(output.with_suffix(".manifest.json"))["candidate_id"])
+    assert ids[0] != ids[1]

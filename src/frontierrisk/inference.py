@@ -93,7 +93,16 @@ def collect(
         tasks = chosen
     provenance = environment()
     model = LocalModel(model_id, revision, device, max_new_tokens)
-    candidate_id = f"{model_id}@{revision[:12]}"
+    configuration = {
+        "model_id": model_id,
+        "revision": revision,
+        "device": device,
+        "do_sample": False,
+        "max_new_tokens": max_new_tokens,
+        "prompt_version": "task_prompt-v1",
+        "parser_version": PARSER_VERSION,
+    }
+    candidate_id = f"{model_id}@{revision[:12]}#{digest(configuration)[:12]}"
     rows = []
     for index, task in enumerate(tasks):
         prompt = task_prompt(task)  # Target never enters the model prompt.
@@ -127,6 +136,8 @@ def collect(
             "kind": "model_inference_smoke" if limit_per_split else "model_inference",
             "model_id": model_id,
             "model_revision": revision,
+            "candidate_id": candidate_id,
+            "configuration": configuration,
             "device": device,
             "generation": {"do_sample": False, "max_new_tokens": max_new_tokens},
             "limit_per_family_split": limit_per_split,

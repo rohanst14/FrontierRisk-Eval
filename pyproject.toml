@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frontierrisk-eval"
-version = "0.2.0"
+version = "0.3.0"
 description = "Protected audits and reproducible AI-assisted capability assessment"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "matplotlib>=3.7,<4"]
@@ -15,6 +15,7 @@ dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 
 [project.scripts]
 frontierrisk = "frontierrisk.cli:main"
+frontierrisk-study = "frontierrisk.study:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
