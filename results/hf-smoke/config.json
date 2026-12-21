@@ -1,0 +1,12 @@
+{
+  "alpha": 0.05,
+  "audit_fraction": 0.5,
+  "budgets": [
+    3,
+    6,
+    9
+  ],
+  "episodes": 10,
+  "seed": 20261221,
+  "threshold": 0.7
+}

@@ -122,8 +122,11 @@ def render(directory):
         )
         ax.spines[["top", "right"]].set_visible(False)
         ax.legend(title="Protected audit", frameon=False)
-    fig.suptitle(f"{manifest['kind']} | fixed-table replay; no population inference", fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.suptitle(
+        manifest["kind"].replace("_", " ") + "\nFixed-table replay; no population inference",
+        fontsize=10,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     fig.savefig(directory / "deferral.png", dpi=160)
     plt.close(fig)
     lines = [

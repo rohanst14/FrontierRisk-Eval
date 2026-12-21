@@ -7,6 +7,10 @@ and uncertainty in AI-assisted capability assessment, motivated by frontier safe
 frameworks. **Status: exploratory methods implementation, not a completed frontier-model
 study.** Synthetic examples and model integration results are labeled separately.
 
+The [first public-model integration artifact](results/hf-smoke/RESULTS.md) is available:
+27 actual responses, with raw outputs, unknown statuses and source provenance.
+It validates integration only; the substantive evaluator-permissions study remains pending.
+
 ```mermaid
 flowchart LR
     A[Versioned tasks] --> B[Development evidence]

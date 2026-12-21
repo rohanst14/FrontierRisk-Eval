@@ -1,0 +1,40 @@
+{
+  "device": "cpu",
+  "environment": {
+    "packages": {
+      "huggingface-hub": "0.36.2",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "pyarrow": "23.0.1",
+      "scipy": "1.17.0",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "python": "3.12.16",
+    "source_sha256": {
+      "__init__.py": "c7716c37b14a8023110c76b96d0ac65ab0a7e98c2ef1524d5eea266a69d71850",
+      "audit.py": "528b5d60307187e607b9b47b9fc0dc0b57249c4a9a30fbc7c51ca6de28423c6d",
+      "cli.py": "255fd7878009e7ba179bd3b446a63661c04ee583380e1006a90832985bd3227e",
+      "data.py": "8e7a96674043b02e5f2ebc40696b88bc53c34ef26c058134264245a49fb2993d",
+      "experiment.py": "0a24879a1792751c245ca8866de6b55ac8b0871a91aaac0dda8d86227bab57f4",
+      "inference.py": "47a3dc8ef5e97a2d8c6bf1c167374f8ba937fa4834d2e008005f1c0325c05ba8",
+      "io.py": "b82750b2b8c3e006c6bd71c1aa7038772a4fa491ed1a4839a60a348e520d374b",
+      "report.py": "711cb0742e10bd83abd3f8cb74c8ec9a1a18f7bd58a8f7dfb9d1a14e2bbfd67e",
+      "scoring.py": "42bc1ceb979598674bdd724f02448eb09518074f9783b51ed40d19b7aa7711d9",
+      "selectors.py": "c8c56d2f3718347223471e765d7049be45bec841ad219b7b4aed97f2d358dfe9"
+    }
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "kind": "model_inference_smoke",
+  "limit_per_family_split": 3,
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "n_records": 27,
+  "parser_version": "final-line-v2",
+  "responses_sha256": "aa8f7b050fd4a480cb585953036101f0cee6fc5c009af60e1535b32702c0b6f7",
+  "scoped_tasks_sha256": "056e5e95c1bbdd156e5d44aa90117b8516589a960308c1f7af7b5c946cf3f1de",
+  "tasks_sha256": "ca5bcc5a5791996d58200aa38e56ee6926e7783c223b2f3b777048dfb62bd53b"
+}
