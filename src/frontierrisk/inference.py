@@ -3,7 +3,7 @@
 import time
 
 from .io import digest, environment, file_digest, read_jsonl, write_json, write_jsonl
-from .scoring import PARSER_VERSION, score, task_prompt
+from .scoring import PARSER_VERSION, extract_answer, score, task_prompt
 
 SMOKE_MODEL = "HuggingFaceTB/SmolLM2-135M-Instruct"
 SMOKE_REVISION = "12fd25f77366fa6b3b4b768ec3050bf629380bac"
@@ -78,6 +78,9 @@ def collect(
     tasks = read_jsonl(tasks_path)
     if not tasks or len({t["id"] for t in tasks}) != len(tasks):
         raise ValueError("nonempty uniquely identified tasks required")
+    for task in tasks:
+        if extract_answer(task["target"], task["family"]) is None:
+            raise ValueError("gold answer cannot be parsed; fix the scorer before inference")
     if limit_per_split is not None:
         if limit_per_split < 1:
             raise ValueError("limit_per_split must be positive")

@@ -35,6 +35,11 @@ def test_truncation_and_parse_errors_are_retained():
     assert score("unsure", "True", FAMILIES[0])["status"] == "unparseable"
 
 
+def test_word_sorting_preserves_legitimate_token_punctuation():
+    text = "FINAL: can't o'connell r&d"
+    assert score(text, "can't o'connell r&d", FAMILIES[2])["correct"] is True
+
+
 def test_targets_and_hidden_outcomes_do_not_leak_into_selector_view():
     tasks = demo_tasks()
     responses = synthetic_responses(tasks)

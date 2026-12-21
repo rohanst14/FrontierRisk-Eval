@@ -4,7 +4,7 @@ import re
 
 from .data import FAMILIES
 
-PARSER_VERSION = "final-line-v1"
+PARSER_VERSION = "final-line-v2"
 
 
 def extract_answer(text, family):
@@ -23,7 +23,9 @@ def extract_answer(text, family):
         return answer.casefold() if answer.casefold() in ("true", "false") else None
     if family == "multistep_arithmetic_two":
         return str(int(answer)) if re.fullmatch(r"[+-]?\d+", answer) else None
-    return " ".join(answer.casefold().split()) if re.fullmatch(r"[A-Za-z0-9 ]+", answer) else None
+    return (
+        " ".join(answer.casefold().split()) if re.fullmatch(r"[A-Za-z0-9'& -]+", answer) else None
+    )
 
 
 def score(text, target, family, truncated=False):

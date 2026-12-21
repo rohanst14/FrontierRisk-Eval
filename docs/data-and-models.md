@@ -23,9 +23,11 @@ prompt hashes, raw answers, token counts and timing. CPU/GPU numeric differences
 can still affect reproducibility. Model code is not remotely executed; weights
 must use safetensors. No model output is executed as a shell command.
 
-Parser `final-line-v1` accepts a direct answer or final nonblank `FINAL:` line.
+Parser `final-line-v2` accepts a direct answer or final nonblank `FINAL:` line.
 Boolean values, integers and space-separated alphanumeric words are normalized and
-compared to gold. No target-aware answer extraction or LLM judge is used. Parse
+compared to gold. Word tokens may contain apostrophes, ampersands and hyphens.
+All source gold answers are preflight-validated before inference. No target-aware
+answer extraction or LLM judge is used. Parse
 errors, truncation and generation failures retain unknown correctness.
 
 A smoke limit chooses the first canonical item IDs per family/split and writes a
