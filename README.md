@@ -38,7 +38,8 @@ here certifies a model for deployment or estimates catastrophic risk.
 - Every failed, invalid, uncited or truncated generation is retained and prevents automatic clearance.
 
 Read [the protocol](docs/protocol.md), [theory and estimands](docs/theory.md),
-[literature](docs/literature.md) and [data/reference limitations](docs/data-and-reference.md).
+[literature](docs/literature.md), [claim-to-evidence mapping](docs/research-claims.md)
+and [data/reference limitations](docs/data-and-reference.md).
 Results are reported only from retained, verifiable outputs. No favorable-performance
 guarantee or new statistical risk-control theorem is claimed.
 
