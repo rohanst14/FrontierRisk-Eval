@@ -90,8 +90,9 @@ class LocalModel:
 
 
 class Recorder:
-    def __init__(self, path: Path, model: LocalModel, config: dict):
+    def __init__(self, path: Path, model: LocalModel, config: dict, *, system: str = SYSTEM):
         self.path, self.model, self.config = path, model, config
+        self.system = system
         self.records = {}
         self.attempt_path = path.with_suffix(".attempts.jsonl")
         self.attempts = {}
@@ -119,7 +120,7 @@ class Recorder:
                 self.records[r["key"]] = r
 
     def call(self, key: str, user: str, kind: str) -> dict:
-        messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+        messages = [{"role": "system", "content": self.system}, {"role": "user", "content": user}]
         prompt_hash = digest(messages)
         if key in self.records:
             r = self.records[key]

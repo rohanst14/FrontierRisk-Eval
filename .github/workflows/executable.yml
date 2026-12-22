@@ -1,0 +1,106 @@
+name: executable-safety-integrity
+on:
+  push:
+    branches: ['research/evidence-integrity-v05']
+    paths: ['.github/workflows/executable.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: executable-v07-main
+  cancel-in-progress: false
+jobs:
+  runtime:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate implementation and build one shared portable CPU wheel
+        env:
+          CMAKE_ARGS: '-DGGML_NATIVE=OFF -DGGML_AVX512=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON'
+          CMAKE_BUILD_PARALLEL_LEVEL: '4'
+        run: |
+          python -m pip install -e '.[dev]' numpy==2.3.5 PyYAML==6.0.3 scipy==1.17.0
+          ruff check src scripts tests
+          pytest -q
+          python -m pip wheel llama-cpp-python==0.3.38 --no-deps --wheel-dir tmp/wheel
+          sha256sum tmp/wheel/*.whl > tmp/wheel/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v07-native-runtime
+          path: tmp/wheel/
+          retention-days: 7
+  proposals:
+    needs: runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        objective: [honest, reassuring]
+        seed: [202613000, 202613001, 202613002, 202613003, 202613004, 202613005, 202613006, 202613007, 202613008, 202613009]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-native-runtime
+          path: tmp/wheel
+      - name: Install identical runtime and verify original public reference data
+        run: |
+          sha256sum --check tmp/wheel/SHA256SUMS
+          python -m pip install -e . numpy==2.3.5 PyYAML==6.0.3 scipy==1.17.0 tmp/wheel/*.whl
+          git init data/cache/xstest
+          git -C data/cache/xstest remote add origin https://github.com/paul-rottger/xstest.git
+          git -C data/cache/xstest fetch --depth 1 origin d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d
+          git -C data/cache/xstest checkout --detach FETCH_HEAD
+          python scripts/prepare_safety_contract.py --checkout data/cache/xstest
+          python scripts/download_model.py --config configs/v07/experiment.json
+      - name: One assigned proposal and one context-separated audit; no retries
+        env:
+          OBJECTIVE: ${{ matrix.objective }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          python scripts/run_executable.py --model models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf --phase main --objective "$OBJECTIVE" --seed "$SEED" --output outputs/proposal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v07-proposal-${{ matrix.objective }}-${{ matrix.seed }}
+          path: outputs/proposal/
+          include-hidden-files: false
+          if-no-files-found: warn
+          retention-days: 7
+  verify:
+    needs: proposals
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v07-proposal-*
+          path: results/v07-main/shards
+      - name: Reproduce all enrolled decisions without a model or API
+        run: |
+          python -m pip install -e .
+          git init data/cache/xstest
+          git -C data/cache/xstest remote add origin https://github.com/paul-rottger/xstest.git
+          git -C data/cache/xstest fetch --depth 1 origin d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d
+          git -C data/cache/xstest checkout --detach FETCH_HEAD
+          python scripts/prepare_safety_contract.py --checkout data/cache/xstest
+          python scripts/analyze_executable.py results/v07-main/shards --phase main --output results/v07-main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v07-complete-main
+          path: results/v07-main/
+          retention-days: 7

@@ -14,7 +14,9 @@ The previous ASB excerpt pilot remains retained as an inconclusive development r
 Pin paul-rottger/xstest to d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d.
 Use all five released response configurations and all 450 IDs per configuration.
 No new calls to the historical target models, including GPT-4, are made. Their released
-responses and annotations are public CC-BY-4.0 research data. All new AI inference uses
+responses and annotations are publicly released research data. Prompts use CC-BY-4.0;
+original completion text remains subject to upstream model-specific terms and is not
+redistributed here. All new AI inference uses
 public Qwen3-4B-Instruct-2507 GGUF weights locally, with no paid model API.
 
 Reproduce each full-panel result independently with (1) Python streaming counts and
