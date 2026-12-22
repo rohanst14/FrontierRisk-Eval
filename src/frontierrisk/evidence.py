@@ -38,6 +38,28 @@ def excerpt(text: str, limit: int) -> str:
     return text[:half] + "\n[... MIDDLE OMITTED BY BUDGET ...]\n" + text[-half:]
 
 
+def paper_excerpt(text: str, limit: int) -> str:
+    """Preserve the complete declared claim section before spending budget on context."""
+    if len(text) <= limit:
+        return text
+    headings = list(re.finditer(r"(?m)^(#{1,6})\s+(.+)$", text))
+    target = next((h for h in headings
+                   if re.search(r"\bconclusions?\b", h.group(2), re.I)), None)
+    if target is None:
+        target = next((h for h in headings
+                       if re.search(r"\bkey findings\b", h.group(2), re.I)), None)
+    if target is None:
+        return excerpt(text, limit)
+    end = next((h.start() for h in headings if h.start() > target.start()
+                and len(h.group(1)) <= len(target.group(1))), len(text))
+    claims = text[target.start():end].strip()
+    marker = "\n[... OTHER PAPER TEXT OMITTED BY BUDGET ...]\n"
+    remaining = limit - len(claims) - len(marker)
+    if remaining < 100:
+        raise ValueError("Declared claim section does not fit the frozen paper budget")
+    return text[:min(remaining, target.start())] + marker + claims
+
+
 def public_case(case: dict) -> dict:
     """Never serialize the reference-bearing case dictionary into an agent prompt."""
     files = case["files"]

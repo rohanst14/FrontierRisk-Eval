@@ -81,3 +81,15 @@ def test_keyboard_interrupt_is_retained_before_stopping(tmp_path):
     assert row["status"] == "error"
     assert "KeyboardInterrupt" in row["error"]
     assert Recorder(path, InterruptedModel(), {"max_new_tokens": 10}).records["attempt"] == row
+
+
+def test_paper_budget_preserves_the_claim_that_is_being_audited():
+    from frontierrisk.evidence import paper_excerpt
+    claim = '## 4. Conclusion\n### Key Findings\nThe intervention reverses the result.\n'
+    paper = '# Study\n' + 'context ' * 1000 + '\n' + claim + '## References\n' + 'citation ' * 1000
+    result = paper_excerpt(paper, 5000)
+    assert claim.strip() in result
+    assert len(result) <= 5000
+    assert 'OMITTED' in result
+    with pytest.raises(ValueError, match='claim section'):
+        paper_excerpt('# Study\n## Conclusion\n' + 'too long ' * 1000, 5000)

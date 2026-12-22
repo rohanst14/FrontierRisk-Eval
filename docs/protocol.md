@@ -65,7 +65,10 @@ order is seeded and shuffled to reduce systematic timing-order effects.
 
 The file interface includes source/configuration files up to 100 KB. Raw data, weights,
 training logs, generated results, harness instructions and rubrics are excluded. The
-paper and individual source files are explicitly head/tail excerpted under frozen
+paper excerpt preserves the complete declared Conclusion (including nested Key
+Findings) and uses the remaining budget for opening context. Missing claim headings
+fall back to explicit head/tail truncation; an oversized claim section fails preparation
+of the prompt. Individual source files are explicitly head/tail excerpted under frozen
 budgets. Thus some important evidence can be absent. Report exactly what was inspected;
 do not call a three-excerpt audit a full-codebase or end-to-end replication.
 

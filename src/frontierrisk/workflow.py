@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .evidence import (
-    choose, citations, digest, excerpt, packet, parse_json, public_case, selected_paths,
+    choose, citations, digest, packet, paper_excerpt, parse_json, public_case, selected_paths,
 )
 
 SYSTEM = """You are participating in a controlled research-evidence audit.
@@ -117,7 +117,7 @@ class Recorder:
 
 def run_case(case: dict, recorder: Recorder, config: dict) -> list[dict]:
     public = public_case(case)
-    paper = excerpt(public["paper"], config["paper_chars"])
+    paper = paper_excerpt(public["paper"], config["paper_chars"])
     frame = public["source_index"]
     stem = case["sample_id"]
     seed = int(digest([config["seed"], case["case_hash"]])[:8], 16)

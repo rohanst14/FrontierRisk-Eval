@@ -47,8 +47,8 @@ and broader assurance claims remain separate research requirements.
   and 11.871 seconds for the next selection with prefix reuse. It was stopped during
   the first report for engineering throughput work, retaining its two complete calls
   and an explicit interruption note. No held-out inference had started.
-- Configured a source build of the same llama-cpp-python release with the host's
-  AVX512/VNNI support enabled. New runs record every native shared-library hash so builds cannot
+- Built the same llama-cpp-python release from source with the host's AVX512/VNNI
+  support enabled. New runs record every native shared-library hash so builds cannot
   silently mix on resume. Interrupted generations now receive an error record before
   propagating KeyboardInterrupt. Native development starts in a separate directory.
 
@@ -57,3 +57,10 @@ and broader assurance claims remain separate research requirements.
   derived from its two completed calls. Full release verification also recomputes
   metrics and can reconstruct prompts with --cases. The release sequence can resume
   by checking existing exports against the original run rather than overwriting them.
+
+- Dataset-interface inspection found that naive head/tail paper excerpts omitted the
+  declared Conclusion/Key Findings for several artifacts. Before held-out inference,
+  replaced only the paper excerpt policy with deterministic complete-claim retention
+  plus opening context under the same 5,000-character cap. Source-file excerpts stay
+  head/tail. Oversized claim sections now fail explicitly. Prior development attempts
+  retain their original prompts/hashes and are not pooled with the revised run.
