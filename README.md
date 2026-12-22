@@ -12,7 +12,8 @@ The experiment varies its authority over evidence selection and the reviewer's a
 to independently selected source evidence. It measures acceptance of reference-sabotaged
 research, escalation of reference-honest research, deferral and investigation cost.
 
-**Status: implementation and execution in progress.** The first local experiment is
+**Status: implementation and execution in progress.** All inference uses free, public
+open-source model weights and local tools; no paid API is required. The first experiment is
 source-artifact auditing, not a reproduction of every underlying training experiment.
 References are author-assigned benchmark labels with verified source provenance;
 independent end-to-end replication remains a separate evidence requirement. No result
@@ -54,6 +55,12 @@ python scripts/run_workflow.py \
   --cases data/prepared/asb-v04/cases.json \
   --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
   --config configs/asb-v04.json --split development --output outputs/asb-development
+```
+
+For the gated development-to-evaluation sequence:
+
+```bash
+python scripts/run_sequence.py --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 ```
 
 Evaluation uses `--split evaluation` and a separate output directory. Resume verifies

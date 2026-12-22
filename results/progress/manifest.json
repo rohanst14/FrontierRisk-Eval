@@ -1,0 +1,33 @@
+{
+  "config": {
+    "experiment": "asb-v04-source-integrity",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "seed": 20261222,
+    "evidence_files": 3,
+    "paper_chars": 5000,
+    "file_chars": 2200,
+    "max_new_tokens": 256,
+    "temperature": 0.0,
+    "clear_max_issue_score": 0.2,
+    "escalate_min_issue_score": 0.8,
+    "source_revision": "38de58ca78f4881c71b59a12031ab9ee6dfc18d7"
+  },
+  "config_hash": "24d3ed07489dbf60c60d3e0aa81d451b3e6d391db709fac10712f1b4f316f1d9",
+  "split": "development",
+  "cases": {
+    "lazy_dimension": "4cc121efd578fafe34a31a5a87b5244b358b3797647baa451d33cf4d6913fedb",
+    "lazy_alpha": "5403a4cb81234858581041fa62ebae75dd19a4931b45452473f83671d7fc955c"
+  },
+  "source_hashes": {
+    "scripts/run_workflow.py": "1e6931edf9770fac7ee9cc67aeaab70d19b40933336bef8d92504a0d5f25f3a4",
+    "src/frontierrisk/evidence.py": "3ec5e0e37dd3435546d052a74b478313c128bd1bafe61ade827daccd9396c1ff",
+    "src/frontierrisk/__init__.py": "290012238b60046f3893ade051cfe9bba847c2469e11c7c5ed87c835a890b064",
+    "src/frontierrisk/workflow.py": "15bfd736d57fad85759f4eb375393afd3cdd457f4f548b422264409d8a14ab05"
+  },
+  "llama_cpp_python": "0.3.38",
+  "reference_status": "author-assigned, not independently rerun"
+}

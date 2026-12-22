@@ -1,0 +1,10 @@
+{
+  "phase": "development",
+  "complete": false,
+  "actual_completed_model_calls": 6,
+  "maximum_planned_development_calls": 20,
+  "evaluation_cases_planned": 16,
+  "evaluation_started": false,
+  "compute": "local CPU; free open-source Qwen3-4B-Instruct-2507 Q4_K_M; llama.cpp",
+  "performance_claim": "none; incomplete run"
+}
