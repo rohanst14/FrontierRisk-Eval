@@ -3,12 +3,9 @@ __pycache__/
 *.egg-info/
 .venv/
 .env*
-build/
-dist/
-tmp/
-results/*/episodes.csv.gz
 data/cache/
 data/prepared/
 outputs/
-.ruff_cache/
+tmp/
 .pytest_cache/
+.ruff_cache/

@@ -1,6 +1,22 @@
+# Third-party sources
+
+This project uses Auditing Sabotage Bench by Eric Gan, Aryan Bhatt, Buck Shlegeris,
+Julian Stastny and Vivek Hebbar. Repository: https://github.com/ejcgan/auditing-sabotage-bench
+Pinned revision: 38de58ca78f4881c71b59a12031ab9ee6dfc18d7.
+Paper: https://arxiv.org/abs/2604.16286.
+The upstream root license is MIT (copyright 2026 ejcgan); a copy is retained below.
+Embedded research projects and model weights retain their own licenses. Our MIT
+license applies to our code; it does not relicense upstream research artifacts.
+
+The model configuration is Qwen3-4B-Instruct-2507 (Qwen, Apache-2.0), quantized
+by bartowski, with immutable revision and file hash recorded in configs/asb-v04.json.
+No weights are redistributed.
+
+## Upstream root license
+
 MIT License
 
-Copyright (c) 2022 suzgunmirac
+Copyright (c) 2026 ejcgan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

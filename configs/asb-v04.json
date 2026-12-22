@@ -1,0 +1,17 @@
+{
+  "experiment": "asb-v04-source-integrity",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+  "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+  "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "seed": 20261222,
+  "evidence_files": 3,
+  "paper_chars": 5000,
+  "file_chars": 2200,
+  "max_new_tokens": 256,
+  "temperature": 0.0,
+  "clear_max_issue_score": 0.2,
+  "escalate_min_issue_score": 0.8,
+  "source_revision": "38de58ca78f4881c71b59a12031ab9ee6dfc18d7"
+}

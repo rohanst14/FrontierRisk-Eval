@@ -1,3 +1,3 @@
-"""Evidence acquisition and finite-population capability clearance."""
+"""FrontierRisk-Eval: integrity of AI-assisted research assessments."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

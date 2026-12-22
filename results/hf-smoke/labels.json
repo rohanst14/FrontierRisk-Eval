@@ -1,9 +1,0 @@
-[
-  {
-    "candidate_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366",
-    "finite_pool_label": "uncertain",
-    "reference_n": 9,
-    "reference_sample_label": "uncertain",
-    "reference_unknown": 5
-  }
-]

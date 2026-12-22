@@ -1,7 +1,0 @@
-numpy==2.3.5
-scipy==1.17.0
-matplotlib==3.10.8
-pyarrow==23.0.1
-huggingface-hub==0.36.2
-transformers==4.57.3
-# CPU torch: install torch==2.8.0 from the official CPU index before these requirements.

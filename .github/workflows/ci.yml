@@ -1,11 +1,9 @@
-name: research-checks
-on:
-  push:
-  pull_request:
+name: research-integrity-checks
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  tests:
+  checks:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -16,19 +14,11 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e '.[dev]'
-      - run: ruff check src tests scripts
+      - run: ruff check src scripts tests
       - run: pytest -q
-      - name: Verify recovered pilot
-        if: hashFiles('results/recovered-pilot/checksums.json') != ''
-        run: python scripts/verify_recovered_pilot.py results/recovered-pilot
-      - name: Validate published original study
-        if: hashFiles('results/study-v03/analysis/manifest.json') != ''
-        run: python scripts/validate_study.py results/study-v03
-      - name: Validate published qualified follow-up
-        if: hashFiles('results/qualified-followup/analysis/manifest.json') != ''
-        run: python scripts/validate_study.py results/qualified-followup
-      - run: frontierrisk demo --output outputs/ci-demo
-      - uses: actions/upload-artifact@v4
-        with:
-          name: synthetic-demo-python-${{ matrix.python }}
-          path: outputs/ci-demo/
+      - name: Verify released development outputs
+        if: hashFiles('results/development/checksums.json') != ''
+        run: python scripts/verify_release.py results/development
+      - name: Verify released evaluation outputs
+        if: hashFiles('results/evaluation/checksums.json') != ''
+        run: python scripts/verify_release.py results/evaluation

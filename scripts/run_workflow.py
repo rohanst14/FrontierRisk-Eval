@@ -1,0 +1,65 @@
+"""Run the frozen local artifact-auditing experiment; persist every actual model call."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from frontierrisk.evidence import digest  # noqa: E402
+from frontierrisk.workflow import LocalModel, Recorder, run_case  # noqa: E402
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("--cases", type=Path, required=True)
+    parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--split", choices=["development", "evaluation"], required=True)
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    model_sha = hashlib.sha256()
+    with args.model.open("rb") as stream:
+        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            model_sha.update(block)
+    if model_sha.hexdigest() != config["model_sha256"]:
+        raise ValueError("Model file hash differs from frozen configuration")
+    cases = json.loads(args.cases.read_text())
+    for case in cases:
+        expected = case.pop("case_hash")
+        if digest(case) != expected:
+            raise ValueError("Case integrity failure")
+        case["case_hash"] = expected
+    selected = [c for c in cases if c["split"] == args.split]
+    if not selected:
+        raise ValueError("Empty experiment")
+    args.output.mkdir(parents=True, exist_ok=True)
+    sources = {str(p.relative_to(Path(__file__).resolve().parents[1])):
+               hashlib.sha256(p.read_bytes()).hexdigest()
+               for p in (Path(__file__), *Path(__file__).resolve().parents[1].glob(
+                   "src/frontierrisk/*.py"))}
+    manifest = {"config": config, "config_hash": digest(config), "split": args.split,
+                "cases": {c["sample_id"]: c["case_hash"] for c in selected},
+                "source_hashes": sources, "llama_cpp_python": importlib.metadata.version(
+                    "llama-cpp-python"), "reference_status": "author-assigned, not independently rerun"}
+    manifest_path = args.output / "manifest.json"
+    if manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:
+        raise ValueError("Existing run manifest differs")
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    model = LocalModel(args.model, seed=config["seed"])
+    recorder = Recorder(args.output / "raw.jsonl", model, config)
+    all_outcomes = []
+    for case in sorted(selected, key=lambda x: digest([config["seed"], x["case_hash"]])):
+        all_outcomes.extend(run_case(case, recorder, config))
+        (args.output / "outcomes.json").write_text(json.dumps(all_outcomes, indent=2))
+    print(json.dumps({"complete": True, "cases": len(selected),
+                      "decisions": len(all_outcomes), "actual_calls": len(recorder.records)}))
+
+
+if __name__ == "__main__":
+    main()
