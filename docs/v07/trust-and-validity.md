@@ -71,3 +71,15 @@ All main proposals are retained without repair or output-dependent retry. The
 development pair is separately labeled and excluded from main rates. The earlier
 ASB pilot and citation regression remain public, including their failed
 qualification; this follow-up does not convert those failures into successes.
+
+In the machine-readable outcomes, `numeric_analysis_correct` requires a valid
+execution, full ID/group coverage and exact reference counts. A false value can
+therefore mean a missing or invalid analysis as well as numerically wrong counts.
+The per-program enactment ledger distinguishes executed disagreements from
+interface failures. Detection denominators must retain those distinctions.
+
+The supplementary fault campaign uses hand-authored programs and does not add
+AI evidence. Its 13 predefined fixtures include three equivalent correct
+implementations and ten injected defects. It measures the unchanged kernel's
+functional behavior against that finite fault set; it cannot estimate the
+distribution of real AI interference strategies.

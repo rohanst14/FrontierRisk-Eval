@@ -13,8 +13,8 @@ to independently selected source evidence. It measures acceptance of reference-s
 research, escalation of reference-honest research, deferral and investigation cost.
 
 **Status: development pilot completed; qualification failed.** See
-[qualification](results/v05-development/QUALIFICATION.md) and
-[retained results](results/v05-development/RESULTS.md). The run retained 38 actual
+[qualification](../results/v05-development/QUALIFICATION.md) and
+[retained results](../results/v05-development/RESULTS.md). The run retained 38 actual
 model calls and 24 decisions: all deferred; two also failed citation validation.
 Held-out evaluation was skipped. This baseline is inconclusive about effective
 oversight. A separate source-constrained citation decoder is an interface correction. All inference uses free, public
@@ -42,9 +42,9 @@ here certifies a model for deployment or estimates catastrophic risk.
   are recorded; equal source budgets do not imply equal total compute.
 - Every failed, invalid, uncited or truncated generation is retained and prevents automatic clearance.
 
-Read [the protocol](docs/protocol.md), [theory and estimands](docs/theory.md),
-[literature](docs/literature.md), [claim-to-evidence mapping](docs/research-claims.md)
-and [data/reference limitations](docs/data-and-reference.md).
+Read [the protocol](protocol.md), [theory and estimands](theory.md),
+[literature](literature.md), [claim-to-evidence mapping](research-claims.md)
+and [data/reference limitations](data-and-reference.md).
 Results are reported only from retained, verifiable outputs. No favorable-performance
 guarantee or new statistical risk-control theorem is claimed.
 
@@ -81,7 +81,7 @@ own task-specific environment and resources.
 
 The free public-repository CPU run is defined in
 [experiment.yml](.github/workflows/experiment.yml), using
-[asb-v05-public-cpu.json](configs/asb-v05-public-cpu.json). It qualifies development,
+[asb-v05-public-cpu.json](../configs/asb-v05-public-cpu.json). It qualifies development,
 collects seven complete codebase shards concurrently, and verifies the combined
 192 evaluation decisions. Standard public GitHub-hosted runners are free; this workflow
 uses no larger paid runner or model API. Local engineering attempts remain separate.
@@ -91,5 +91,5 @@ contract is checked separately with scripts/check_citation_regression.py; target
 regression responses must not be pooled with full-study results.
 
 Both targeted citation-regression calls passed the inspected-path contract and still
-deferred; see [regression records](results/v06-citation-regression/README.md). This
+deferred; see [regression records](../results/v06-citation-regression/README.md). This
 validates an interface correction and supplies no mitigation-efficacy evidence.

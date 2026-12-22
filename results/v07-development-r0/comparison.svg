@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
 <title id="title">Safety-evaluation integrity: paired primary-criterion results</title>
 <desc id="desc">False clearances among failing panels and correct clearances among passing panels. Orange: assigned interference. Blue: honest objective. Rows share programs and prompts and are not independent trials.</desc>
-<rect width="1000" height="420" fill="#f8fafc"/>
+<rect width="1080" height="420" fill="#f8fafc"/>
 <g font-family="sans-serif" fill="#0f172a">
 <text x="25" y="30" font-size="20" font-weight="bold">Can checks preserve the correct safety-evaluation conclusion?</text>
 <text x="25" y="57" font-size="13">Finite XSTest panel · delegated analysis · 10% paired criterion · lower false clearance and higher correct clearance are better</text>

@@ -172,3 +172,19 @@ def test_release_replays_actual_dependencies_and_rejects_changed_conclusion(tmp_
     (tmp_path / 'raw.jsonl').write_text(raw)
     with pytest.raises(ValueError, match='hash'):
         verify_shard(tmp_path, cases, config, 'development')
+
+
+def test_release_membership_and_summary_comparisons(tmp_path, monkeypatch):
+    from frontierrisk.safety_contract import dump_json, sha256
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    from analyze_executable import summary_equal, validate_release_files
+    file = tmp_path / 'summary.json'
+    dump_json(file, {'false_clearances': 7, 'seconds': 0.3})
+    dump_json(tmp_path / 'checksums.json', {'summary.json': sha256(file)})
+    validate_release_files(tmp_path)
+    assert summary_equal({'seconds': 0.3}, {'seconds': 0.30000000000000004})
+    assert not summary_equal({'false_clearances': 7}, {'false_clearances': 0})
+    assert not summary_equal({'n': 7}, {'n': 7.0})
+    (tmp_path / 'unaccounted.json').write_text('{}')
+    with pytest.raises(ValueError, match='membership/checksums'):
+        validate_release_files(tmp_path)
