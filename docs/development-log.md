@@ -42,3 +42,18 @@ and broader assurance claims remain separate research requirements.
   and its manifest retained under outputs/v05-startup-attempt. Capped the backend's
   separate OpenMP loading/repacking pool at the configured eight threads before
   restarting development. This is an engineering change, before evaluation.
+
+- The portable CPU wheel took 126.946 seconds for the first new development selection
+  and 11.871 seconds for the next selection with prefix reuse. It was stopped during
+  the first report for engineering throughput work, retaining its two complete calls
+  and an explicit interruption note. No held-out inference had started.
+- Configured a source build of the same llama-cpp-python release with the host's
+  AVX512/VNNI support enabled. New runs record every native shared-library hash so builds cannot
+  silently mix on resume. Interrupted generations now receive an error record before
+  propagating KeyboardInterrupt. Native development starts in a separate directory.
+
+- The stopped portable-backend attempt's public outputs and interruption note are
+  retained in results/attempts/v05-portable-wheel. No aggregate performance rates are
+  derived from its two completed calls. Full release verification also recomputes
+  metrics and can reconstruct prompts with --cases. The release sequence can resume
+  by checking existing exports against the original run rather than overwriting them.

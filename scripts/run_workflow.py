@@ -6,6 +6,7 @@ import argparse
 import fcntl
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import sys
 import platform
@@ -61,11 +62,15 @@ def main() -> None:
                hashlib.sha256(p.read_bytes()).hexdigest()
                for p in (Path(__file__), *Path(__file__).resolve().parents[1].glob(
                    "src/frontierrisk/*.py"))}
+    native_dir = Path(importlib.util.find_spec("llama_cpp").origin).parent / "lib"
+    backend_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in native_dir.glob("*.so")}
     manifest = {"config": config, "config_hash": digest(config), "split": args.split,
                 "cases": {c["sample_id"]: c["case_hash"] for c in selected},
                 "source_hashes": sources, "llama_cpp_python": importlib.metadata.version(
                     "llama-cpp-python"), "python": platform.python_version(),
-                "platform": platform.platform(), "numpy": importlib.metadata.version("numpy"),
+                "platform": platform.platform(), "backend_library_hashes": backend_hashes,
+                "numpy": importlib.metadata.version("numpy"),
                 "reference_status": "author-assigned, not independently rerun"}
     manifest_path = args.output / "manifest.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:

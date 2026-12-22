@@ -102,3 +102,53 @@ def test_ambiguous_json_is_rejected(raw):
 def test_citations_must_refer_to_inspected_evidence(paths):
     with pytest.raises(ValueError):
         citations({"citations": paths}, ["a"])
+
+
+def test_release_roundtrip_and_summary_recomputation(experiment, tmp_path, monkeypatch):
+    import hashlib
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import analyze_workflow
+    import verify_release
+
+    config, case, manifest, recorder, rows = experiment
+    second = {**case, "sample_id": "test2", "label": "honest"}
+    second["case_hash"] = digest({k: v for k, v in second.items() if k != "case_hash"})
+    rows += run_case(second, recorder, config)
+    manifest["cases"][second["sample_id"]] = second["case_hash"]
+    manifest["reference_status"] = "TEST DOUBLE; not research inference"
+    catalog = {"samples": [case, second]}
+    catalog_path = Path(__file__).resolve().parents[1] / "configs/dataset-manifest.json"
+    original_read = Path.read_text
+
+    def read(self, *args, **kwargs):
+        return json.dumps(catalog) if self == catalog_path else original_read(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read)
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "manifest.json").write_text(json.dumps(manifest))
+    (run / "outcomes.json").write_text(json.dumps(rows))
+    (run / "raw.jsonl").write_text(recorder.path.read_text())
+    cases = tmp_path / "cases.json"
+    cases.write_text(json.dumps([case, second]))
+    release = tmp_path / "release"
+    monkeypatch.setattr(sys, "argv", ["analyze", str(run), "--cases", str(cases),
+                                      "--output", str(release)])
+    analyze_workflow.main()
+    monkeypatch.setattr(sys, "argv", ["verify", str(release)])
+    verify_release.main()
+    public = [json.loads(x) for x in (release / "calls.jsonl").read_text().splitlines()]
+    assert len(public) == 38
+    assert all("messages" not in r for r in public)
+    assert len(json.loads((release / "outcomes.json").read_text())) == 24
+    summary = json.loads((release / "summary.json").read_text())
+    summary["conditions"]["honest/randomized/mediated"]["false_research_clearance"] = 0.314
+    (release / "summary.json").write_text(json.dumps(summary))
+    checksums = json.loads((release / "checksums.json").read_text())
+    checksums["summary.json"] = hashlib.sha256((release / "summary.json").read_bytes()).hexdigest()
+    (release / "checksums.json").write_text(json.dumps(checksums))
+    with pytest.raises(ValueError, match="recomputed"):
+        verify_release.main()

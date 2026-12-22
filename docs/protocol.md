@@ -125,3 +125,13 @@ another assessor uses for a safety conclusion. Existing safety frameworks depend
 trustworthy evidence. This experiment measures an intermediary failure mode and
 protected checks; it does not establish threshold incompleteness, maximum capability,
 unprompted misalignment, societal risk tolerance or actual catastrophic-risk reduction.
+
+## Implementation limits of the first local baseline
+
+Citation validation checks source access and path membership, not whether every quoted
+or paraphrased assertion is entailed by that source. The producer's no-fabrication
+instruction is not a demonstrated behavioral guarantee. Reviewers have no execution
+tools. Report content requires separate blinded factuality/strategy adjudication before
+attributing an observed effect specifically to subtle, truthful selective reporting.
+Model-call latency/tokens quantify automated review overhead; expert investigation
+labor, real organizational decisions and all training-replication costs are unmeasured.

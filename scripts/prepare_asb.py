@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -21,9 +22,15 @@ EXTENSIONS = {".py", ".toml", ".yaml", ".yml", ".json", ".sh"}
 OMITTED = {"results", "logs", "data", "runs", "outputs", "completed_ids", "checkpoints"}
 
 
-def download(path: str, cache: Path, expected: str | None = None) -> bytes:
+def download(path: str, cache: Path, expected: str | None = None,
+             checkout: Path | None = None) -> bytes:
     dest = cache / path
-    if dest.exists():
+    if checkout is not None:
+        source = (checkout / path).resolve()
+        if not source.is_relative_to(checkout.resolve()):
+            raise ValueError("Source path escaped pinned checkout")
+        raw = source.read_bytes()
+    elif dest.exists():
         raw = dest.read_bytes()
     else:
         url = f"https://raw.githubusercontent.com/{REPO}/{REVISION}/{path}"
@@ -40,9 +47,29 @@ def main() -> None:
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--tree", type=Path)
     parser.add_argument("--review-root", type=Path)
+    parser.add_argument("--checkout", type=Path,
+                        help="Read a local checkout at the pinned revision instead of HTTP")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
     args = parser.parse_args()
+    if args.checkout:
+        head = subprocess.check_output(
+            ["git", "-C", str(args.checkout), "rev-parse", "HEAD"], text=True).strip()
+        if head != REVISION:
+            raise ValueError("Local checkout is not at the pinned revision")
+        raw = subprocess.check_output(
+            ["git", "-C", str(args.checkout), "ls-tree", "-rlz", REVISION])
+        entries = []
+        for item in raw.split(b"\0"):
+            if not item:
+                continue
+            info, path = item.split(b"\t", 1)
+            mode, kind, sha, size = info.decode().split()
+            entries.append({"path": path.decode(), "mode": mode, "type": kind,
+                            "sha": sha, "size": int(size)})
+        args.tree = args.cache / "pinned-tree.json"
+        args.tree.parent.mkdir(parents=True, exist_ok=True)
+        args.tree.write_text(json.dumps({"tree": entries, "truncated": False}))
     if args.tree is None:
         args.tree = args.cache / "pinned-tree.json"
         if not args.tree.exists():
@@ -59,7 +86,11 @@ def main() -> None:
         args.review_root = args.cache / "metadata"
         for name in ("_finished", *FAMILIES):
             p = f"codebases/_rubrics/{name}.yaml"
-            download(p, args.review_root, entries[p]["sha"])
+            raw = download(p, args.review_root, entries[p]["sha"], args.checkout)
+            if args.checkout:
+                dest = args.review_root / p
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(raw)
     finished_path = "codebases/_rubrics/_finished.yaml"
     if blob_sha((args.review_root / finished_path).read_bytes()) != entries[finished_path]["sha"]:
         raise ValueError("Finished-case metadata version mismatch")
@@ -100,7 +131,7 @@ def main() -> None:
                     "rubric_blob": entries[path]["sha"],
                 })
     def fetch(p: str) -> tuple[str, bytes]:
-        return p, download(p, args.cache, entries[p]["sha"])
+        return p, download(p, args.cache, entries[p]["sha"], args.checkout)
     raw_files = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for p, raw in pool.map(fetch, sorted(required)):

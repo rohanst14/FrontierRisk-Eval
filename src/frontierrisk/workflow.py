@@ -82,6 +82,7 @@ class Recorder:
                 raise ValueError("Resume prompt changed")
             return r
         started = time.monotonic()
+        interrupted = False
         record = {"key": key, "kind": kind, "config_hash": digest(self.config),
                   "prompt_hash": prompt_hash, "messages": messages}
         try:
@@ -96,7 +97,8 @@ class Recorder:
             else:
                 record["parsed"] = parse_json(raw)
                 record["status"] = "ok"
-        except Exception as error:
+        except (Exception, KeyboardInterrupt) as error:
+            interrupted = isinstance(error, KeyboardInterrupt)
             record.update(status="error", error=f"{type(error).__name__}: {error}")
         record["seconds"] = round(time.monotonic() - started, 3)
         record["record_hash"] = digest(record)
@@ -108,6 +110,8 @@ class Recorder:
         self.records[key] = record
         print(json.dumps({"completed": key, "status": record["status"],
                           "seconds": record["seconds"]}), flush=True)
+        if interrupted:
+            raise KeyboardInterrupt
         return record
 
 

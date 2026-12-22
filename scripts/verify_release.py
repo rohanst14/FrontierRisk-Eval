@@ -7,13 +7,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from frontierrisk.validation import validate_calls, validate_outcomes  # noqa: E402
+from frontierrisk.validation import (  # noqa: E402
+    replay_outcomes, validate_calls, validate_outcomes,
+)
 from analyze_workflow import build_result  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("release", type=Path)
+    parser.add_argument("--cases", type=Path, help="Reconstruct source prompts from prepared cases")
     args = parser.parse_args()
     root = args.release
     for name, sha in json.loads((root / "checksums.json").read_text()).items():
@@ -26,6 +29,8 @@ def main():
                           / "configs/dataset-manifest.json").read_text())
     outcomes = json.loads((root / "outcomes.json").read_text())
     validate_outcomes(manifest, outcomes, calls, catalog)
+    if args.cases:
+        replay_outcomes(json.loads(args.cases.read_text()), manifest, calls, outcomes)
     summary = json.loads((root / "summary.json").read_text())
     if summary != build_result(outcomes, calls, manifest):
         raise ValueError("Summary differs from recomputed retained evidence")

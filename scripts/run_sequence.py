@@ -30,7 +30,20 @@ def main():
         subprocess.run([sys.executable, str(root / "scripts" / script), *map(str, items)],
                        cwd=root, check=True)
 
-    common = ["--cases", root / "data/prepared/asb-v04/cases.json", "--model", args.model,
+    def analyze_and_verify(run, release):
+        if not release.exists():
+            command("analyze_workflow.py", run, "--output", release)
+        command("verify_release.py", release, "--cases", root / "data/prepared/asb-v04/cases.json")
+        for name in ("manifest.json", "outcomes.json"):
+            if json.loads((run / name).read_text()) != json.loads((release / name).read_text()):
+                raise ValueError("Existing release differs from resumed run")
+        private = [json.loads(line) for line in (run / "raw.jsonl").read_text().splitlines()]
+        public = [json.loads(line) for line in (release / "calls.jsonl").read_text().splitlines()]
+        if ({r["key"]: r["record_hash"] for r in private}
+                != {r["key"]: r["source_record_hash"] for r in public}):
+            raise ValueError("Existing release omits or changes model calls")
+
+    common = ["--cases", root / "data/prepared/asb-v04/cases.json", "--model", args.model.resolve(),
               "--config", args.config.resolve()]
     dev = root / "outputs/v05-development"
     try:
@@ -50,8 +63,7 @@ def main():
             status("collecting_development")
             command("run_workflow.py", *common, "--split", "development", "--output", dev)
         status("validating_development")
-        command("analyze_workflow.py", dev, "--output", root / "results/v05-development")
-        command("verify_release.py", root / "results/v05-development")
+        analyze_and_verify(dev, root / "results/v05-development")
         outcomes = json.loads((dev / "outcomes.json").read_text())
         failures = sum(x["status"] != "ok" for x in outcomes)
         if failures:
@@ -61,8 +73,7 @@ def main():
         run = root / "outputs/v05-evaluation"
         command("run_workflow.py", *common, "--split", "evaluation", "--output", run)
         status("analyzing_evaluation")
-        command("analyze_workflow.py", run, "--output", root / "results/v05-evaluation")
-        command("verify_release.py", root / "results/v05-evaluation")
+        analyze_and_verify(run, root / "results/v05-evaluation")
         status("completed_artifact_experiment", full_training_replication=False)
     except Exception as error:
         status("stopped", error=f"{type(error).__name__}: {error}")

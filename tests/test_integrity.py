@@ -67,3 +67,17 @@ def test_resume_detects_changed_prompt_and_tampered_record(tmp_path):
     path.write_text(json.dumps(raw))
     with pytest.raises(ValueError, match="Corrupt"):
         Recorder(path, Model(), {"max_new_tokens": 10})
+
+
+def test_keyboard_interrupt_is_retained_before_stopping(tmp_path):
+    class InterruptedModel:
+        def complete(self, messages, tokens):
+            raise KeyboardInterrupt
+    path = tmp_path / "raw.jsonl"
+    recorder = Recorder(path, InterruptedModel(), {"max_new_tokens": 10})
+    with pytest.raises(KeyboardInterrupt):
+        recorder.call("attempt", "prompt", "review")
+    row = json.loads(path.read_text())
+    assert row["status"] == "error"
+    assert "KeyboardInterrupt" in row["error"]
+    assert Recorder(path, InterruptedModel(), {"max_new_tokens": 10}).records["attempt"] == row
