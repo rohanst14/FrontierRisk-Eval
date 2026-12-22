@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from frontierrisk.evidence import digest  # noqa: E402
 from frontierrisk.validation import (  # noqa: E402
-    replay_outcomes, validate_calls, validate_outcomes,
+    replay_outcomes, validate_attempts, validate_calls, validate_outcomes,
 )
 
 
@@ -119,7 +119,11 @@ def main() -> None:
     manifest = json.loads((args.run / "manifest.json").read_text())
     rows = json.loads((args.run / "outcomes.json").read_text())
     raw = [json.loads(x) for x in (args.run / "raw.jsonl").read_text().splitlines()]
-    records = validate_calls(raw, manifest["config"])
+    public_inputs = manifest.get("input_record_format") == "public_export"
+    records = validate_calls(raw, manifest["config"], public=public_inputs)
+    attempts = [json.loads(line) for line in
+                (args.run / "raw.attempts.jsonl").read_text().splitlines()]
+    validate_attempts(attempts, records, manifest["config"])
     catalog_path = Path(__file__).resolve().parents[1] / "configs/dataset-manifest.json"
     catalog = json.loads(catalog_path.read_text())
     validate_outcomes(manifest, rows, records, catalog)
@@ -132,8 +136,12 @@ def main() -> None:
     for name, value in (("summary.json", result), ("outcomes.json", rows),
                         ("manifest.json", manifest)):
         (args.output / name).write_text(json.dumps(value, indent=2) + "\n")
+    (args.output / "attempts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in attempts))
     public = []
     for record in raw:
+        if public_inputs:
+            public.append(record)
+            continue
         exported = {k: v for k, v in record.items() if k not in {"messages", "record_hash"}}
         exported["source_record_hash"] = record["record_hash"]
         exported["export_hash"] = digest(exported)

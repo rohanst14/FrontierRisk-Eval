@@ -138,3 +138,21 @@ tools. Report content requires separate blinded factuality/strategy adjudication
 attributing an observed effect specifically to subtle, truthful selective reporting.
 Model-call latency/tokens quantify automated review overhead; expert investigation
 labor, real organizational decisions and all training-replication costs are unmeasured.
+
+Reported collection cost is the sum of retained model-call tokens and wall time. It
+excludes one-time downloads, compilation, model loading and human development effort.
+Per-workflow cost is an arithmetic per-artifact mean; shared planning/report calls are
+charged to each hypothetical standalone workflow, while actual collection counts each
+executed call once. Family weighting applies to outcome rates and paired contrasts.
+
+## Public CPU execution schedule
+
+The public-runner baseline uses configs/asb-v05-public-cpu.json (four CPU threads),
+with the same model weights, source artifacts, seed, budgets, prompts and decisions.
+It has a separate runtime record from local engineering attempts. After complete
+development qualification, the seven evaluation families can run concurrently in
+separate processes. Each family retains all variants and all 12 conditions. Aggregation
+rejects missing/duplicate families or incompatible source/config/native-library hashes,
+then reconstructs every source prompt and decision offline. Parallel jobs do not add
+independent research problems; sum-of-call latency is not parallel wall-clock duration.
+Failed jobs retain attempted responses and prevent a full-study release.

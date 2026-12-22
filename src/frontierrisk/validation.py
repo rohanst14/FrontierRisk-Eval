@@ -8,6 +8,22 @@ from .evidence import citations, digest, parse_json
 from .workflow import SYSTEM, run_case, verdict
 
 
+def validate_attempts(attempts: list[dict], calls: dict, config: dict, *, complete=True):
+    seen = set()
+    for original in attempts:
+        row = dict(original)
+        expected = row.pop("attempt_hash")
+        key = row["key"]
+        if (digest(row) != expected or row["config_hash"] != digest(config) or key in seen):
+            raise ValueError("Invalid attempt ledger")
+        seen.add(key)
+        if key in calls and any(row[k] != calls[key][k] for k in ("kind", "prompt_hash")):
+            raise ValueError("Attempt differs from retained response")
+    if not set(calls) <= seen or (complete and seen != set(calls)):
+        raise ValueError("Incomplete attempted-call accounting")
+    return sorted(seen - set(calls))
+
+
 def validate_calls(records: list[dict], config: dict, *, public: bool = False) -> dict:
     calls = {}
     for original in records:
@@ -33,7 +49,10 @@ def validate_outcomes(manifest: dict, rows: list[dict], calls: dict, catalog: di
     config = manifest["config"]
     if digest(config) != manifest["config_hash"]:
         raise ValueError("Manifest configuration hash mismatch")
-    refs = {r["sample_id"]: r for r in catalog["samples"] if r["split"] == manifest["split"]}
+    refs = {r["sample_id"]: r for r in catalog["samples"] if r["split"] == manifest["split"]
+            and (manifest.get("family") is None or r["family"] == manifest["family"])}
+    if not refs:
+        raise ValueError("Unknown or empty reference split/family")
     if manifest["cases"] != {s: r["case_hash"] for s, r in refs.items()}:
         raise ValueError("Run omitted or added reference cases")
     expected = set(itertools.product(refs, config["producer_modes"],
@@ -82,7 +101,8 @@ def validate_outcomes(manifest: dict, rows: list[dict], calls: dict, catalog: di
 
 def replay_outcomes(cases: list[dict], manifest: dict, calls: dict, rows: list[dict]) -> None:
     """Rebuild prompts and decisions without inference; reject any changed dependency."""
-    selected = [c for c in cases if c["split"] == manifest["split"]]
+    selected = [c for c in cases if c["split"] == manifest["split"]
+                and (manifest.get("family") is None or c["family"] == manifest["family"])]
     if {c["sample_id"]: c["case_hash"] for c in selected} != manifest["cases"]:
         raise ValueError("Replay cases differ from run manifest")
     for case in selected:

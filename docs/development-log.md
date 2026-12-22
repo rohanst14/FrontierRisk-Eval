@@ -64,3 +64,26 @@ and broader assurance claims remain separate research requirements.
   plus opening context under the same 5,000-character cap. Source-file excerpts stay
   head/tail. Oversized claim sections now fail explicitly. Prior development attempts
   retain their original prompts/hashes and are not pooled with the revised run.
+
+## Free public-runner execution, frozen before held-out inference
+
+- The native local run completed selection/report calls but remained slow. It was
+  stopped before evaluation, with its three completed responses retained. The in-flight review did not return a
+  response; a separate stop note records that limitation. Public
+  records are in results/attempts/v05-native-local; these attempts are not pooled with
+  the public-runner experiment.
+- Added a standard ubuntu-latest public-repository Actions workflow. It uses only
+  public source/model downloads and CPU inference, with contents-read permission,
+  finite timeouts and seven-day artifact retention. No paid API, larger paid runner,
+  secrets or external model service is used.
+- The public CPU config sets four threads. Development qualification precedes seven
+  complete family shards; no family is removed on failure. Merger checks all cases,
+  raw response hashes, source/config/backend agreement and complete decisions before
+  analysis. Sharding changes scheduling, not benchmark units or estimands.
+- Every job exports attempted responses without source-bearing prompts. Complete
+  artifacts are verified and reconstructible from pinned sources and templates.
+
+- A native/process interruption can prevent Python from returning even an error
+  response. Added an fsync'd start ledger before every new model call. Pending calls
+  are explicit and cannot silently retry on resume. Complete release/merge validation
+  requires a one-to-one match between all started calls and returned responses.

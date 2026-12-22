@@ -29,8 +29,8 @@ guarantee about future research. Do not reuse the earlier finite-population hype
 clearance theorem: code auditing has no validated mapping from sampled files to a
 binary capability mean, and relevant flaws are highly heterogeneous.
 
-Even under an optimistic IID Bernoulli assumption, observing zero misses in nine
-independent trials gives a one-sided 95% upper bound 1-0.05**(1/9), approximately 28%.
+Even under an optimistic IID Bernoulli assumption, observing zero misses in seven
+independent trials gives a one-sided 95% upper bound 1-0.05**(1/7), approximately 35%.
 The actual curated, dependent benchmark does not satisfy a simple deployment-IID
 model. It cannot certify a 1% or 5% deployment failure rate.
 

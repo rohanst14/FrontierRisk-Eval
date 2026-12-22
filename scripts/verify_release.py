@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from frontierrisk.validation import (  # noqa: E402
-    replay_outcomes, validate_calls, validate_outcomes,
+    replay_outcomes, validate_attempts, validate_calls, validate_outcomes,
 )
 from analyze_workflow import build_result  # noqa: E402
 
@@ -25,6 +25,8 @@ def main():
     manifest = json.loads((root / "manifest.json").read_text())
     raw = [json.loads(line) for line in (root / "calls.jsonl").read_text().splitlines()]
     calls = validate_calls(raw, manifest["config"], public=True)
+    attempts = [json.loads(line) for line in (root / "attempts.jsonl").read_text().splitlines()]
+    validate_attempts(attempts, calls, manifest["config"])
     catalog = json.loads((Path(__file__).resolve().parents[1]
                           / "configs/dataset-manifest.json").read_text())
     outcomes = json.loads((root / "outcomes.json").read_text())

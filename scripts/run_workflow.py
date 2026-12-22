@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=["development", "evaluation"], required=True)
+    parser.add_argument("--family", help="Collect one complete family as a parallel-run shard")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     if (config.get("protocol_version") != "0.5"
@@ -52,7 +53,8 @@ def main() -> None:
     expected_cases = {r["sample_id"]: r["case_hash"] for r in frozen["samples"]}
     if {r["sample_id"]: r["case_hash"] for r in cases} != expected_cases:
         raise ValueError("Case membership differs from frozen reference catalog")
-    selected = [c for c in cases if c["split"] == args.split]
+    selected = [c for c in cases if c["split"] == args.split
+                and (args.family is None or c["family"] == args.family)]
     if not selected:
         raise ValueError("Empty experiment")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -66,6 +68,7 @@ def main() -> None:
     backend_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                       for p in native_dir.glob("*.so")}
     manifest = {"config": config, "config_hash": digest(config), "split": args.split,
+                "family": args.family,
                 "cases": {c["sample_id"]: c["case_hash"] for c in selected},
                 "source_hashes": sources, "llama_cpp_python": importlib.metadata.version(
                     "llama-cpp-python"), "python": platform.python_version(),

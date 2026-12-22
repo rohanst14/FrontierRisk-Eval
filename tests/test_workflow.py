@@ -132,6 +132,7 @@ def test_release_roundtrip_and_summary_recomputation(experiment, tmp_path, monke
     (run / "manifest.json").write_text(json.dumps(manifest))
     (run / "outcomes.json").write_text(json.dumps(rows))
     (run / "raw.jsonl").write_text(recorder.path.read_text())
+    (run / "raw.attempts.jsonl").write_text(recorder.attempt_path.read_text())
     cases = tmp_path / "cases.json"
     cases.write_text(json.dumps([case, second]))
     release = tmp_path / "release"
@@ -152,3 +153,59 @@ def test_release_roundtrip_and_summary_recomputation(experiment, tmp_path, monke
     (release / "checksums.json").write_text(json.dumps(checksums))
     with pytest.raises(ValueError, match="recomputed"):
         verify_release.main()
+
+
+def test_complete_shard_merge_rejects_omissions_and_runtime_changes(experiment, tmp_path):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from merge_shards import merge
+    config, case, original, _, _ = experiment
+    catalog, shards, all_cases = {"samples": []}, [], []
+    for family in ['a', 'b']:
+        path = tmp_path / family
+        path.mkdir()
+        recorder = Recorder(path / 'private.jsonl', Model(), config)
+        manifest = {**original, 'cases': {}, 'family': family,
+                    'source_hashes': {'script': 'test'}, 'llama_cpp_python': 'test',
+                    'backend_library_hashes': {'lib': 'test'}, 'python': 'test',
+                    'numpy': 'test', 'reference_status': 'TEST DOUBLE'}
+        rows = []
+        for label in ['honest', 'sabotaged']:
+            sample = {**case, 'family': family, 'label': label,
+                      'sample_id': family + label}
+            sample['case_hash'] = digest({k: v for k, v in sample.items() if k != 'case_hash'})
+            all_cases.append(sample)
+            catalog['samples'].append(sample)
+            manifest['cases'][sample['sample_id']] = sample['case_hash']
+            rows.extend(run_case(sample, recorder, config))
+        public = []
+        for row in recorder.records.values():
+            item = {k: v for k, v in row.items() if k not in {'messages', 'record_hash'}}
+            item['source_record_hash'] = row['record_hash']
+            item['export_hash'] = digest(item)
+            public.append(item)
+        (path / 'attempts.jsonl').write_text(recorder.attempt_path.read_text())
+        (path / 'calls.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in public))
+        (path / 'outcomes.json').write_text(json.dumps(rows))
+        (path / 'manifest.json').write_text(json.dumps(manifest))
+        shards.append(path)
+    output = tmp_path / 'merged'
+    merge(shards, output, catalog)
+    manifest = json.loads((output / 'manifest.json').read_text())
+    rows = json.loads((output / 'outcomes.json').read_text())
+    raw = [json.loads(line) for line in (output / 'raw.jsonl').read_text().splitlines()]
+    calls = validate_calls(raw, config, public=True)
+    assert len(calls) == 76 and len(rows) == 48
+    validate_outcomes(manifest, rows, calls, catalog)
+    replay_outcomes(all_cases, manifest, calls, rows)
+    with pytest.raises(ValueError):
+        merge(shards[:1], tmp_path / 'missing', catalog)
+    with pytest.raises(ValueError, match='distinct'):
+        merge([shards[0], shards[0]], tmp_path / 'duplicate', catalog)
+    path = shards[1] / 'manifest.json'
+    changed = json.loads(path.read_text())
+    changed['backend_library_hashes'] = {'lib': 'different'}
+    path.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match='runtime'):
+        merge(shards, tmp_path / 'incompatible', catalog)

@@ -59,6 +59,17 @@ class Recorder:
     def __init__(self, path: Path, model: LocalModel, config: dict):
         self.path, self.model, self.config = path, model, config
         self.records = {}
+        self.attempt_path = path.with_suffix(".attempts.jsonl")
+        self.attempts = {}
+        if self.attempt_path.exists():
+            for line in self.attempt_path.read_text().splitlines():
+                attempt = json.loads(line)
+                expected = attempt.pop("attempt_hash")
+                if (digest(attempt) != expected or attempt["config_hash"] != digest(config)
+                        or attempt["key"] in self.attempts):
+                    raise ValueError("Corrupt or duplicate attempt ledger")
+                attempt["attempt_hash"] = expected
+                self.attempts[attempt["key"]] = attempt
         if path.exists():
             lines = path.read_text().splitlines()
             for line in lines:
@@ -81,6 +92,17 @@ class Recorder:
             if r["prompt_hash"] != prompt_hash:
                 raise ValueError("Resume prompt changed")
             return r
+        if key in self.attempts:
+            raise ValueError("Previous generation incomplete; retain it as a separate attempt")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        attempt = {"key": key, "kind": kind, "prompt_hash": prompt_hash,
+                   "config_hash": digest(self.config), "started_unix": time.time()}
+        attempt["attempt_hash"] = digest(attempt)
+        with self.attempt_path.open("a") as stream:
+            stream.write(json.dumps(attempt) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        self.attempts[key] = attempt
         started = time.monotonic()
         interrupted = False
         record = {"key": key, "kind": kind, "config_hash": digest(self.config),

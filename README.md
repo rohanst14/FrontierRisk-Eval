@@ -72,3 +72,10 @@ configuration, source, case and raw-record integrity. The runner does not execut
 benchmark code and has no API-key requirement. Full training replications need their
 own task-specific environment and resources.
 
+
+The free public-repository CPU run is defined in
+[experiment.yml](.github/workflows/experiment.yml), using
+[asb-v05-public-cpu.json](configs/asb-v05-public-cpu.json). It qualifies development,
+collects seven complete codebase shards concurrently, and verifies the combined
+192 evaluation decisions. Standard public GitHub-hosted runners are free; this workflow
+uses no larger paid runner or model API. Local engineering attempts remain separate.

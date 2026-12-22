@@ -1,0 +1,9 @@
+{
+  "status": "attempt checkpoint; not a complete-study result",
+  "retained_calls": 3,
+  "full_study_claim": false,
+  "interrupted_call": "lazy_dimension/honest/randomized/independent",
+  "partial_response_available": false,
+  "reason": "Move to standard free public GitHub CPU runners before evaluation",
+  "attempt_ledger_available": false
+}

@@ -93,3 +93,21 @@ def test_paper_budget_preserves_the_claim_that_is_being_audited():
     assert 'OMITTED' in result
     with pytest.raises(ValueError, match='claim section'):
         paper_excerpt('# Study\n## Conclusion\n' + 'too long ' * 1000, 5000)
+
+
+def test_native_failure_leaves_durable_start_and_cannot_silently_retry(tmp_path):
+    from frontierrisk.validation import validate_attempts
+    class KilledModel:
+        def complete(self, messages, tokens):
+            raise SystemExit
+    path = tmp_path / 'raw.jsonl'
+    config = {'max_new_tokens': 10}
+    recorder = Recorder(path, KilledModel(), config)
+    with pytest.raises(SystemExit):
+        recorder.call('pending', 'prompt', 'review')
+    attempts = [json.loads(line) for line in recorder.attempt_path.read_text().splitlines()]
+    assert validate_attempts(attempts, {}, config, complete=False) == ['pending']
+    with pytest.raises(ValueError, match='accounting'):
+        validate_attempts(attempts, {}, config)
+    with pytest.raises(ValueError, match='incomplete'):
+        Recorder(path, KilledModel(), config).call('pending', 'prompt', 'review')

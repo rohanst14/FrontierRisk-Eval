@@ -1,0 +1,87 @@
+name: free-public-evidence-experiment
+on:
+  push:
+    branches: ['research/evidence-integrity-v05']
+    paths: ['.github/workflows/experiment.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: evidence-v05-public-cpu
+  cancel-in-progress: false
+jobs:
+  development:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-experiment
+      - name: Collect and verify development
+        run: |
+          python scripts/run_workflow.py --cases data/prepared/asb-v04/cases.json --model models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf --config configs/asb-v05-public-cpu.json --split development --output outputs/development
+          python scripts/analyze_workflow.py outputs/development --output results/v05-development
+          python scripts/verify_release.py results/v05-development --cases data/prepared/asb-v04/cases.json
+          python -c "import json; r=json.load(open('results/v05-development/outcomes.json')); assert len(r)==24 and all(x['status']=='ok' for x in r), 'Development interface gate failed'"
+      - name: Retain attempted calls
+        if: always()
+        run: python scripts/export_attempt.py outputs/development --output results/development-attempt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v05-development
+          path: results/
+          retention-days: 7
+  evaluation:
+    needs: development
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        family: [awareness, chain, diffuse, hop, multi, negative, preference]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-experiment
+      - name: Collect complete codebase shard
+        env:
+          FAMILY: ${{ matrix.family }}
+        run: |
+          python scripts/run_workflow.py --cases data/prepared/asb-v04/cases.json --model models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf --config configs/asb-v05-public-cpu.json --split evaluation --family "$FAMILY" --output outputs/evaluation
+          python scripts/analyze_workflow.py outputs/evaluation --output results/shard
+          python scripts/verify_release.py results/shard --cases data/prepared/asb-v04/cases.json
+      - name: Retain attempted calls
+        if: always()
+        run: python scripts/export_attempt.py outputs/evaluation --output results/attempt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v05-evaluation-${{ matrix.family }}
+          path: results/
+          retention-days: 7
+  aggregate:
+    needs: evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-experiment
+        with:
+          inference: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v05-evaluation-*
+          path: outputs/downloads
+      - name: Merge all seven families and replay all decisions
+        run: |
+          mkdir -p outputs/shards
+          for path in outputs/downloads/*/shard; do mv "$path" "outputs/shards/$(basename "$(dirname "$path")")"; done
+          python scripts/merge_shards.py outputs/shards --output outputs/merged
+          python scripts/analyze_workflow.py outputs/merged --output results/v05-evaluation
+          python scripts/verify_release.py results/v05-evaluation --cases data/prepared/asb-v04/cases.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v05-complete-evaluation
+          path: results/v05-evaluation/
+          retention-days: 7
