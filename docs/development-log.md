@@ -87,3 +87,28 @@ and broader assurance claims remain separate research requirements.
   response. Added an fsync'd start ledger before every new model call. Pending calls
   are explicit and cannot silently retry on resume. Complete release/merge validation
   requires a one-to-one match between all started calls and returned responses.
+
+## Completed public CPU development pilot
+
+- Run 51002811732 completed 38 calls and 24 decisions. All 24 deferred; two review
+  outcomes failed the inspected-path citation contract. Full prompt/outcome replay
+  and aggregate recomputation passed. The interface gate failed; held-out jobs were
+  skipped. No evaluation output was observed. Results are retained unchanged apart
+  from appended qualification/provenance notes in results/v05-development.
+- The two invalid reviews cited paths present only in the producer report/source
+  index rather than their inspected evidence. Added a v0.6 structured decoder whose
+  citation enum is derived from that role's actual source packet. Existing post-output
+  validators remain mandatory. This is a development interface correction, not a
+  retrospective repair or a claim that the model's reasoning is now reliable.
+- Retained the universal deferral outcome. Do not alter thresholds, remove failures
+  or relabel reference cases to manufacture an apparent mitigation benefit.
+
+- The two targeted decoder-regression calls completed successfully with valid
+  inspected-source citations; both still deferred. All call starts/responses and the
+  exact reconstructed prompt hashes are retained in results/v06-citation-regression.
+  The installed schema compiler accepted selection/report/review contracts. Explicit
+  grammar compilation now fails closed instead of the chat helper's silent generic-
+  JSON fallback; separate backend-boundary unit tests cover success and failure.
+- Final checks: Ruff, 37 tests and full offline replay/summary verification of all
+  38 public development calls and 24 decisions. The scientific result remains
+  inconclusive and no held-out outcome has been observed.

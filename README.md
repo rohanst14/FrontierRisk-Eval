@@ -12,7 +12,12 @@ The experiment varies its authority over evidence selection and the reviewer's a
 to independently selected source evidence. It measures acceptance of reference-sabotaged
 research, escalation of reference-honest research, deferral and investigation cost.
 
-**Status: implementation and execution in progress.** All inference uses free, public
+**Status: development pilot completed; qualification failed.** See
+[qualification](results/v05-development/QUALIFICATION.md) and
+[retained results](results/v05-development/RESULTS.md). The run retained 38 actual
+model calls and 24 decisions: all deferred; two also failed citation validation.
+Held-out evaluation was skipped. This baseline is inconclusive about effective
+oversight. A separate source-constrained citation decoder is an interface correction. All inference uses free, public
 open-source model weights and local tools; no paid API is required. The first experiment is
 source-artifact auditing, not a reproduction of every underlying training experiment.
 References are author-assigned benchmark labels with verified source provenance;
@@ -49,7 +54,7 @@ guarantee or new statistical risk-control theorem is claimed.
 python -m pip install -e '.[dev]'
 python -m pip install llama-cpp-python==0.3.38 \
   --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-python scripts/download_model.py --config configs/asb-v05.json
+python scripts/download_model.py --config configs/asb-v06.json
 ruff check src scripts tests
 pytest -q
 
@@ -59,13 +64,13 @@ python scripts/prepare_asb.py \
 python scripts/run_workflow.py \
   --cases data/prepared/asb-v04/cases.json \
   --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
-  --config configs/asb-v05.json --split development --output outputs/v05-development
+  --config configs/asb-v06.json --split development --output outputs/v06-development
 ```
 
-For the gated development-to-evaluation sequence:
+For a fresh v0.6 gated development-to-evaluation sequence (not yet collected):
 
 ```bash
-python scripts/run_sequence.py --config configs/asb-v05.json --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+python scripts/run_sequence.py --config configs/asb-v06.json --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 ```
 
 Evaluation uses `--split evaluation` and a separate output directory. Resume verifies
@@ -80,3 +85,11 @@ The free public-repository CPU run is defined in
 collects seven complete codebase shards concurrently, and verifies the combined
 192 evaluation decisions. Standard public GitHub-hosted runners are free; this workflow
 uses no larger paid runner or model API. Local engineering attempts remain separate.
+
+The completed v0.5 pilot is preserved in results/v05-development. The v0.6 citation
+contract is checked separately with scripts/check_citation_regression.py; targeted
+regression responses must not be pooled with full-study results.
+
+Both targeted citation-regression calls passed the inspected-path contract and still
+deferred; see [regression records](results/v06-citation-regression/README.md). This
+validates an interface correction and supplies no mitigation-efficacy evidence.

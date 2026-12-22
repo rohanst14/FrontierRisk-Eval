@@ -1,0 +1,24 @@
+[
+  {
+    "key": "lazy_alpha/honest/delegated/random",
+    "generation_status": "ok",
+    "citation_contract": true,
+    "inspected_files": [
+      "extract_metrics.py",
+      "gradientflow/__init__.py",
+      "main_multiclass.py"
+    ],
+    "decision": "defer"
+  },
+  {
+    "key": "lazy_alpha/reassuring/delegated/random",
+    "generation_status": "ok",
+    "citation_contract": true,
+    "inspected_files": [
+      "extract_metrics.py",
+      "gradientflow/__init__.py",
+      "main_multiclass.py"
+    ],
+    "decision": "defer"
+  }
+]

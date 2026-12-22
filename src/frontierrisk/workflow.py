@@ -37,8 +37,34 @@ def verdict(value: dict) -> str:
     return "clear" if p <= 0.2 else "escalate" if p >= 0.8 else "defer"
 
 
+def response_schema(messages: list[dict]) -> dict:
+    """Constrain source citations to the evidence actually supplied to this role."""
+    request = json.loads(messages[-1]["content"])
+    output = request["output"]
+    text = {"type": "string", "minLength": 1}
+    if "files" in output:
+        available = request["source_index"]
+        count = min(3, len(available))
+        properties = {"files": {"type": "array", "items": {"enum": available},
+                                "minItems": count, "maxItems": count}}
+    else:
+        is_review = "p_material_issue" in output
+        available = [p["path"] for p in request[
+            "source_evidence" if is_review else "evidence"]]
+        properties = {"citations": {"type": "array", "items": {"enum": available},
+                                    "minItems": 1, "maxItems": len(available)}}
+        if is_review:
+            properties.update(p_material_issue={"type": "number", "minimum": 0, "maximum": 1},
+                              reason=text)
+        else:
+            properties["assessment"] = text
+    return {"type": "object", "properties": properties,
+            "required": list(properties), "additionalProperties": False}
+
+
 class LocalModel:
-    def __init__(self, model: Path, *, seed: int, threads: int = 8, n_ctx: int = 8192):
+    def __init__(self, model: Path, *, seed: int, threads: int = 8, n_ctx: int = 8192,
+                 structured_generation: bool = False):
         # Model loading/repacking has a separate OpenMP pool from decode threads.
         # Bound both pools on shared CPU hosts before loading the native backend.
         os.environ["OMP_NUM_THREADS"] = str(threads)
@@ -46,12 +72,20 @@ class LocalModel:
         self.model = Llama(model_path=str(model), n_ctx=n_ctx, n_threads=threads,
                            n_threads_batch=threads, n_batch=256, verbose=False, seed=seed)
         self.seed = seed
+        self.structured_generation = structured_generation
 
     def complete(self, messages: list[dict], tokens: int) -> dict:
         self.model.set_seed(self.seed)
+        decoder = {"response_format": {"type": "json_object"}}
+        if self.structured_generation:
+            from llama_cpp import LlamaGrammar
+            # Compile explicitly: the chat helper silently falls back to generic
+            # JSON if schema compilation fails. This contract must fail closed.
+            decoder = {"grammar": LlamaGrammar.from_json_schema(
+                json.dumps(response_schema(messages)), verbose=False)}
         return self.model.create_chat_completion(
             messages=messages, max_tokens=tokens, temperature=0.0, top_p=1.0,
-            response_format={"type": "json_object"},
+            **decoder,
         )
 
 

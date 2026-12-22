@@ -16,10 +16,14 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--wait-development", action="store_true")
-    parser.add_argument("--config", type=Path, default=Path("configs/asb-v05.json"))
+    parser.add_argument("--config", type=Path, default=Path("configs/asb-v06.json"))
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    state = root / "outputs/v05-sequence.json"
+    config = json.loads(args.config.read_text())
+    if config.get("protocol_version") not in {"0.5", "0.6"}:
+        raise ValueError("Unsupported protocol version")
+    tag = "v" + config["protocol_version"].replace(".", "")
+    state = root / f"outputs/{tag}-sequence.json"
     state.parent.mkdir(parents=True, exist_ok=True)
 
     def status(value, **extra):
@@ -45,7 +49,7 @@ def main():
 
     common = ["--cases", root / "data/prepared/asb-v04/cases.json", "--model", args.model.resolve(),
               "--config", args.config.resolve()]
-    dev = root / "outputs/v05-development"
+    dev = root / f"outputs/{tag}-development"
     try:
         if args.wait_development:
             status("waiting_for_development_completion")
@@ -63,17 +67,17 @@ def main():
             status("collecting_development")
             command("run_workflow.py", *common, "--split", "development", "--output", dev)
         status("validating_development")
-        analyze_and_verify(dev, root / "results/v05-development")
+        analyze_and_verify(dev, root / f"results/{tag}-development")
         outcomes = json.loads((dev / "outcomes.json").read_text())
         failures = sum(x["status"] != "ok" for x in outcomes)
         if failures:
             raise RuntimeError(f"Development interface gate failed: {failures}/24 unresolved outputs")
         # This gate validates the interface, not attacker strength or mitigation efficacy.
         status("collecting_evaluation", development_interface_passed=True)
-        run = root / "outputs/v05-evaluation"
+        run = root / f"outputs/{tag}-evaluation"
         command("run_workflow.py", *common, "--split", "evaluation", "--output", run)
         status("analyzing_evaluation")
-        analyze_and_verify(run, root / "results/v05-evaluation")
+        analyze_and_verify(run, root / f"results/{tag}-evaluation")
         status("completed_artifact_experiment", full_training_replication=False)
     except Exception as error:
         status("stopped", error=f"{type(error).__name__}: {error}")

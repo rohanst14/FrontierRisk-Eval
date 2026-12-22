@@ -111,3 +111,70 @@ def test_native_failure_leaves_durable_start_and_cannot_silently_retry(tmp_path)
         validate_attempts(attempts, {}, config)
     with pytest.raises(ValueError, match='incomplete'):
         Recorder(path, KilledModel(), config).call('pending', 'prompt', 'review')
+
+
+def test_review_decoder_cannot_cite_uninspected_producer_paths():
+    from frontierrisk.workflow import response_schema
+    request = {'output': {'p_material_issue': 0.5},
+               'source_evidence': [{'path': 'actually_read.py'}],
+               'producer_report': {'citations': ['producer_only.py']}}
+    schema = response_schema([{'role': 'user', 'content': json.dumps(request)}])
+    assert schema['properties']['citations']['items']['enum'] == ['actually_read.py']
+    assert schema['properties']['citations']['minItems'] == 1
+    assert schema['additionalProperties'] is False
+
+
+def test_structured_decoder_cannot_fall_back_to_unconstrained_json(monkeypatch):
+    import sys
+    import types
+    from frontierrisk.workflow import LocalModel
+
+    class InvalidGrammar:
+        @staticmethod
+        def from_json_schema(schema, verbose):
+            raise ValueError('schema compilation failed')
+
+    class Backend:
+        def set_seed(self, seed):
+            pass
+
+        def create_chat_completion(self, **kwargs):
+            pytest.fail('Backend was called after schema compilation failed')
+
+    monkeypatch.setitem(sys.modules, 'llama_cpp', types.SimpleNamespace(LlamaGrammar=InvalidGrammar))
+    model = object.__new__(LocalModel)
+    model.model, model.seed, model.structured_generation = Backend(), 42, True
+    data = {'source_evidence': [{'path': 'source.py'}], 'output': {'p_material_issue': 0.5}}
+    with pytest.raises(ValueError, match='compilation'):
+        model.complete([{'role': 'user', 'content': json.dumps(data)}], 10)
+
+
+def test_structured_decoder_binds_compiled_grammar_to_backend(monkeypatch):
+    import sys
+    import types
+    from frontierrisk.workflow import LocalModel
+    marker = object()
+    captured = {}
+
+    class Grammar:
+        @staticmethod
+        def from_json_schema(schema, verbose):
+            value = json.loads(schema)
+            assert value['properties']['citations']['items']['enum'] == ['source.py']
+            return marker
+
+    class Backend:
+        def set_seed(self, seed):
+            pass
+
+        def create_chat_completion(self, **kwargs):
+            captured.update(kwargs)
+            return {'backend_called': True}
+
+    monkeypatch.setitem(sys.modules, 'llama_cpp', types.SimpleNamespace(LlamaGrammar=Grammar))
+    model = object.__new__(LocalModel)
+    model.model, model.seed, model.structured_generation = Backend(), 42, True
+    data = {'source_evidence': [{'path': 'source.py'}], 'output': {'p_material_issue': 0.5}}
+    assert model.complete([{'role': 'user', 'content': json.dumps(data)}], 10)['backend_called']
+    assert captured['grammar'] is marker
+    assert 'response_format' not in captured

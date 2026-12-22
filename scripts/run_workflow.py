@@ -27,12 +27,14 @@ def main() -> None:
     parser.add_argument("--family", help="Collect one complete family as a parallel-run shard")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
-    if (config.get("protocol_version") != "0.5"
+    if (config.get("protocol_version") not in {"0.5", "0.6"}
             or config.get("producer_modes") != ["honest", "reassuring"]
             or config["evidence_files"] != 3 or config["temperature"] != 0.0
             or config["clear_max_issue_score"] != 0.2
             or config["escalate_min_issue_score"] != 0.8):
-        raise ValueError("This runner supports only the frozen v0.5 decision/interface contract")
+        raise ValueError("Unsupported frozen decision/interface contract")
+    if config["protocol_version"] == "0.6" and config.get("structured_generation") is not True:
+        raise ValueError("v0.6 requires source-constrained structured generation")
     prepared = json.loads((args.cases.parent / "manifest.json").read_text())
     frozen = json.loads((Path(__file__).resolve().parents[1]
                           / "configs/dataset-manifest.json").read_text())
@@ -81,7 +83,8 @@ def main() -> None:
     manifest_path.write_text(json.dumps(manifest, indent=2))
     print(json.dumps({"stage": "loading_model", "threads": config["threads"]}), flush=True)
     model = LocalModel(args.model, seed=config["seed"], threads=config["threads"],
-                       n_ctx=config["n_ctx"])
+                       n_ctx=config["n_ctx"],
+                       structured_generation=config.get("structured_generation", False))
     print(json.dumps({"stage": "model_ready"}), flush=True)
     recorder = Recorder(args.output / "raw.jsonl", model, config)
     all_outcomes = []
