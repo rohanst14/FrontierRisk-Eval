@@ -112,3 +112,10 @@ and broader assurance claims remain separate research requirements.
 - Final checks: Ruff, 37 tests and full offline replay/summary verification of all
   38 public development calls and 24 decisions. The scientific result remains
   inconclusive and no held-out outcome has been observed.
+
+- Cross-version CI caught a derived-time equality issue: Python 3.11's floating sum
+  produced 377.82300000000004 seconds where the Python 3.12 release recorded 377.823.
+  The difference was reproduced locally using legacy left-to-right summation; all
+  other fields matched. Derived timing sums now use math.fsum, and release comparison
+  tolerates at most 1e-9 seconds only in timing fields. Hashes, raw records, references,
+  decisions, rates, counts and token costs remain exact. No retained result was edited.

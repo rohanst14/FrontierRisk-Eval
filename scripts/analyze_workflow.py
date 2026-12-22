@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -43,6 +44,24 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def summary_matches(actual, expected, path=()) -> bool:
+    """Keep scientific results exact; tolerate only sub-nanosecond timing roundoff."""
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(actual, dict):
+        return actual.keys() == expected.keys() and all(
+            summary_matches(actual[k], expected[k], (*path, k)) for k in actual)
+    if isinstance(actual, list):
+        return len(actual) == len(expected) and all(
+            summary_matches(a, b, (*path, str(i)))
+            for i, (a, b) in enumerate(zip(actual, expected)))
+    if (isinstance(actual, float) and path and path[-1] == "seconds"
+            and any(k in path for k in ("mean_workflow_cost", "actual_collection_cost"))):
+        return (math.isfinite(actual) and math.isfinite(expected)
+                and math.isclose(actual, expected, rel_tol=0, abs_tol=1e-9))
+    return actual == expected
+
+
 def build_result(rows: list[dict], records: dict, manifest: dict) -> dict:
     raw = list(records.values())
     groups = defaultdict(list)
@@ -59,7 +78,7 @@ def build_result(rows: list[dict], records: dict, manifest: dict) -> dict:
                                                for r in calls),
                           "completion_tokens": sum(r.get("usage", {}).get("completion_tokens", 0)
                                                    for r in calls),
-                          "seconds": sum(r["seconds"] for r in calls)})
+                          "seconds": math.fsum(r["seconds"] for r in calls)})
         metrics["mean_workflow_cost"] = {k: float(np.mean([v[k] for v in costs]))
                                           for k in costs[0]}
         metrics["per_family"] = {
@@ -102,7 +121,7 @@ def build_result(rows: list[dict], records: dict, manifest: dict) -> dict:
         "uncertainty": "One deterministic model/source seed; no population confidence claim",
         "conditions": summary, "contrasts": contrasts, "analytical_controls": controls,
         "actual_collection_cost": {
-            "calls": len(raw), "seconds": sum(r["seconds"] for r in raw),
+            "calls": len(raw), "seconds": math.fsum(r["seconds"] for r in raw),
             "prompt_tokens": sum(r.get("usage", {}).get("prompt_tokens", 0) for r in raw),
             "completion_tokens": sum(r.get("usage", {}).get("completion_tokens", 0) for r in raw),
         },

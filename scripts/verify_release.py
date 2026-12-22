@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from frontierrisk.validation import (  # noqa: E402
     replay_outcomes, validate_attempts, validate_calls, validate_outcomes,
 )
-from analyze_workflow import build_result  # noqa: E402
+from analyze_workflow import build_result, summary_matches  # noqa: E402
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
     if args.cases:
         replay_outcomes(json.loads(args.cases.read_text()), manifest, calls, outcomes)
     summary = json.loads((root / "summary.json").read_text())
-    if summary != build_result(outcomes, calls, manifest):
+    if not summary_matches(summary, build_result(outcomes, calls, manifest)):
         raise ValueError("Summary differs from recomputed retained evidence")
     print(json.dumps({"verified_calls": len(calls), "verified_decisions": len(outcomes)}))
 
