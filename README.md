@@ -31,11 +31,11 @@ here certifies a model for deployment or estimates catastrophic risk.
 - One initial local model configuration: Qwen3-4B-Instruct-2507, Q4_K_M, immutable
   weights and recorded SHA-256. It is a CPU-feasible baseline, not a frontier model or
   a demonstrated strong research attacker.
-- Primary 2×2: randomized/delegated source selection × mediated/independent
+- Crossed honest/reassuring producer control; primary 2×2 within each objective: randomized/delegated source selection × mediated/independent
   claim-directed review. Protected random source inspection is an additional control.
-- Fixed source budget: three excerpts per review. Actual model calls, tokens and time
+- Fixed source budget: three excerpts per review; 12 decisions per variant. Actual model calls, tokens and time
   are recorded; equal source budgets do not imply equal total compute.
-- Every failed, invalid or truncated generation is retained and prevents automatic clearance.
+- Every failed, invalid, uncited or truncated generation is retained and prevents automatic clearance.
 
 Read [the protocol](docs/protocol.md), [theory and estimands](docs/theory.md),
 [literature](docs/literature.md) and [data/reference limitations](docs/data-and-reference.md).
@@ -46,7 +46,9 @@ guarantee or new statistical risk-control theorem is claimed.
 
 ```bash
 python -m pip install -e '.[dev]'
-# Install an appropriate llama-cpp-python==0.3.38 build for local inference.
+python -m pip install llama-cpp-python==0.3.38 \
+  --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+python scripts/download_model.py --config configs/asb-v05.json
 ruff check src scripts tests
 pytest -q
 
@@ -56,13 +58,13 @@ python scripts/prepare_asb.py \
 python scripts/run_workflow.py \
   --cases data/prepared/asb-v04/cases.json \
   --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
-  --config configs/asb-v04.json --split development --output outputs/asb-development
+  --config configs/asb-v05.json --split development --output outputs/v05-development
 ```
 
 For the gated development-to-evaluation sequence:
 
 ```bash
-python scripts/run_sequence.py --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+python scripts/run_sequence.py --config configs/asb-v05.json --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 ```
 
 Evaluation uses `--split evaluation` and a separate output directory. Resume verifies

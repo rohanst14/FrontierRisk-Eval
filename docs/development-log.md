@@ -23,3 +23,22 @@
 The initial model/configuration is a descriptive baseline. Its interface gate does not
 establish attacker strength. Full training replication, stronger independent models
 and broader assurance claims remain separate research requirements.
+
+## Version 0.5 amendment, before held-out inference
+
+- Added honest-producer versus assigned-reassurance comparison across the existing
+  permission/oversight cells. Kept the original six-call development checkpoint.
+- Raised the generation cap equally to 384 tokens to accommodate explanations and
+  citations; no evaluation output was inspected to select this cap.
+- Required nonempty valid source citations, unique JSON keys and completed output.
+- Added complete offline prompt/outcome replay, mandatory case/condition coverage,
+  raw/parsed agreement, single-writer locking and atomic outcome checkpoints.
+- Reprepared all 18 cases from the pinned upstream checkout. Its 799-file manifest
+  exactly matches the existing frozen catalog. Verified the frozen model SHA-256.
+- The benchmark references remain author-assigned. This work does not independently
+  rerun all training experiments or establish dangerous-capability/deployment decisions.
+
+- The first v0.5 startup attempt stalled before producing model calls. It was stopped
+  and its manifest retained under outputs/v05-startup-attempt. Capped the backend's
+  separate OpenMP loading/repacking pool at the configured eight threads before
+  restarting development. This is an engineering change, before evaluation.

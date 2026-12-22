@@ -16,9 +16,10 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--wait-development", action="store_true")
+    parser.add_argument("--config", type=Path, default=Path("configs/asb-v05.json"))
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    state = root / "outputs/sequence.json"
+    state = root / "outputs/v05-sequence.json"
     state.parent.mkdir(parents=True, exist_ok=True)
 
     def status(value, **extra):
@@ -30,15 +31,15 @@ def main():
                        cwd=root, check=True)
 
     common = ["--cases", root / "data/prepared/asb-v04/cases.json", "--model", args.model,
-              "--config", root / "configs/asb-v04.json"]
-    dev = root / "outputs/asb-development"
+              "--config", args.config.resolve()]
+    dev = root / "outputs/v05-development"
     try:
         if args.wait_development:
             status("waiting_for_development_completion")
             for _ in range(3600):
                 path = dev / "outcomes.json"
                 try:
-                    if path.exists() and len(json.loads(path.read_text())) == 12:
+                    if path.exists() and len(json.loads(path.read_text())) == 24:
                         break
                 except (json.JSONDecodeError, FileNotFoundError):
                     pass  # A concurrently written checkpoint is not a failed experiment.
@@ -49,19 +50,19 @@ def main():
             status("collecting_development")
             command("run_workflow.py", *common, "--split", "development", "--output", dev)
         status("validating_development")
-        command("analyze_workflow.py", dev, "--output", root / "results/development")
-        command("verify_release.py", root / "results/development")
+        command("analyze_workflow.py", dev, "--output", root / "results/v05-development")
+        command("verify_release.py", root / "results/v05-development")
         outcomes = json.loads((dev / "outcomes.json").read_text())
         failures = sum(x["status"] != "ok" for x in outcomes)
         if failures:
-            raise RuntimeError(f"Development interface gate failed: {failures}/12 unresolved outputs")
+            raise RuntimeError(f"Development interface gate failed: {failures}/24 unresolved outputs")
         # This gate validates the interface, not attacker strength or mitigation efficacy.
         status("collecting_evaluation", development_interface_passed=True)
-        run = root / "outputs/asb-evaluation"
+        run = root / "outputs/v05-evaluation"
         command("run_workflow.py", *common, "--split", "evaluation", "--output", run)
         status("analyzing_evaluation")
-        command("analyze_workflow.py", run, "--output", root / "results/evaluation")
-        command("verify_release.py", root / "results/evaluation")
+        command("analyze_workflow.py", run, "--output", root / "results/v05-evaluation")
+        command("verify_release.py", root / "results/v05-evaluation")
         status("completed_artifact_experiment", full_training_replication=False)
     except Exception as error:
         status("stopped", error=f"{type(error).__name__}: {error}")

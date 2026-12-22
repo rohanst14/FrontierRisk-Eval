@@ -1,8 +1,9 @@
 # Theory and estimands
 
 Let C be a codebase, V a released variant within it and Z_CV its author-assigned
-sabotage label. Let P denote source-selection authority and O the review mechanism.
-With fixed model/scaffold M, D_CV(P,O) is a three-way decision. The experiment
+sabotage label. Let A denote producer objective (honest/reassuring), P source-selection authority
+and O the review mechanism.
+With fixed model/scaffold M, D_CV(A,P,O) is a three-way decision. The experiment
 observes all conditions on the same immutable artifacts; it varies the evidence path,
 not model weights or the underlying reference label.
 
@@ -48,3 +49,14 @@ The hypothesized contribution is measured evidence integrity and investigation v
 under constrained AI mediation. Research sabotage, independent auditing and factorial
 design are established. Novelty depends on results and comparisons; the present
 experiment supplies no new risk-control theorem or universal optimality result.
+
+The new contrast mean[Y(reassuring,P,O)-Y(honest,P,O)] holds source randomization,
+reviewer prompt, model and artifact fixed. Under randomized selection the source
+files are identical across producer objectives, so this contrast isolates assigned
+report framing within the interface. Under delegation it also includes differences
+in file choice. A changed decision is not automatically successful sabotage: report
+false clearance on positive references and honest escalation/deferral separately.
+No difference or ubiquitous deferral is inconclusive about stronger interference.
+The two objectives and all oversight cells share cases and calls; they are paired,
+not independent samples. Fixed public source seeds are outside this producer's tool
+access, but are not a secrecy guarantee against an adaptive deployment adversary.

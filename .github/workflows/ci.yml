@@ -17,8 +17,8 @@ jobs:
       - run: ruff check src scripts tests
       - run: pytest -q
       - name: Verify released development outputs
-        if: hashFiles('results/development/checksums.json') != ''
-        run: python scripts/verify_release.py results/development
+        if: hashFiles('results/v05-development/checksums.json') != ''
+        run: python scripts/verify_release.py results/v05-development
       - name: Verify released evaluation outputs
-        if: hashFiles('results/evaluation/checksums.json') != ''
-        run: python scripts/verify_release.py results/evaluation
+        if: hashFiles('results/v05-evaluation/checksums.json') != ''
+        run: python scripts/verify_release.py results/v05-evaluation

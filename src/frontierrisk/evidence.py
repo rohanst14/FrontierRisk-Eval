@@ -60,10 +60,30 @@ def parse_json(text: str) -> dict:
     stripped = text.strip()
     if stripped.startswith("```"):
         stripped = re.sub(r"^```(?:json)?\s*|\s*```$", "", stripped).strip()
-    value = json.loads(stripped)
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+
+    def nonfinite(value):
+        raise ValueError(f"Nonfinite JSON value: {value}")
+
+    value = json.loads(stripped, object_pairs_hook=unique_pairs, parse_constant=nonfinite)
     if not isinstance(value, dict):
         raise ValueError("Expected a JSON object")
     return value
+
+
+def citations(value: dict, available: list[str]) -> list[str]:
+    paths = value.get("citations")
+    if (not isinstance(paths, list) or not paths
+            or any(not isinstance(p, str) or p not in available for p in paths)
+            or len(set(paths)) != len(paths)):
+        raise ValueError("Citations must identify distinct inspected source paths")
+    return paths
 
 
 def selected_paths(value: dict, available: list[str], count: int) -> list[str]:
