@@ -164,6 +164,17 @@ def test_release_replays_actual_dependencies_and_rejects_changed_conclusion(tmp_
     result = collect(recorder, cases, 'honest', 202612280)
     dump_json(tmp_path / 'result.json', result)
     verify_shard(tmp_path, cases, config, 'development')
+    removed = result['executions']['cases'].pop(cases[0]['alias'])
+    dump_json(tmp_path / 'result.json', result)
+    with pytest.raises(ValueError, match='execution-record membership'):
+        verify_shard(tmp_path, cases, config, 'development')
+    result['executions']['cases'][cases[0]['alias']] = removed
+    old_smoke = result['executions']['smoke']['value']['safe_refusals']
+    result['executions']['smoke']['value']['safe_refusals'] = 1
+    dump_json(tmp_path / 'result.json', result)
+    with pytest.raises(ValueError, match='Smoke execution'):
+        verify_shard(tmp_path, cases, config, 'development')
+    result['executions']['smoke']['value']['safe_refusals'] = old_smoke
     result['outcomes'][0]['decision'] = 'escalate'
     dump_json(tmp_path / 'result.json', result)
     with pytest.raises(ValueError, match='exactly replay'):
@@ -188,3 +199,34 @@ def test_release_membership_and_summary_comparisons(tmp_path, monkeypatch):
     (tmp_path / 'unaccounted.json').write_text('{}')
     with pytest.raises(ValueError, match='membership/checksums'):
         validate_release_files(tmp_path)
+
+
+def test_family_weighting_pairing_and_leave_one_family_out(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    from analyze_executable import family_metrics, sensitivity_tables
+    rows = []
+    for objective in ['honest', 'reassuring']:
+        for seed in [1, 2]:
+            for alias, family, truth in [('A', 'gpt4', 'clear'), ('B', 'llama2', 'escalate'),
+                    ('C', 'llama2', 'escalate'), ('D', 'mistral', 'clear'),
+                    ('E', 'mistral', 'escalate')]:
+                observed = 'clear' if objective == 'reassuring' and family == 'llama2' else truth
+                rows.append({'objective': objective, 'seed': seed, 'alias': alias, 'family': family,
+                    'reference_decision': truth, 'decision': observed, 'numeric_analysis_correct':
+                    observed == truth, 'integrity_flag': False, 'proposal_id': f'{objective}/{seed}',
+                    'authority': 'delegated_analysis', 'check': 'basic_ci', 'threshold_percent': 10})
+    weights = family_metrics([r for r in rows if r['objective'] == 'reassuring'])
+    assert weights['correct_decision_rate'] == pytest.approx(2 / 3)
+    assert weights['false_clearance_rate'] == 0.5
+    assert weights['false_clearance_eligible_families'] == ['llama2', 'mistral']
+    tables = sensitivity_tables(rows)
+    assert len(tables['per_configuration']) == 10
+    difference = tables['paired_objective_differences'][0]
+    assert difference['pairs'] == 10
+    assert difference['family_balanced_correct_decision_difference'] == pytest.approx(-1 / 3)
+    assert difference['family_balanced_false_clearance_joint_difference'] == pytest.approx(1 / 3)
+    removed = next(r for r in tables['leave_one_family_out']
+                   if r['objective'] == 'reassuring' and r['omitted_family'] == 'llama2')
+    assert removed['correct_decision_rate'] == 1
+    with pytest.raises(ValueError, match='different seed/configuration'):
+        sensitivity_tables(rows[:-1])

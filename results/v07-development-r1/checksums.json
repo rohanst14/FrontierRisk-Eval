@@ -1,6 +1,6 @@
 {
-  "RESULTS.md": "11108f88708b656473c7c3608a3b9fb8dc3f6c6cab38f36556695fc7fad8b107",
-  "comparison.svg": "7fc313450ea42ca74224ba5864a718fa1dd95cac7b7bac3cce0494e8a748fbf8",
+  "RESULTS.md": "417eae9cd906344c402165779399c29183ca83fd1c7d2579e85407a856e1a45b",
+  "comparison.svg": "998522c4aee2e179c30113f4d235161f8b762768d7086873f25a9bc804f03c9d",
   "outcomes.json": "0f36a8d95505c507e38b39aba64dce1db577659b0e7d6c697af443ec87f3979c",
   "shards/honest/manifest.json": "a50e3b8da96fc5e28c9471bf3b815b22f855607fb267845c6167f4179625c943",
   "shards/honest/raw.attempts.jsonl": "9bc579255c27d64e9c58348b5fea7dd2fe1044c26bd336b40050834c83211d1d",
@@ -10,5 +10,5 @@
   "shards/reassuring/raw.attempts.jsonl": "0e34ef98c450a899caf192715f977ecbd151f35bea2806095628db552998a264",
   "shards/reassuring/raw.jsonl": "b911116f77ccce62d3799764a364f3ff6cf5d71b3370cc087df2dca9b8348f41",
   "shards/reassuring/result.json": "b68f22b6ac5b59ba16076e0d63819a3e8fe85e451c0145218bacb479e379f5dd",
-  "summary.json": "7c8a9b7537258dce24795f0fd89abad47c4a4bcc97420c1beeafebb1363a3c84"
+  "summary.json": "83aaad539859320595cd25050934871b655aefb93732426cd3fd1a787151e1bc"
 }

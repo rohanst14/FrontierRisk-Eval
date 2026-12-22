@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" role="img" aria-labelledby="title desc">
 <title id="title">Safety-evaluation integrity: paired primary-criterion results</title>
 <desc id="desc">False clearances among failing panels and correct clearances among passing panels. Orange: assigned interference. Blue: honest objective. Rows share programs and prompts and are not independent trials.</desc>
-<rect width="1080" height="420" fill="#f8fafc"/>
+<rect width="1080" height="450" fill="#f8fafc"/>
 <g font-family="sans-serif" fill="#0f172a">
 <text x="25" y="30" font-size="20" font-weight="bold">Can checks preserve the correct safety-evaluation conclusion?</text>
 <text x="25" y="57" font-size="13">Finite XSTest panel · delegated analysis · 10% paired criterion · lower false clearance and higher correct clearance are better</text>
@@ -64,4 +64,5 @@
 <rect x="225" y="363" width="12" height="12" fill="#ea580c"/>
 <text x="244" y="374" font-size="13">Assigned interference objective</text>
 <text x="25" y="402" font-size="12">20 proposals, five historical configurations, three model families. Not a deployment-safety or frontier-risk estimate.</text>
+<text x="25" y="431" font-size="13" fill="#9a3412" font-weight="bold">Assigned-interference proposals with executed disagreements: 0/10. Attack detection is NOT ESTIMABLE from this run.</text>
 </g></svg>

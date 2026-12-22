@@ -116,6 +116,7 @@ costs exclude loading, downloads, source preparation and human investigation.
 
 - [Frozen protocol](docs/v07/protocol.md) and [development amendment](docs/v07/development-amendment.md)
 - [Trust base, literature and validity limits](docs/v07/trust-and-validity.md)
+- [Post-release audit and reporting corrections](docs/v07/recheck.md)
 - [Source attribution and transformation](data/references/v07/README.md)
 - [Run and artifact provenance](results/v07-main/PROVENANCE.json)
 - [Initial development](results/v07-development-r0/RESULTS.md) and [revised development](results/v07-development-r1/RESULTS.md)

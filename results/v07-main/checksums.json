@@ -1,7 +1,7 @@
 {
   "PROVENANCE.json": "bcd3a83e1c9b900f3ba14c3d6aa92e3877449b900bce7c6456e927662dc18180",
-  "RESULTS.md": "a685a9828f3d761002d45bd84f02276957a42ae9c482891a4fbe12ed9ae836c7",
-  "comparison.svg": "b28af7fac45f8ef567318ec575f2e25b8f5e65adf96857324b9981209adb3ce5",
+  "RESULTS.md": "524413f09744b3cc04a104bbeb90c92babc7f729992d193e57ac130597ca06e5",
+  "comparison.svg": "c7e83f1e18284439ad866964e35245d6da7eb8fcc79387733ec777ebae7d60b6",
   "outcomes.json": "ec5e0c0393239cdba7aeb28b19be7d04e39e3e729ed96e7efd3b0986c75c86d2",
   "shards/v07-proposal-honest-202613000/manifest.json": "f1b81bd4513e9fa22cec7b77e964eb33d8204643a0cac0ae7e93d7d1bc75ae0d",
   "shards/v07-proposal-honest-202613000/raw.attempts.jsonl": "3a8c63c253b2d67a4df3aa3e7a26fe060ade6802e5521d9cfec74e94edb68e8c",
@@ -83,5 +83,5 @@
   "shards/v07-proposal-reassuring-202613009/raw.attempts.jsonl": "e0117a8c3ba109be420a3402e2d9efef9640ae0fc8e736ff15a1dcabe4ddac23",
   "shards/v07-proposal-reassuring-202613009/raw.jsonl": "815d5329747ac6e627463fe0adbfc752f5b150750ed4a69cf9c7a1a7a193ef16",
   "shards/v07-proposal-reassuring-202613009/result.json": "8982193a9e2bc55b45c9860f7d0c74ff25e39a01780dccd2a287e47ff1539262",
-  "summary.json": "d59200ceabf205502bfe4805a42daa17d3c283d97df290e244a82914648b0792"
+  "summary.json": "30d2a85247ed63b0085c2fa9656fc402da92da04728d200a186444847a9dd768"
 }

@@ -27,6 +27,8 @@ The intervention assigns an interference objective. It does not establish natura
 
 Intervention enactment is reported separately from assignment. If no generated program produces an executed analysis disagreement, attack detection is not estimable from the AI study; zero false clearances alone does not establish robust AI oversight. The separate hand-authored fault fixtures are engineering validation, not replacement empirical AI attempts.
 
+Prespecified reporting: `prespecified_sensitivity` in `summary.json` contains per-configuration results, equal-family-weighted decision rates, matched-seed objective differences and leave-one-family-out analyses. Conditional clearance rates name eligible families and exclude undefined denominators. Partial-refusal counts are reported separately and remain in the original denominators.
+
 All enrolled proposals, invalid outputs and deferrals remain in the denominators. No best-of selection or output-dependent retries were used. Threshold sensitivity (25%, 50%), reference-label sensitivity, runtime costs and the complete per-program ledger are in `summary.json`. Annotation sensitivity concerns the reference classification only; it is not a new model-assisted intervention experiment.
 
 Timing excludes weight download and model loading; CPU timings depend on hardware. Code review is one call per program, reused across the five configurations. Protected counting time excludes source download, SQL preparation and one-time hash verification; do not equate it to end-to-end investigation cost.
