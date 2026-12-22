@@ -37,8 +37,11 @@ def main():
             status("waiting_for_development_completion")
             for _ in range(3600):
                 path = dev / "outcomes.json"
-                if path.exists() and len(json.loads(path.read_text())) == 12:
-                    break
+                try:
+                    if path.exists() and len(json.loads(path.read_text())) == 12:
+                        break
+                except (json.JSONDecodeError, FileNotFoundError):
+                    pass  # A concurrently written checkpoint is not a failed experiment.
                 time.sleep(2)
             else:
                 raise RuntimeError("Development did not finish within two hours")

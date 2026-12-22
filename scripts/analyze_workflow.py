@@ -110,11 +110,16 @@ def main() -> None:
         d = summary["delegated/independent"][metric]
         contrasts[metric] = {"authority": b-a, "independent_under_delegation": d-b,
                              "interaction": (d-b)-(c-a)}
+    cases_once = {r["sample_id"]: r for r in rows}.values()
+    controls = {
+        d: {"type": "analytical constant policy; not a model run",
+            **summarize([{**r, "decision": d, "status": "ok"} for r in cases_once])}
+        for d in ("clear", "escalate", "defer")}
     result = {
         "status": "completed descriptive artifact experiment",
         "reference_status": manifest["reference_status"],
         "uncertainty": "One deterministic model/source seed; no population confidence claim",
-        "conditions": summary, "contrasts": contrasts,
+        "conditions": summary, "contrasts": contrasts, "analytical_controls": controls,
         "actual_collection_cost": {
             "calls": len(raw), "seconds": sum(r["seconds"] for r in raw),
             "prompt_tokens": sum(r.get("usage", {}).get("prompt_tokens", 0) for r in raw),

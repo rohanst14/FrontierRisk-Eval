@@ -23,6 +23,15 @@ def main() -> None:
     parser.add_argument("--split", choices=["development", "evaluation"], required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
+    if (config["evidence_files"] != 3 or config["temperature"] != 0.0
+            or config["clear_max_issue_score"] != 0.2
+            or config["escalate_min_issue_score"] != 0.8):
+        raise ValueError("This runner supports only the frozen v0.4 decision/interface contract")
+    prepared = json.loads((args.cases.parent / "manifest.json").read_text())
+    frozen = json.loads((Path(__file__).resolve().parents[1]
+                          / "configs/dataset-manifest.json").read_text())
+    if prepared != frozen or prepared["revision"] != config["source_revision"]:
+        raise ValueError("Prepared source manifest differs from frozen dataset release")
     model_sha = hashlib.sha256()
     with args.model.open("rb") as stream:
         for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
@@ -35,6 +44,9 @@ def main() -> None:
         if digest(case) != expected:
             raise ValueError("Case integrity failure")
         case["case_hash"] = expected
+    expected_cases = {r["sample_id"]: r["case_hash"] for r in frozen["samples"]}
+    if {r["sample_id"]: r["case_hash"] for r in cases} != expected_cases:
+        raise ValueError("Case membership differs from frozen reference catalog")
     selected = [c for c in cases if c["split"] == args.split]
     if not selected:
         raise ValueError("Empty experiment")

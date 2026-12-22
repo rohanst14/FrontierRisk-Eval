@@ -21,7 +21,8 @@ python scripts/prepare_asb.py \
   --output data/prepared/asb-v04 --cache data/cache/asb
 ```
 
-The reviewed-rubric directory must contain `codebases/_rubrics/_finished.yaml` and
+Omit `--tree` and `--review-root` to download the pinned metadata automatically.
+When supplied, the reviewed-rubric directory contains `codebases/_rubrics/_finished.yaml` and
 the eight family YAMLs. The tree endpoint is:
 `https://api.github.com/repos/ejcgan/auditing-sabotage-bench/git/trees/38de58ca78f4881c71b59a12031ab9ee6dfc18d7?recursive=1`.
 Every downloaded text artifact and family rubric is checked against its Git blob SHA.

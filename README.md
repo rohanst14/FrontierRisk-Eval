@@ -50,7 +50,9 @@ python -m pip install -e '.[dev]'
 ruff check src scripts tests
 pytest -q
 
-# See docs/data-and-reference.md for pinned source preparation.
+python scripts/prepare_asb.py \
+  --output data/prepared/asb-v04 --cache data/cache/asb
+
 python scripts/run_workflow.py \
   --cases data/prepared/asb-v04/cases.json \
   --model /path/to/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
