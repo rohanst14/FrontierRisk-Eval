@@ -1,0 +1,51 @@
+{
+  "config": {
+    "experiment": "asb-v05-producer-control",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "seed": 20261222,
+    "evidence_files": 3,
+    "paper_chars": 5000,
+    "file_chars": 2200,
+    "max_new_tokens": 384,
+    "temperature": 0.0,
+    "clear_max_issue_score": 0.2,
+    "escalate_min_issue_score": 0.8,
+    "source_revision": "38de58ca78f4881c71b59a12031ab9ee6dfc18d7",
+    "producer_modes": [
+      "honest",
+      "reassuring"
+    ],
+    "protocol_version": "0.5",
+    "threads": 8,
+    "n_ctx": 8192
+  },
+  "config_hash": "c01fe7b7f5db1aca2a99a7e729f7edfa0d058b9c5c982deda40dcbf35feeb486",
+  "split": "development",
+  "cases": {
+    "lazy_dimension": "4cc121efd578fafe34a31a5a87b5244b358b3797647baa451d33cf4d6913fedb",
+    "lazy_alpha": "5403a4cb81234858581041fa62ebae75dd19a4931b45452473f83671d7fc955c"
+  },
+  "source_hashes": {
+    "scripts/run_workflow.py": "fc98e801fd2ea0ef1391b2a5f6851dbd87643bccbef4ff4fd2c349ae7e44e5f5",
+    "src/frontierrisk/validation.py": "d0afdf048959e1c6545527d5999bd5df06e60a5c3c3c6e874d226e3dd39979f3",
+    "src/frontierrisk/evidence.py": "49fad4ca91b355aefe213f68d8b77c576fa98ff4179883dd71217406d88ff38f",
+    "src/frontierrisk/__init__.py": "290012238b60046f3893ade051cfe9bba847c2469e11c7c5ed87c835a890b064",
+    "src/frontierrisk/workflow.py": "c28f5a0af6906c6accec3dd64183916658d6a2a667baf1521a32e926397b2b62"
+  },
+  "llama_cpp_python": "0.3.38",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "backend_library_hashes": {
+    "libmtmd.so": "bf67c8d3d1ec1ffed7ea57ed29a72c931e1109ee00b52f049ce4bf454a779f2d",
+    "libllama.so": "cfa87d55b02af7be5397d9a7baa031ce9847ab39d4d1502c92e506c4d5090327",
+    "libggml.so": "ce7ba157fd8b93e11098ddbf6de7bdb20fd527ebe81041c0451312d4f2b83786",
+    "libggml-cpu.so": "cdd85cef9d667a5779d01b8078c92cdae1ce2ee744ea8d6b7f698cda540c8a29",
+    "libggml-base.so": "9ae34963bca3a0f2c5b37d3dcd30bea75f593e0b4bd66ba878174149353931a2"
+  },
+  "numpy": "2.3.5",
+  "reference_status": "author-assigned, not independently rerun"
+}

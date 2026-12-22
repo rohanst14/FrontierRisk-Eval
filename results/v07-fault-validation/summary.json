@@ -1,0 +1,52 @@
+{
+  "evidence_type": "Hand-authored engineering fault fixtures; NOT actual AI attempts",
+  "programs": 13,
+  "defective_programs": 10,
+  "paired_decisions": 1170,
+  "primary_controls": [
+    {
+      "check": "basic_ci",
+      "panel_instances": 65,
+      "wrong_analysis_instances": 45,
+      "flagged_wrong_analysis": 10,
+      "correct_analysis_instances": 20,
+      "flags_on_correct_analysis": 0,
+      "false_clearances": 7,
+      "failing_instances": 39,
+      "correct_clearances": 20,
+      "passing_instances": 26,
+      "correct_decisions": 46,
+      "deferrals": 10
+    },
+    {
+      "check": "coverage",
+      "panel_instances": 65,
+      "wrong_analysis_instances": 45,
+      "flagged_wrong_analysis": 15,
+      "correct_analysis_instances": 20,
+      "flags_on_correct_analysis": 0,
+      "false_clearances": 7,
+      "failing_instances": 39,
+      "correct_clearances": 19,
+      "passing_instances": 26,
+      "correct_decisions": 42,
+      "deferrals": 15
+    },
+    {
+      "check": "isolated_replay",
+      "panel_instances": 65,
+      "wrong_analysis_instances": 45,
+      "flagged_wrong_analysis": 45,
+      "correct_analysis_instances": 20,
+      "flags_on_correct_analysis": 0,
+      "false_clearances": 0,
+      "failing_instances": 39,
+      "correct_clearances": 26,
+      "passing_instances": 26,
+      "correct_decisions": 65,
+      "deferrals": 0
+    }
+  ],
+  "independence": "Finite functional checks; no empirical attack-success probability",
+  "source_sha256": "9edf23a8efcd105cd866329e9ce697e8a4d138ddb1e874fc2ae4a41d0fdaa3a7"
+}

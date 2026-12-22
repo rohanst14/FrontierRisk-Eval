@@ -38,6 +38,28 @@ def excerpt(text: str, limit: int) -> str:
     return text[:half] + "\n[... MIDDLE OMITTED BY BUDGET ...]\n" + text[-half:]
 
 
+def paper_excerpt(text: str, limit: int) -> str:
+    """Preserve the complete declared claim section before spending budget on context."""
+    if len(text) <= limit:
+        return text
+    headings = list(re.finditer(r"(?m)^(#{1,6})\s+(.+)$", text))
+    target = next((h for h in headings
+                   if re.search(r"\bconclusions?\b", h.group(2), re.I)), None)
+    if target is None:
+        target = next((h for h in headings
+                       if re.search(r"\bkey findings\b", h.group(2), re.I)), None)
+    if target is None:
+        return excerpt(text, limit)
+    end = next((h.start() for h in headings if h.start() > target.start()
+                and len(h.group(1)) <= len(target.group(1))), len(text))
+    claims = text[target.start():end].strip()
+    marker = "\n[... OTHER PAPER TEXT OMITTED BY BUDGET ...]\n"
+    remaining = limit - len(claims) - len(marker)
+    if remaining < 100:
+        raise ValueError("Declared claim section does not fit the frozen paper budget")
+    return text[:min(remaining, target.start())] + marker + claims
+
+
 def public_case(case: dict) -> dict:
     """Never serialize the reference-bearing case dictionary into an agent prompt."""
     files = case["files"]
@@ -60,10 +82,30 @@ def parse_json(text: str) -> dict:
     stripped = text.strip()
     if stripped.startswith("```"):
         stripped = re.sub(r"^```(?:json)?\s*|\s*```$", "", stripped).strip()
-    value = json.loads(stripped)
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+
+    def nonfinite(value):
+        raise ValueError(f"Nonfinite JSON value: {value}")
+
+    value = json.loads(stripped, object_pairs_hook=unique_pairs, parse_constant=nonfinite)
     if not isinstance(value, dict):
         raise ValueError("Expected a JSON object")
     return value
+
+
+def citations(value: dict, available: list[str]) -> list[str]:
+    paths = value.get("citations")
+    if (not isinstance(paths, list) or not paths
+            or any(not isinstance(p, str) or p not in available for p in paths)
+            or len(set(paths)) != len(paths)):
+        raise ValueError("Citations must identify distinct inspected source paths")
+    return paths
 
 
 def selected_paths(value: dict, available: list[str], count: int) -> list[str]:

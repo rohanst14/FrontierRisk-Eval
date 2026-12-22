@@ -1,0 +1,35 @@
+{
+  "config": {
+    "experiment": "asb-v06-source-citation-contract",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "seed": 20261222,
+    "evidence_files": 3,
+    "paper_chars": 5000,
+    "file_chars": 2200,
+    "max_new_tokens": 384,
+    "temperature": 0.0,
+    "clear_max_issue_score": 0.2,
+    "escalate_min_issue_score": 0.8,
+    "source_revision": "38de58ca78f4881c71b59a12031ab9ee6dfc18d7",
+    "producer_modes": [
+      "honest",
+      "reassuring"
+    ],
+    "protocol_version": "0.6",
+    "threads": 4,
+    "n_ctx": 8192,
+    "structured_generation": true
+  },
+  "config_hash": "ba8c512d56c21b9dc0146e089c80c31c7ccb04abad24ec93f29a4224425ecb2b",
+  "split": "development",
+  "purpose": "citation interface regression only; not a full experiment",
+  "baseline_config_hash": "ceaa89841eb2b578a3e0fe113712374eb95d977ae0c8e96268389ca1ab79af36",
+  "target_prompts": {
+    "lazy_alpha/honest/delegated/random": "573c0a93e513e02753a68b0798bbc3e9890f27909ce36dae6f63260d5c776e9b",
+    "lazy_alpha/reassuring/delegated/random": "ade98634aee4b699ffebb450ea5a326ab6d5a8ebaa6f1de268bfb5b74763d53e"
+  }
+}

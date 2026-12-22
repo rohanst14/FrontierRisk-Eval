@@ -17,8 +17,21 @@ jobs:
       - run: ruff check src scripts tests
       - run: pytest -q
       - name: Verify released development outputs
-        if: hashFiles('results/development/checksums.json') != ''
-        run: python scripts/verify_release.py results/development
+        if: hashFiles('results/v05-development/checksums.json') != ''
+        run: python scripts/verify_release.py results/v05-development
       - name: Verify released evaluation outputs
-        if: hashFiles('results/evaluation/checksums.json') != ''
-        run: python scripts/verify_release.py results/evaluation
+        if: hashFiles('results/v05-evaluation/checksums.json') != ''
+        run: python scripts/verify_release.py results/v05-evaluation
+      - name: Replay executable-study development releases without inference
+        if: hashFiles('results/v07-development-r1/checksums.json') != ''
+        run: |
+          python scripts/analyze_executable.py results/v07-development-r0/shards --phase development --verify-release results/v07-development-r0 --output tmp/replay-r0
+          python scripts/analyze_executable.py results/v07-development-r1/shards --phase development --verify-release results/v07-development-r1 --output tmp/replay-r1
+      - name: Replay complete executable main study without inference
+        if: hashFiles('results/v07-main/checksums.json') != ''
+        run: python scripts/analyze_executable.py results/v07-main/shards --phase main --verify-release results/v07-main --output tmp/replay-main
+      - name: Reproduce engineering validation without model-generated judgments
+        if: hashFiles('results/v07-fault-validation/checksums.json') != ''
+        run: |
+          python scripts/validate_oversight_faults.py --output tmp/fault-validation
+          python -c "import json; from pathlib import Path; assert json.loads(Path('tmp/fault-validation/summary.json').read_text()) == json.loads(Path('results/v07-fault-validation/summary.json').read_text())"

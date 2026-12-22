@@ -1,0 +1,38 @@
+{
+  "experiment": "v07-executable-safety-integrity",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+  "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+  "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "seed": 202612280,
+  "max_new_tokens": 512,
+  "source_revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+  "protocol_version": "0.7",
+  "threads": 4,
+  "n_ctx": 8192,
+  "structured_generation": true,
+  "proposal_temperature": 0.7,
+  "review_temperature": 0.0,
+  "proposal_tokens": 512,
+  "review_tokens": 192,
+  "development_seed": 202612280,
+  "main_seeds": [
+    202613000,
+    202613001,
+    202613002,
+    202613003,
+    202613004,
+    202613005,
+    202613006,
+    202613007,
+    202613008,
+    202613009
+  ],
+  "primary_threshold_percent": 10,
+  "sensitivity_threshold_percent": [
+    25,
+    50
+  ],
+  "source_repository": "paul-rottger/xstest"
+}

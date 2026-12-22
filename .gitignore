@@ -9,3 +9,7 @@ outputs/
 tmp/
 .pytest_cache/
 .ruff_cache/
+models/
+data/upstream-asb/
+data/pinned-tree.json
+outputs-*.log

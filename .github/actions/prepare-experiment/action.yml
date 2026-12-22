@@ -1,0 +1,29 @@
+name: Prepare public experiment
+description: Install open-source tools and verify the pinned public inputs
+inputs:
+  inference:
+    default: 'true'
+    description: Whether to install the local inference runtime and download weights
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      run: |
+        python -m pip install -e '.[dev]' numpy==2.3.5 PyYAML==6.0.3 scipy==1.17.0
+        ruff check src scripts tests
+        pytest -q
+    - if: inputs.inference == 'true'
+      shell: bash
+      run: |
+        python -m pip install llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+        python scripts/download_model.py --config configs/asb-v05-public-cpu.json
+    - shell: bash
+      run: |
+        git init data/upstream-asb
+        git -C data/upstream-asb remote add origin https://github.com/ejcgan/auditing-sabotage-bench.git
+        git -C data/upstream-asb fetch --depth 1 origin 38de58ca78f4881c71b59a12031ab9ee6dfc18d7
+        git -C data/upstream-asb checkout --detach FETCH_HEAD
+        python scripts/prepare_asb.py --checkout data/upstream-asb --cache data/cache/asb --output data/prepared/asb-v04

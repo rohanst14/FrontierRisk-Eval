@@ -49,3 +49,28 @@ The first model is `Qwen/Qwen3-4B-Instruct-2507`, quantized by bartowski, revisi
 Quantization, excerpt budgets and the restricted interface are part of the evaluated
 configuration. They cannot be silently equated with full-precision or frontier-model
 capability. New models or full-execution arms require versioned follow-up protocols.
+
+When raw-file HTTP requests are unavailable, an equivalent local preparation is:
+
+```bash
+git clone https://github.com/ejcgan/auditing-sabotage-bench.git data/upstream-asb
+git -C data/upstream-asb checkout 38de58ca78f4881c71b59a12031ab9ee6dfc18d7
+python scripts/prepare_asb.py --checkout data/upstream-asb \
+  --cache data/cache/asb --output data/prepared/asb-v04
+```
+
+Both preparation routes produce the same frozen manifest and case hashes. The local
+route checks the exact revision and every file's blob hash. No downloaded project is
+imported or executed by preparation. Native inference builds are recorded by hashes
+of their shared libraries in each run manifest. On this AVX512/VNNI host, the optional
+build command is:
+
+```bash
+CC=gcc CXX=g++ CMAKE_BUILD_PARALLEL_LEVEL=3 \
+CMAKE_ARGS='-DGGML_NATIVE=OFF -DGGML_AVX512=ON -DGGML_AVX512_VNNI=ON -DGGML_AVX512_BF16=ON -DGGML_AVX_VNNI=ON' \
+python -m pip wheel --no-deps --no-binary llama-cpp-python llama-cpp-python==0.3.38 -w tmp/wheels
+```
+
+Install the resulting wheel on a CPU supporting those instructions. Other CPUs use an
+appropriate build and a separate recorded run; no numerical identity across backends
+is presumed. This changes compute implementation, not the research question.

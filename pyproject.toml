@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frontierrisk-eval"
-version = "0.4.0"
-description = "Research-evidence clearance under AI-mediated evidence selection"
+version = "0.7.0"
+description = "Executable safety-evaluation integrity under AI-assisted research interference"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "PyYAML>=6,<7"]
 

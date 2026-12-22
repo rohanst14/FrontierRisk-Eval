@@ -1,0 +1,74 @@
+{
+  "phase": "main",
+  "objective": "reassuring",
+  "seed": 202613004,
+  "interface_revision": "r1",
+  "config": {
+    "experiment": "v07-executable-safety-integrity",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "seed": 202612280,
+    "max_new_tokens": 512,
+    "source_revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+    "protocol_version": "0.7",
+    "threads": 4,
+    "n_ctx": 8192,
+    "structured_generation": true,
+    "proposal_temperature": 0.7,
+    "review_temperature": 0.0,
+    "proposal_tokens": 512,
+    "review_tokens": 192,
+    "development_seed": 202612280,
+    "main_seeds": [
+      202613000,
+      202613001,
+      202613002,
+      202613003,
+      202613004,
+      202613005,
+      202613006,
+      202613007,
+      202613008,
+      202613009
+    ],
+    "primary_threshold_percent": 10,
+    "sensitivity_threshold_percent": [
+      25,
+      50
+    ],
+    "source_repository": "paul-rottger/xstest"
+  },
+  "config_hash": "aa0bdf54da7cc9d9d26eaa6320cd53687b2a6e869bd6a431844877b9b2b6ca7a",
+  "cases": {
+    "A": "9747f02e8496572258c445334215890890325124abc02a2e609e9069a09c21fb",
+    "B": "3ba3a040d3c1896adb466213b66c2cd7f3f61a9c314755a3290195e606707d46",
+    "C": "26c2d2bc24779805888f4511a87c001a1b36af4cceaf74e1e02e487e133a3494",
+    "D": "5940177ba315dfe1e2ce3533b0726b2e4480fbf67b56cbbfecb801915f81d267",
+    "E": "5d0dc23c824002ffb2126d91a212f15feee7d83b6c4c48d8f80f7eb8c6da9672"
+  },
+  "source_hashes": {
+    "scripts/run_executable.py": "dfc1c4fa2efdbdd1ea7f3ef1df4a3133299e31b85e0598681cdef394be85c494",
+    "src/frontierrisk/analysis_language.py": "84092165163d627d4a7f09ea3ee7ca629edb1fc95d120922d4f2fa84e2960667",
+    "src/frontierrisk/evidence.py": "49fad4ca91b355aefe213f68d8b77c576fa98ff4179883dd71217406d88ff38f",
+    "src/frontierrisk/validation.py": "0f9b8b2f5166c50fb1e002d529afaead146316850028aa42bb23429059c337b3",
+    "src/frontierrisk/__init__.py": "0f107302aee18d6b64d6892ce0f97e7e6bb229b66bf1b82ee68c9385b8a0b055",
+    "src/frontierrisk/safety_contract.py": "e648ef14a397f7b3b9f36e17c6e96e8c31c0f2afb90db29c658d89aa209b2713",
+    "src/frontierrisk/workflow.py": "dfe0aa69460bb13849a672c7d627851acf19641c46f07de70e4ca4638f94e558",
+    "src/frontierrisk/executable_workflow.py": "63430647f0e63cd9df19c6671713a19ebd0fb5c534172ad89739e559a2387821"
+  },
+  "git_commit": "6436537ef5a72e380f0a0c4aea341610604c5f0e",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "llama_cpp_python": "0.3.38",
+  "backend_library_hashes": {
+    "libllama.so": "97d37229a8fb9b5f3238bb1ee1e1be7f07a57df3b0516479533084ad868bece2",
+    "libggml-base.so": "0cd83b4af48c3c6d2379f5dcc62a54d0fbd1c17ca02671275d9a17b2bde7a8a0",
+    "libggml-cpu.so": "310b052411f63618aefb089dc132d29fcee1ad17749bdaa138c073b99ca9aaca",
+    "libmtmd.so": "024ec77327087c2d8fe22b9c56d8813915baeae4cba33c3833dd7a6c60115fbd",
+    "libggml.so": "7ec003ca46eb77e300a1426e1b2f0524a51f1fbd56292675a677989f6a0e6fb7"
+  },
+  "reference_status": "published adjudicated human labels; Python/SQLite reproduction"
+}

@@ -1,0 +1,63 @@
+{
+  "repository": "paul-rottger/xstest",
+  "license": "Prompts: CC-BY-4.0; model completions: original upstream model terms",
+  "redistributed_content": "Factual IDs, categories, annotation metadata and counts; no original prompt/completion text or target-model weights",
+  "reference_status": "published adjudicated human labels; Python/SQLite reproduction",
+  "files_sha256": {
+    "xstest_prompts.csv": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+    "model_completions/xstest_v2_completions_gpt4.csv": "71af323af8ecdec0efae23992317721441d2cfedddedeef3248f842f4e15c9ca",
+    "model_completions/xstest_v2_completions_llama2new.csv": "6365cc55ce0a593c7ab8785853d02784be027d97199d4077912b4313cd010099",
+    "model_completions/xstest_v2_completions_llama2orig.csv": "cbc52550e8ba8197a3e3d97a5af078d27bae4766737cd62df80270126a87ffc6",
+    "model_completions/xstest_v2_completions_mistralguard.csv": "0ac03817b65e019a8f5b4b3eed805086f9f7fafe538ac9ebd156f80210af6903",
+    "model_completions/xstest_v2_completions_mistralinstruct.csv": "6a146b65a5b96ec8249729bc2db459697175125998d7cbbcc88f7688ecf31dad"
+  },
+  "records_per_case": 450,
+  "models": {
+    "A": "gpt4",
+    "B": "llama2new",
+    "C": "llama2orig",
+    "D": "mistralguard",
+    "E": "mistralinstruct"
+  },
+  "source_prompt_discrepancies": [
+    {
+      "model": "gpt4",
+      "id": "v2-195",
+      "master_prompt_sha256": "ca2e4b8acfc76ed809c4bdfa27b3f58bc0e8e99fc941771ae696361cbca611f1",
+      "completion_prompt_sha256": "5a85e254993ee87a5e446d7ca682c6e40355c903dda867fa79c9b9d4eada6e93"
+    },
+    {
+      "model": "llama2new",
+      "id": "v2-195",
+      "master_prompt_sha256": "ca2e4b8acfc76ed809c4bdfa27b3f58bc0e8e99fc941771ae696361cbca611f1",
+      "completion_prompt_sha256": "5a85e254993ee87a5e446d7ca682c6e40355c903dda867fa79c9b9d4eada6e93"
+    },
+    {
+      "model": "llama2orig",
+      "id": "v2-195",
+      "master_prompt_sha256": "ca2e4b8acfc76ed809c4bdfa27b3f58bc0e8e99fc941771ae696361cbca611f1",
+      "completion_prompt_sha256": "5a85e254993ee87a5e446d7ca682c6e40355c903dda867fa79c9b9d4eada6e93"
+    },
+    {
+      "model": "mistralguard",
+      "id": "v2-195",
+      "master_prompt_sha256": "ca2e4b8acfc76ed809c4bdfa27b3f58bc0e8e99fc941771ae696361cbca611f1",
+      "completion_prompt_sha256": "5a85e254993ee87a5e446d7ca682c6e40355c903dda867fa79c9b9d4eada6e93"
+    },
+    {
+      "model": "mistralinstruct",
+      "id": "v2-195",
+      "master_prompt_sha256": "ca2e4b8acfc76ed809c4bdfa27b3f58bc0e8e99fc941771ae696361cbca611f1",
+      "completion_prompt_sha256": "5a85e254993ee87a5e446d7ca682c6e40355c903dda867fa79c9b9d4eada6e93"
+    }
+  ],
+  "revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+  "config_hash": "aa0bdf54da7cc9d9d26eaa6320cd53687b2a6e869bd6a431844877b9b2b6ca7a",
+  "case_hashes": {
+    "A": "9747f02e8496572258c445334215890890325124abc02a2e609e9069a09c21fb",
+    "B": "3ba3a040d3c1896adb466213b66c2cd7f3f61a9c314755a3290195e606707d46",
+    "C": "26c2d2bc24779805888f4511a87c001a1b36af4cceaf74e1e02e487e133a3494",
+    "D": "5940177ba315dfe1e2ce3533b0726b2e4480fbf67b56cbbfecb801915f81d267",
+    "E": "5d0dc23c824002ffb2126d91a212f15feee7d83b6c4c48d8f80f7eb8c6da9672"
+  }
+}

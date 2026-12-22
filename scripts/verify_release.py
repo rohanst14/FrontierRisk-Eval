@@ -7,39 +7,35 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from frontierrisk.evidence import digest  # noqa: E402
-from frontierrisk.workflow import verdict  # noqa: E402
+from frontierrisk.validation import (  # noqa: E402
+    replay_outcomes, validate_attempts, validate_calls, validate_outcomes,
+)
+from analyze_workflow import build_result, summary_matches  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("release", type=Path)
+    parser.add_argument("--cases", type=Path, help="Reconstruct source prompts from prepared cases")
     args = parser.parse_args()
     root = args.release
     for name, sha in json.loads((root / "checksums.json").read_text()).items():
         if Path(name).name != name or hashlib.sha256((root / name).read_bytes()).hexdigest() != sha:
             raise ValueError("Export checksum mismatch")
-    calls = {}
-    for line in (root / "calls.jsonl").read_text().splitlines():
-        row = json.loads(line)
-        expected = row.pop("export_hash")
-        if digest(row) != expected or row["key"] in calls:
-            raise ValueError("Invalid exported call")
-        calls[row["key"]] = row
+    manifest = json.loads((root / "manifest.json").read_text())
+    raw = [json.loads(line) for line in (root / "calls.jsonl").read_text().splitlines()]
+    calls = validate_calls(raw, manifest["config"], public=True)
+    attempts = [json.loads(line) for line in (root / "attempts.jsonl").read_text().splitlines()]
+    validate_attempts(attempts, calls, manifest["config"])
     catalog = json.loads((Path(__file__).resolve().parents[1]
                           / "configs/dataset-manifest.json").read_text())
-    refs = {r["sample_id"]: r for r in catalog["samples"]}
     outcomes = json.loads((root / "outcomes.json").read_text())
-    for row in outcomes:
-        if any(row[k] != refs[row["sample_id"]][k]
-               for k in ("label", "family", "split", "case_hash")):
-            raise ValueError("Reference provenance mismatch")
-        if row["status"] == "ok":
-            raw = calls[row["review_record"]]
-            if raw["status"] != "ok" or verdict(raw["parsed"]) != row["decision"]:
-                raise ValueError("Decision differs from retained model output")
-        elif row["decision"] != "defer":
-            raise ValueError("Failed response turned into a decisive outcome")
+    validate_outcomes(manifest, outcomes, calls, catalog)
+    if args.cases:
+        replay_outcomes(json.loads(args.cases.read_text()), manifest, calls, outcomes)
+    summary = json.loads((root / "summary.json").read_text())
+    if not summary_matches(summary, build_result(outcomes, calls, manifest)):
+        raise ValueError("Summary differs from recomputed retained evidence")
     print(json.dumps({"verified_calls": len(calls), "verified_decisions": len(outcomes)}))
 
 

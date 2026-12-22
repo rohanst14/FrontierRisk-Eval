@@ -1,0 +1,10 @@
+{
+  "workflow_run": "https://github.com/rohanst14/FrontierRisk-Eval/actions/runs/51179808601",
+  "frozen_inference_commit": "6436537ef5a72e380f0a0c4aea341610604c5f0e",
+  "artifact_id": 17599151540,
+  "original_artifact_sha256": "1db9d453981c6cbb52dd98025cbd953014ccb5d4dd4d09010a4ef4fa9f48c48a",
+  "artifact_verification": "Downloaded ZIP digest matched GitHub artifact metadata before extraction",
+  "release_analysis": "Full offline replay from every retained actual call; regenerated descriptive summaries include intervention-enactment accounting",
+  "source_changes_after_inference": "No change to protected outcome engine, prompts, interpreter or inference runner; release reporting and CI were extended",
+  "charges": "No paid model APIs or paid runners; standard public GitHub Actions CPU jobs"
+}

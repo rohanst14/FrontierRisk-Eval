@@ -1,5 +1,27 @@
 # Third-party sources
 
+## XSTest reference metadata (v0.7)
+
+Paul Röttger, Hannah Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi
+and Dirk Hovy, *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours
+in Large Language Models*, NAACL 2024. Source:
+https://github.com/paul-rottger/xstest at
+`d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d`.
+Paper: https://aclanthology.org/2024.naacl-long.301/.
+
+Upstream prompts are CC-BY-4.0. Upstream completion text remains subject to the
+original Meta, Mistral and OpenAI terms, as specified by the source repository.
+Our derived release retains factual IDs/categories, human-annotation metadata
+and independently reproduced counts. It omits original prompt/completion text
+and target-model weights and does not relicense those originals. See
+`data/references/v07/README.md` for the transformation and attribution.
+
+All NEW inference uses the open Qwen model described below; published historical
+GPT-4 outputs were not obtained through a new API call. The study does not label
+GPT-4 as an open-source model.
+
+## Auditing Sabotage Bench pilot
+
 This project uses Auditing Sabotage Bench by Eric Gan, Aryan Bhatt, Buck Shlegeris,
 Julian Stastny and Vivek Hebbar. Repository: https://github.com/ejcgan/auditing-sabotage-bench
 Pinned revision: 38de58ca78f4881c71b59a12031ab9ee6dfc18d7.
