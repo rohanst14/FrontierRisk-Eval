@@ -1,0 +1,15 @@
+name: stop-v08-experiment
+on:
+  push:
+    branches: ['research/qualified-integrity-v08']
+    paths: ['.github/workflows/stop-v08.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qualified-integrity-v08
+  cancel-in-progress: true
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Experiment stopped at user request; no inference.'
