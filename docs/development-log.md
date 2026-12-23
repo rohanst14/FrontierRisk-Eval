@@ -1,5 +1,8 @@
 # Development and execution record
 
+> Historical ASB pilot log. It does not record approval to resume experiments;
+> see [the current research brief](assurance-research.md).
+
 22 December 2026:
 
 - The user fixed the question to safety-evaluation integrity and requested a single

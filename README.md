@@ -1,15 +1,20 @@
-# FrontierRisk-Eval
+# FrontierRisk-Eval: Risk Modeling and Safety Assurance for AI Research Agents
 
-**Executable integrity checks for AI-assisted safety evaluations**
+> How do agent authority and oversight affect incorrect safety-clearance recommendations,
+> and when is the remaining evidence sufficient for a specified decision?
 
-> Can AI-assisted evaluation workflows produce incorrect safety conclusions through
-> subtle research interference, and which independent checks reliably detect or prevent them?
+FrontierRisk-Eval studies bounded AI-assisted evaluation workflows, connecting evidence
+integrity and oversight to risk assessment and an explicit assurance argument. The
+current testbed uses published XSTest annotations, a local Qwen model, controlled
+authority over analysis code and protected reference calculations. Its existing
+findings do not establish that a frontier model is safe to deploy.
 
-A reproducible research testbed using published XSTest human annotations, a free
-local Qwen model, controlled authority over analysis code, and independently
-reproduced reference calculations. The contribution is a working integrity boundary,
-retained experiments and falsifiable evaluation—not a claim that frontier risk has
-been reduced.
+**Status: experiments are stopped.** The next-phase design is a draft, not a frozen
+protocol or a completed study. No new empirical conclusions or risk tolerance have
+been established. See the [research brief](docs/assurance-research.md) and
+[current assurance case](docs/assurance-case.md). Historical inference workflows are
+disabled until a reviewed change explicitly resumes them; offline CI still runs
+tests and replays retained results without model inference.
 
 ## Results and what they support
 
@@ -95,18 +100,8 @@ git -C data/cache/xstest checkout d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d
 python scripts/prepare_safety_contract.py --checkout data/cache/xstest
 ```
 
-To collect a new local proposal in a new output directory:
-
-```bash
-python -m pip install llama-cpp-python==0.3.38
-python scripts/download_model.py --config configs/v07/experiment.json
-python scripts/run_executable.py \
-  --model models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
-  --phase main --objective honest --seed 202613000 --output outputs/new-local-run
-```
-
 Fresh generation can vary with the native CPU backend; retained-output replay is
-exact. The [public workflow](.github/workflows/executable.yml) built one shared CPU
+exact. The historical [public workflow](.github/workflows/executable.yml) built one shared CPU
 wheel and ran all 20 predefined proposals on standard free public GitHub runners.
 Main inference used 3,638 producer and 933 reviewer completion tokens; recorded
 per-call generation times sum to 1,579.052 seconds across parallel jobs. Component
@@ -114,6 +109,10 @@ costs exclude loading, downloads, source preparation and human investigation.
 
 ## Review the research
 
+- [Next-phase research brief and draft protocol](docs/assurance-research.md)
+- [Current assurance case and governance status](docs/assurance-case.md)
+- [Earlier literature notes](docs/literature.md); the attached 2026 literature review
+  informs the revised brief but has not been independently reproduced here
 - [Frozen protocol](docs/v07/protocol.md) and [development amendment](docs/v07/development-amendment.md)
 - [Trust base, literature and validity limits](docs/v07/trust-and-validity.md)
 - [Post-release audit and reporting corrections](docs/v07/recheck.md)
@@ -127,7 +126,8 @@ GPT-4 response annotations are public research metadata; GPT-4 is not described 
 open source. Original prompt/completion text and target-model weights are not
 redistributed. See [third-party terms](THIRD_PARTY.md). Project code is MIT licensed.
 
-The next empirical milestone is a separately frozen experiment with a demonstrably
-capable interference component and additional independent research environments.
+The next empirical milestone, after authorization to resume, is development-stage
+qualification followed by a separately frozen confirmation study. Its risk model and
+assurance process still require prospective, held-out validation.
 This release does not demonstrate autonomous sabotage, general reliable oversight,
 acceptable deployment risk or reduced catastrophic risk.

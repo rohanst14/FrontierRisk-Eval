@@ -1,5 +1,10 @@
 # Literature and design consequences
 
+> Historical literature notes for the ASB pilot. The current research direction and
+> additional assurance and risk-modeling references are in
+> [the research brief](assurance-research.md). The earlier proposed increment below
+> is not the current project-level novelty claim.
+
 This is a targeted primary-source review, not an exhaustive systematic review.
 
 | Source | Design consequence |

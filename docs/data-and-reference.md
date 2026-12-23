@@ -1,5 +1,9 @@
 # Dataset, source integrity and reference limits
 
+> Historical ASB pilot data description. The v0.7 XSTest reference is documented
+> [separately](../data/references/v07/README.md); the current direction is in
+> [the research brief](assurance-research.md).
+
 The single dataset is Auditing Sabotage Bench, repository
 `ejcgan/auditing-sabotage-bench`, immutable revision
 `38de58ca78f4881c71b59a12031ab9ee6dfc18d7`. The upstream root declares MIT;

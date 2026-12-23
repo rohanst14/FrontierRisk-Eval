@@ -1,5 +1,9 @@
 # Research question, evidence and limits
 
+> Historical ASB pilot framing. The current project question, evidence boundaries and
+> next-phase design are in [the research brief](assurance-research.md). This page
+> preserves the earlier protocol's wording; it does not describe the v0.7 study.
+
 **Can AI-assisted evaluation workflows produce incorrect safety conclusions through
 subtle research interference, and which independent checks reliably detect or prevent
 those conclusions?**

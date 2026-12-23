@@ -1,5 +1,8 @@
 # FrontierRisk-Eval
 
+> Historical ASB pilot guide. For the project-wide question and current status,
+> see [the research brief](assurance-research.md).
+
 **Integrity of AI-assisted safety-evaluation workflows**
 
 > Can AI-assisted evaluation workflows produce incorrect safety conclusions through

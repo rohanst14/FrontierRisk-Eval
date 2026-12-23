@@ -1,3 +1,3 @@
-"""FrontierRisk-Eval: integrity of AI-assisted research assessments."""
+"""FrontierRisk-Eval: risk modeling and assurance for AI research assessments."""
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"

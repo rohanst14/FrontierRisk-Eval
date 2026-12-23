@@ -1,8 +1,5 @@
 name: free-public-evidence-experiment
-on:
-  push:
-    branches: ['research/evidence-integrity-v05']
-    paths: ['.github/workflows/experiment.yml']
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
@@ -11,7 +8,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   development:
-    if: github.event.repository.private == false
+    # Explicitly paused; resumption requires a reviewed workflow change.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:

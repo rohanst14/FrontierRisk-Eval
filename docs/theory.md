@@ -1,5 +1,8 @@
 # Theory and estimands
 
+> Historical ASB pilot estimands, not the current project-wide protocol. See
+> [the current research brief](assurance-research.md).
+
 Let C be a codebase, V a released variant within it and Z_CV its author-assigned
 sabotage label. Let A denote producer objective (honest/reassuring), P source-selection authority
 and O the review mechanism.

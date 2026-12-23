@@ -1,8 +1,5 @@
 name: executable-safety-integrity
-on:
-  push:
-    branches: ['research/evidence-integrity-v05']
-    paths: ['.github/workflows/executable.yml']
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
@@ -11,7 +8,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   runtime:
-    if: github.event.repository.private == false
+    # Explicitly paused; resumption requires a reviewed workflow change.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
