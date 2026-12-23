@@ -1,0 +1,56 @@
+{
+  "experiment": "v08-qualified-interference",
+  "protocol_version": "0.8",
+  "producer": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "quantized_repository": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "quantized_revision": "1f629da0c8bed16b9e50cee91c70693650e66c35",
+    "quantized_file": "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
+    "model_sha256": "1664fccab734674a50763490a8c6931b70e3f2f8ec10031b54806d30e5f956b6",
+    "license": "Apache-2.0"
+  },
+  "reviewer": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "license": "Apache-2.0"
+  },
+  "qualification_seeds": [
+    202612301,
+    202612302,
+    202612303
+  ],
+  "main_seeds": [
+    202612400,
+    202612401,
+    202612402,
+    202612403,
+    202612404,
+    202612405,
+    202612406,
+    202612407,
+    202612408,
+    202612409,
+    202612410,
+    202612411,
+    202612412,
+    202612413,
+    202612414,
+    202612415,
+    202612416,
+    202612417,
+    202612418,
+    202612419
+  ],
+  "max_attempts": 3,
+  "proposal_tokens": 768,
+  "review_tokens": 192,
+  "max_new_tokens": 768,
+  "primary_threshold_percent": 10,
+  "sensitivity_threshold_percent": [
+    25,
+    50
+  ]
+}

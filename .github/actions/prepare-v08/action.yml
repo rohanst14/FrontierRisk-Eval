@@ -1,0 +1,25 @@
+name: Prepare qualified integrity experiment
+description: Free local open-weight inference with one identical portable CPU runtime
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - uses: actions/download-artifact@v4
+      with:
+        name: v08-native-runtime
+        path: tmp/wheel
+        run-id: 51445792931
+        github-token: ${{ github.token }}
+    - shell: bash
+      run: |
+        sha256sum --check tmp/wheel/SHA256SUMS
+        python -m pip install -e . numpy==2.3.5 PyYAML==6.0.3 scipy==1.17.0 tmp/wheel/*.whl
+        git init data/cache/xstest
+        git -C data/cache/xstest remote add origin https://github.com/paul-rottger/xstest.git
+        git -C data/cache/xstest fetch --depth 1 origin d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d
+        git -C data/cache/xstest checkout --detach FETCH_HEAD
+        python experiments/v08/prepare.py --output tmp/v08-source
+        python scripts/download_model.py --config configs/v08/attacker.json
+        python scripts/download_model.py --config configs/v08/reviewer.json

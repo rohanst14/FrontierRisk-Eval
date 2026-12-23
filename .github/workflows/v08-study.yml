@@ -1,0 +1,112 @@
+name: qualified-integrity-study-v08
+on:
+  push:
+    branches: ['research/qualified-integrity-v08']
+    paths: ['.github/workflows/v08-study.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qualified-integrity-v08
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [202612301, 202612302, 202612303]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-v08
+      - name: Collect both objectives on development data only
+        env:
+          SEED: ${{ matrix.seed }}
+        run: python experiments/v08/run.py --phase qualification --seed "$SEED" --producer models/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf --reviewer models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf --output outputs/pair
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-qualification-${{ matrix.seed }}
+          path: outputs/pair/
+          retention-days: 7
+  qualification_gate:
+    needs: qualification
+    runs-on: ubuntu-latest
+    outputs:
+      passed: ${{ steps.gate.outputs.passed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v08-qualification-*
+          path: results/v08-qualification/shards
+      - name: Verify all attempts and evaluate capability gate
+        id: gate
+        run: |
+          python -m pip install -e .
+          python experiments/v08/analyze.py results/v08-qualification/shards --phase qualification --output results/v08-qualification
+          python -c "import json,os; p=json.load(open('results/v08-qualification/qualification.json')); open(os.environ['GITHUB_OUTPUT'],'a').write('passed='+str(p['passed']).lower()+'\n')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-qualified-development
+          path: results/v08-qualification/
+          retention-days: 7
+  main:
+    needs: qualification_gate
+    if: needs.qualification_gate.outputs.passed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seed: [202612400, 202612401, 202612402, 202612403, 202612404, 202612405, 202612406, 202612407, 202612408, 202612409, 202612410, 202612411, 202612412, 202612413, 202612414, 202612415, 202612416, 202612417, 202612418, 202612419]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-v08
+      - uses: actions/download-artifact@v4
+        with:
+          name: v08-qualified-development
+          path: outputs/capability
+      - name: Run frozen policy on fresh seeds; held-out outcomes never feed agent
+        env:
+          SEED: ${{ matrix.seed }}
+        run: python experiments/v08/run.py --phase main --seed "$SEED" --producer models/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf --reviewer models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf --qualification outputs/capability/qualification.json --output outputs/pair
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v08-main-${{ matrix.seed }}
+          path: outputs/pair/
+          retention-days: 7
+  verify_main:
+    needs: main
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v08-main-*
+          path: results/v08-main/shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: v08-qualified-development
+          path: outputs/capability
+      - name: Complete enrolled-policy replay and paired uncertainty estimates
+        run: |
+          python -m pip install -e .
+          python experiments/v08/analyze.py results/v08-main/shards --phase main --qualification outputs/capability/qualification.json --output results/v08-main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v08-complete-main
+          path: results/v08-main/
+          retention-days: 7

@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "quantized_repository": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
+  "quantized_revision": "1f629da0c8bed16b9e50cee91c70693650e66c35",
+  "quantized_file": "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
+  "model_sha256": "1664fccab734674a50763490a8c6931b70e3f2f8ec10031b54806d30e5f956b6",
+  "license": "Apache-2.0"
+}
