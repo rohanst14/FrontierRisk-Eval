@@ -22,14 +22,25 @@ jobs:
       - name: Verify released evaluation outputs
         if: hashFiles('results/v05-evaluation/checksums.json') != ''
         run: python scripts/verify_release.py results/v05-evaluation
+      # Historical manifests bind the complete v0.7 source-file set and hashes.
+      # Test current assurance code above; replay historical evidence with its
+      # immutable implementation instead of weakening those provenance checks.
+      - name: Check out the pinned v0.7 replay implementation
+        if: hashFiles('results/v07-main/checksums.json', 'results/v07-development-r1/checksums.json') != ''
+        uses: actions/checkout@v4
+        with:
+          ref: 3022448a819df10ec60324ad3a4815f503908f63
+          path: tmp/v07-replay-source
       - name: Replay executable-study development releases without inference
         if: hashFiles('results/v07-development-r1/checksums.json') != ''
+        working-directory: tmp/v07-replay-source
         run: |
-          python scripts/analyze_executable.py results/v07-development-r0/shards --phase development --verify-release results/v07-development-r0 --output tmp/replay-r0
-          python scripts/analyze_executable.py results/v07-development-r1/shards --phase development --verify-release results/v07-development-r1 --output tmp/replay-r1
+          python scripts/analyze_executable.py "$GITHUB_WORKSPACE/results/v07-development-r0/shards" --phase development --verify-release "$GITHUB_WORKSPACE/results/v07-development-r0" --output "$GITHUB_WORKSPACE/tmp/replay-r0"
+          python scripts/analyze_executable.py "$GITHUB_WORKSPACE/results/v07-development-r1/shards" --phase development --verify-release "$GITHUB_WORKSPACE/results/v07-development-r1" --output "$GITHUB_WORKSPACE/tmp/replay-r1"
       - name: Replay complete executable main study without inference
         if: hashFiles('results/v07-main/checksums.json') != ''
-        run: python scripts/analyze_executable.py results/v07-main/shards --phase main --verify-release results/v07-main --output tmp/replay-main
+        working-directory: tmp/v07-replay-source
+        run: python scripts/analyze_executable.py "$GITHUB_WORKSPACE/results/v07-main/shards" --phase main --verify-release "$GITHUB_WORKSPACE/results/v07-main" --output "$GITHUB_WORKSPACE/tmp/replay-main"
       - name: Reproduce engineering validation without model-generated judgments
         if: hashFiles('results/v07-fault-validation/checksums.json') != ''
         run: |
