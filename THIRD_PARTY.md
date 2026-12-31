@@ -30,6 +30,8 @@ The upstream root license is MIT (copyright 2026 ejcgan); a copy is retained bel
 Embedded research projects and model weights retain their own licenses. Our MIT
 license applies to our code; it does not relicense upstream research artifacts.
 
+## Local reviewer model
+
 The model configuration is Qwen3-4B-Instruct-2507 (Qwen, Apache-2.0), quantized
 by bartowski, with immutable revision and file hash recorded in configs/v09/study.json.
 No weights are redistributed.

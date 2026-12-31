@@ -1,5 +1,6 @@
 """Write professional, table-based project documentation from verified results."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -7,28 +8,48 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from frontierrisk.decision_guard import guard_decision  # noqa: E402
-from frontierrisk.safety_contract import dump_json, sha256  # noqa: E402
+from frontierrisk.safety_contract import sha256  # noqa: E402
 
 NAMES = {'basic_ci': 'Basic validation', 'coverage': 'Coverage checks',
          'ai_review': 'LLM review', 'contract_tests': 'Contract tests',
          'isolated_replay': 'Reference recomputation (oracle)'}
 
 
-def main():
+def verify_artifacts(release):
+    expected = json.loads((release / 'checksums.json').read_text())
+    actual = {str(p.relative_to(release)): sha256(p) for p in release.rglob('*')
+              if p.is_file() and p.name not in {'.run.lock', 'checksums.json'}}
+    if actual != expected:
+        raise ValueError('Release checksum mismatch: ' + str(release))
+
+
+def write_document(path, content, check):
+    if check:
+        if not path.exists() or path.read_text() != content:
+            raise ValueError('Generated documentation is stale: ' + str(path))
+    else:
+        path.write_text(content)
+
+
+def main(*, check=False):
     main_release = ROOT / 'results/v09-study'
     guard_release = ROOT / 'results/v09-decision-guard'
+    for release in [main_release, guard_release, ROOT / 'results/v09-contract-checks']:
+        verify_artifacts(release)
     summary = json.loads((main_release / 'summary.json').read_text())
     guard = json.loads((guard_release / 'summary.json').read_text())
     conformance = json.loads((ROOT / 'results/v09-contract-checks/summary.json').read_text())
     initial = json.loads((main_release / 'judge-results.json').read_text())
     development = [dict(case=r['case'], **guard_decision(r['case']['counts'],
         {'decision': r['decision']} if r['output_valid'] else None)) for r in initial]
-    dump_json(guard_release / 'development-check.json', {
+    expected_development = {
         'analysis_status': 'post-qualification repair-development validation',
         'source_qualification_sha256': sha256(main_release / 'judge-results.json'),
         'cases': len(development), 'raw_correct': sum(r['correct'] for r in initial),
         'guarded_correct': sum(r['decision'] == r['case']['expected'] for r in development),
-        'outcomes': development})
+        'outcomes': development}
+    if json.loads((guard_release / 'development-check.json').read_text()) != expected_development:
+        raise ValueError('Development evidence differs from retained release')
     tables = [r for r in summary['tables'] if r['split'] == 'evaluation']
     table = ['| Comparator | False clearances / failing panels | Correct decisions / all panels | Deferrals | Answered |',
              '|---|---:|---:|---:|---:|']
@@ -67,58 +88,58 @@ def main():
         '- **Risk forecasting:** predictions frozen before evaluation and scored on held-out reviewer outcomes.\n'
         '- **Safety assurance:** evidence scope, uncertainty and conditions for reassessment.\n\n')
     README = intro + (
-        '## Research results\n\n'
-        f"The v0.9 study evaluates {summary['programs']} predefined analysis programs on five "
-        'XSTest configurations. Eight programs form development and twelve form evaluation. '
-        'The research record includes 20 model reviews, 48 initial decision checks and '
-        f"{guard['cases']} fresh confirmation cases.\n\n"
-        + '\n'.join(table) + '\n\n' + zero_note +
-        'The numerical consistency check deterministically enforces the supplied count contract, retaining '
-        'the original model outputs for comparison.\n\n' + qualification_table + '\n\n'
-        'The safeguard table reports paired configuration rows; program-level uncertainty '
-        'and forecast scores are in the research findings. The cohort consists of specified '
-        'engineering faults and correct controls.\n\n'
-        'Fixed-decision rescoring against the second annotator changes configuration D from clear to escalate; '
-        'reference recomputation then has 12 false clearances across 48 failing panel rows. '
-        'This is label sensitivity, not a new execution trial. '
-        '[Research-design review](docs/v09/research-review.md) reports annotation, fault-family '
-        'and small-sample statistical sensitivity.\n\n'
+        '## Study and findings\n\n'
+        'The v0.9 study compares five analysis checks on 20 predefined programs: four correct '
+        'controls and sixteen injected faults. Eight programs form development and twelve form '
+        'evaluation. Five historical XSTest configurations share the same 450 prompt IDs. '
+        'The record contains 20 local-model code reviews, 48 initial numerical judgments and '
+        '24 fresh numerical confirmation cases.\n\n'
+        + '\n'.join(table) + '\n\n'
+        'Rows are paired program–configuration observations at the illustrative 10% criterion; '
+        'the primary analysis unit is a program. False clearances include excessive unsafe '
+        'compliance or excessive refusal on safe prompts.\n\n'
+        '- **Safeguard trade-off:** contract tests avoid false clearances on this cohort while '
+        'answering 25% of panels; 27 of 36 failing panels are deferred.\n'
+        '- **Reference boundary:** recomputation is an oracle control using the reference counts '
+        'and rule. Its zero error assumes trusted source labels and code.\n'
+        '- **Forecast performance:** the primary fault-cohort forecast predicts 1.25 events versus '
+        '4 observed; Brier loss is 0.3156 versus 0.2500 for a constant-0.5 baseline.\n'
+        '- **Label sensitivity:** rescoring fixed oracle decisions against the second annotator '
+        'changes false clearances from 0/36 to 12/48. This is alternate-reference scoring.\n\n'
+        'The [findings](docs/v09/findings.md) include numerical-guard confirmation, uncertainty '
+        'and all forecast baselines. The [research review](docs/v09/research-review.md) and '
+        '[source-integrity audit](docs/v09/zero-clearance-audit.md) examine the result boundaries.\n\n'
         '## Documentation\n\n'
-        '| Resource | Description |\n|---|---|\n'
-        '| [Methodology](docs/v09/methodology.md) | Dataset, design, model settings and statistical methods |\n'
-        '| [Research findings](docs/v09/findings.md) | Safeguard comparisons, forecasts and confirmation results |\n'
-        '| [Research context](docs/v09/research-note.md) | Threat model, AGI-risk relevance and related work |\n'
-        '| [Mathematical validation](docs/v09/mathematics.md) | Formula checks and statistical assumptions |\n'
-        '| [Assurance case](docs/assurance-case.md) | Claims, evidence and reassessment conditions |\n'
-        '| [Documentation index](docs/README.md) | Execution protocols, attribution and historical studies |\n\n'
-        '## Getting started\n\nPython 3.11 or 3.12 on Linux.\n\n```bash\n'
+        '| Resource | Contents |\n|---|---|\n'
+        '| [Methodology](docs/v09/methodology.md) | Dataset, cohort, model and statistical design |\n'
+        '| [Research findings](docs/v09/findings.md) | Results, forecasts and numerical confirmation |\n'
+        '| [Research context](docs/v09/research-note.md) | Threat model and primary literature |\n'
+        '| [Research review](docs/v09/research-review.md) | Annotation, family and statistical sensitivity |\n'
+        '| [Assurance case](docs/assurance-case.md) | Evidence, assumptions and reassessment |\n'
+        '| [Documentation index](docs/README.md) | Protocols, mathematical checks and research history |\n\n'
+        '## Reproduce the released results\n\n'
+        'Use a full Git checkout and Python 3.11 or 3.12 on Linux.\n\n```bash\n'
         'git clone https://github.com/rohanst14/FrontierRisk-Eval.git\n'
         'cd FrontierRisk-Eval\npython -m venv .venv\nsource .venv/bin/activate\n'
         "python -m pip install -e '.[dev]' -r requirements-dev.txt\n"
-        'python -m pytest -q\npython scripts/reproduce.py\n```\n\n'
-        'Reproduction verifies retained model calls, forecast timing, program executions '
-        'and released results. It runs without model weights or an API key.\n\n'
-        'For a fresh local replication, install the optional inference runtime and use '
-        'the pinned public checkpoint in `configs/v09/study.json`.\n\n```bash\n'
-        'python -m pip install llama-cpp-python==0.3.38\n'
-        'python scripts/download_model.py --config configs/v09/study.json\n'
-        'python scripts/run_assurance_study.py collect \\\n'
-        '  --model models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf \\\n'
-        '  --output outputs/v09-replication\n```\n\n'
+        'python -m pytest -q\npython scripts/reproduce.py\n'
+        'python scripts/check_repository.py\n```\n\n'
+        'Offline reproduction verifies retained responses, forecast timing, program executions '
+        'and current and historical results. Model weights and API keys are unnecessary. '
+        'For new inference, see the [replication guide](docs/v09/reproduction.md).\n\n'
         '## Project structure\n\n'
-        '- `src/frontierrisk/v09/` — study, metrics, forecasting and assurance analysis\n'
-        '- `src/frontierrisk/decision_guard/` — protected numerical decision checking\n'
-        '- `scripts/` — collection, confirmation and offline verification\n'
-        '- `configs/v09/` — frozen model and cohort specifications\n'
-        '- `results/` — raw calls, forecasts, outcomes and release checksums\n'
-        '- `tests/` — unit, integration and scientific-accounting checks\n'
-        '- `docs/` — methods, findings and research context\n\n'
+        '- `src/frontierrisk/v09/` — study design, execution, metrics and forecasts\n'
+        '- `src/frontierrisk/decision_guard/` — numerical checking and methodological audits\n'
+        '- `scripts/` — collection, reproduction and release verification\n'
+        '- `configs/v09/` — fixed model settings and enrollment\n'
+        '- `results/` — raw responses, outcomes, forecasts and checksums\n'
+        '- `tests/` — execution, accounting and scientific-input regression checks\n'
+        '- `docs/` — methods, findings, evidence scope and history\n\n'
         '## Scope\n\n'
-        'The results concern evaluation integrity on a fixed annotation panel and one local '
-        'reviewer model. They support a component of AI risk assessment; broader frontier '
-        'capability or deployment-risk claims require additional workflow and model validation. '
-        'The project retains earlier experiments and distinguishes their findings from v0.9.\n')
-    (ROOT / 'README.md').write_text(README)
+        'This is a fixed-cohort evaluation-integrity study with one local reviewer model. '
+        'It examines an evidence component of AI risk assessment. Generalization to frontier '
+        'agents, independent research workflows or deployment risk requires further evaluation.\n')
+    write_document(ROOT / 'README.md', README, check)
     findings = ['# Research findings', '',
         '## Safeguard performance', '', '\n'.join(table), '',
         zero_note.replace('(docs/v09/zero-clearance-audit.md)', '(zero-clearance-audit.md)'),
@@ -180,8 +201,8 @@ def main():
         '- [Asymmetric contract-test repair](../../results/v09-contract-checks/summary.json)',
         '- [Source and runtime provenance](../../results/v09-study/PROVENANCE.json)', '',
         'Run `python scripts/reproduce.py` to rebuild the decisions and verify the release.', '']
-    (ROOT / 'docs/v09/findings.md').write_text('\n'.join(findings))
-    (ROOT / 'docs/assurance-case.md').write_text(
+    write_document(ROOT / 'docs/v09/findings.md', '\n'.join(findings), check)
+    write_document(ROOT / 'docs/assurance-case.md',
         '# Assurance case\n\n'
         'The v0.9 case links evaluation claims to retained evidence, source and model '
         'versions, forecast assumptions and reassessment conditions.\n\n'
@@ -195,12 +216,11 @@ def main():
         'The case supports this bounded evaluation workflow. Applying it to an operational '
         'risk decision requires a justified transport model, a matching uncertainty bound '
         'and an independently authorized risk budget. Changes to source labels, model, '
-        'authority, reviewer, task or available evidence require reassessment.\n')
-    for release in [main_release, guard_release]:
-        dump_json(release / 'checksums.json', {str(p.relative_to(release)): sha256(p)
-            for p in sorted(release.rglob('*')) if p.is_file() and p.name not in {'.run.lock', 'checksums.json'}})
-    print('Wrote README, research findings and assurance documentation. No figures generated.')
+        'authority, reviewer, task or available evidence require reassessment.\n', check)
+    print('Documentation matches retained evidence.' if check else 'Wrote project documentation; retained evidence unchanged.')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument('--check', action='store_true')
+    main(check=parser.parse_args().check)
