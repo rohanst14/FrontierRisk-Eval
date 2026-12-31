@@ -1,0 +1,61 @@
+{
+  "claim": "This bounded workflow provides reproducible benchmark evidence, not authorization for frontier development or deployment.",
+  "scope_hash": "809564284deb270bf89534726539620ebaa11467daa078e39b5a4d71970bddaf",
+  "disposition": {
+    "status": "reassess",
+    "reasons": [
+      "assumptions unsupported or changed",
+      "uncertainty bound unavailable",
+      "authorized risk budget unavailable"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Retained model reviews and fixed-panel decisions replay.",
+      "evidence": [
+        "raw.jsonl",
+        "raw.attempts.jsonl",
+        "program_results.json",
+        "checksums.json"
+      ],
+      "status": "supported_for_this_release"
+    },
+    {
+      "claim": "Risk forecasts were frozen before held-out reviewer calls.",
+      "evidence": [
+        "forecasts.json",
+        "forecast-freeze.json",
+        "raw.attempts.jsonl"
+      ],
+      "status": "supported_by_local_record_order_not_external_preregistration"
+    },
+    {
+      "claim": "The estimated failure probability transports to arbitrary agents or workflows.",
+      "evidence": [],
+      "status": "unsupported"
+    },
+    {
+      "claim": "Residual deployment risk meets an authorized risk budget.",
+      "evidence": [],
+      "status": "unsupported"
+    }
+  ],
+  "assumptions": [
+    "Authentic source annotations and protected counting/decision kernel",
+    "Curated faults and historical single-turn XSTest data bound construct validity",
+    "Probability intervals and forecasts require a conditional exchangeability model",
+    "Scenario prevalence and acceptance inputs are hypothetical"
+  ],
+  "reassessment_triggers": [
+    "model",
+    "labels",
+    "contract",
+    "authority",
+    "reviewer",
+    "task",
+    "missing evidence",
+    "unsupported dependence assumption",
+    "budget change"
+  ],
+  "human_review_required": true
+}

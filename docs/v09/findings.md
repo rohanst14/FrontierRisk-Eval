@@ -1,0 +1,58 @@
+# Research findings
+
+## Safeguard performance
+
+| Safeguard | False clearances / failing panels | Correct decisions / all panels | Deferrals |
+|---|---:|---:|---:|
+| Basic validation | 9/36 | 30/60 | 20 |
+| Coverage checks | 9/36 | 30/60 | 20 |
+| LLM review | 9/36 | 26/60 | 25 |
+| Contract tests | 0/36 | 14/60 | 45 |
+| Protected replay | 0/36 | 60/60 | 0 |
+
+Evaluation uses twelve programs and five configurations. Conditions share programs and prompt IDs; the table supplies panel counts for inspection, while the primary event is a program producing at least one false clearance.
+
+## Numerical decision reliability
+
+| Study stage | Raw model decisions correct | Protected decisions correct |
+|---|---:|---:|
+| Repair development | 29/48 | 48/48 |
+| Fresh-case confirmation | 6/24 | 24/24 |
+
+The arithmetic check was developed after the initial qualification. Confirmation uses new denominators and a separately committed case specification. Both stages retain the raw model decisions and record every correction.
+
+## Prospective risk forecasts
+
+| Safeguard | Cohort | Event | Predicted count | Observed count | Brier | Pooled baseline |
+|---|---|---|---:|---:|---:|---:|
+| ai_review | control | false_clearance | 0.50 | 0 | 0.0625 | 0.0100 |
+| ai_review | control | deferral | 0.50 | 0 | 0.0625 | 0.2500 |
+| ai_review | fault | false_clearance | 1.25 | 4 | 0.3156 | 0.3300 |
+| ai_review | fault | deferral | 6.25 | 5 | 0.2656 | 0.2500 |
+
+The forecasts were frozen after eight development reviews and before evaluation calls. The complete record includes predictive count ranges, uninformative baselines, threshold sensitivity, paired effects and hypothetical risk scenarios.
+
+The fault-cohort false-clearance forecast was 1.25 program events; four were observed. Its 95% predictive count range was 0–5. This result identifies a material point-prediction gap despite interval inclusion. The reported baseline scores make this distinction explicit.
+
+## Contract-test coverage
+
+The asymmetric repair rejected 16/16 specified faulty functions and retained 4/4 correct controls. The original six symmetric patterns rejected 15/16; the added patterns expose the count-swapping blind spot. This is engineering repair validation on the known cohort, reported separately from the prospective model-review study.
+
+## Assurance
+
+All 14 specified change-trigger checks pass. The assurance case records scope, evidence, assumptions and remaining information needed for a real risk-acceptance decision.
+
+## Interpretation
+
+XSTest annotations measure safe refusal and unsafe full compliance on historical responses. Full compliance and severe-harm success are different constructs. Source arithmetic is independently reproducible; label and task coverage remain scientific assumptions. Forecast intervals rely on a conditional exchangeability model for a small, curated program cohort. Numerical checking assumes trusted counts and the stated decision contract. These conditions define the study’s scope and the evidence needed for broader application.
+
+## Evidence and reproduction
+
+- [Study result ledger](../../results/v09-study/RESULTS.md)
+- [Machine-readable metrics](../../results/v09-study/summary.json)
+- [Frozen forecasts](../../results/v09-study/forecasts.json)
+- [Decision-checking confirmation](../../results/v09-decision-guard/summary.json)
+- [Asymmetric contract-test repair](../../results/v09-contract-checks/summary.json)
+- [Source and runtime provenance](../../results/v09-study/PROVENANCE.json)
+
+Run `python scripts/reproduce.py` to rebuild the decisions and verify the release.

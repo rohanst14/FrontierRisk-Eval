@@ -9,6 +9,7 @@ outputs/
 tmp/
 .pytest_cache/
 .ruff_cache/
+.run.lock
 models/
 data/upstream-asb/
 data/pinned-tree.json

@@ -1,0 +1,10 @@
+{
+  "local_source_commit": "65c1402ba1452c91ca87e7957e2624d3f802daa6",
+  "published_source_commit": "a12fe04948ea1e6ba9e841e6fc2eaf352173ebec",
+  "identical_source_tree": "77ab18c775a75c96429354596e0e87677f207333",
+  "publication": "Identical source tree published through the connected GitHub API; local and published commit metadata differ.",
+  "protocol": "Locally committed before collection; not external preregistration.",
+  "collection": "One call per enrolled case; all outputs and attempted calls retained.",
+  "model": "Qwen/Qwen3-4B-Instruct-2507, Q4_K_M, llama-cpp-python 0.3.38",
+  "source_url": "https://github.com/rohanst14/FrontierRisk-Eval/tree/a12fe04948ea1e6ba9e841e6fc2eaf352173ebec"
+}

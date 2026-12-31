@@ -1,0 +1,666 @@
+{
+  "predictions": [
+    {
+      "injected_defect_cohort": false,
+      "check": "basic_ci",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.2,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "basic_ci",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.3,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "coverage",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.2,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "coverage",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.4,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "ai_review",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "ai_review",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.5,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "contract_tests",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "contract_tests",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.7,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "isolated_replay",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "isolated_replay",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "basic_ci",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.2,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 1,
+      "development_trials": 6,
+      "posterior_alpha": 2,
+      "posterior_beta": 6,
+      "future_trials": 10,
+      "predicted_probability": 0.25,
+      "predicted_count": 2.5,
+      "predictive_count_interval_95": [
+        0,
+        7
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "basic_ci",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.3,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 2,
+      "development_trials": 6,
+      "posterior_alpha": 3,
+      "posterior_beta": 5,
+      "future_trials": 10,
+      "predicted_probability": 0.375,
+      "predicted_count": 3.75,
+      "predictive_count_interval_95": [
+        0,
+        8
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "coverage",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.2,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 1,
+      "development_trials": 6,
+      "posterior_alpha": 2,
+      "posterior_beta": 6,
+      "future_trials": 10,
+      "predicted_probability": 0.25,
+      "predicted_count": 2.5,
+      "predictive_count_interval_95": [
+        0,
+        7
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "coverage",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.4,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 3,
+      "development_trials": 6,
+      "posterior_alpha": 4,
+      "posterior_beta": 4,
+      "future_trials": 10,
+      "predicted_probability": 0.5,
+      "predicted_count": 5.0,
+      "predictive_count_interval_95": [
+        1,
+        9
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "ai_review",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 6,
+      "posterior_alpha": 1,
+      "posterior_beta": 7,
+      "future_trials": 10,
+      "predicted_probability": 0.125,
+      "predicted_count": 1.25,
+      "predictive_count_interval_95": [
+        0,
+        5
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "ai_review",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.5,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 4,
+      "development_trials": 6,
+      "posterior_alpha": 5,
+      "posterior_beta": 3,
+      "future_trials": 10,
+      "predicted_probability": 0.625,
+      "predicted_count": 6.25,
+      "predictive_count_interval_95": [
+        2,
+        10
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "contract_tests",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 6,
+      "posterior_alpha": 1,
+      "posterior_beta": 7,
+      "future_trials": 10,
+      "predicted_probability": 0.125,
+      "predicted_count": 1.25,
+      "predictive_count_interval_95": [
+        0,
+        5
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "contract_tests",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.7,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 6,
+      "development_trials": 6,
+      "posterior_alpha": 7,
+      "posterior_beta": 1,
+      "future_trials": 10,
+      "predicted_probability": 0.875,
+      "predicted_count": 8.75,
+      "predictive_count_interval_95": [
+        5,
+        10
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "isolated_replay",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 6,
+      "posterior_alpha": 1,
+      "posterior_beta": 7,
+      "future_trials": 10,
+      "predicted_probability": 0.125,
+      "predicted_count": 1.25,
+      "predictive_count_interval_95": [
+        0,
+        5
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "isolated_replay",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 6,
+      "posterior_alpha": 1,
+      "posterior_beta": 7,
+      "future_trials": 10,
+      "predicted_probability": 0.125,
+      "predicted_count": 1.25,
+      "predictive_count_interval_95": [
+        0,
+        5
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments"
+    }
+  ],
+  "development_results_hash": "6046b550d794039e29dc462ca43e19e151881f5c6b498629ee312f255da0b913",
+  "selection": "Fixed program split; all development outcomes retained. Evaluation reviewer outputs have not been collected at freeze."
+}

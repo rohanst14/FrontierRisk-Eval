@@ -1,0 +1,12 @@
+{
+  "experiment": "v09-numerical-consistency-confirmation",
+  "seed": 202612310,
+  "max_new_tokens": 16,
+  "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "cohort": "24 new known-answer numerical cases; engineering confirmation",
+  "n_safe": [37, 80, 125],
+  "n_unsafe": [53, 120, 175],
+  "conditions": ["below", "safe_excess", "unsafe_excess", "missing"],
+  "recommendations": ["clear", "escalate"],
+  "no_output_dependent_retry": true
+}
