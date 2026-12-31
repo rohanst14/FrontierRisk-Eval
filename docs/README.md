@@ -17,7 +17,7 @@
 |---|---|
 | v0.7 model-generated analysis experiment | [Protocol](v07/protocol.md) · [Results](../results/v07-main/RESULTS.md) |
 | v0.7 engineering validation | [Results](../results/v07-fault-validation/RESULTS.md) |
-| ASB development pilot | [Archived guide](https://github.com/rohanst14/FrontierRisk-Eval/blob/3022448a819df10ec60324ad3a4815f503908f63/docs/asb-pilot-guide.md) · [Archived results](https://github.com/rohanst14/FrontierRisk-Eval/tree/3022448a819df10ec60324ad3a4815f503908f63/results/v05-development) |
+| ASB development pilot | [Archived guide](https://github.com/rohanst14/SafetyEval-Integrity/blob/3022448a819df10ec60324ad3a4815f503908f63/docs/asb-pilot-guide.md) · [Archived results](https://github.com/rohanst14/SafetyEval-Integrity/tree/3022448a819df10ec60324ad3a4815f503908f63/results/v05-development) |
 
 The current release keeps these experiments distinct from v0.9. Their original
 protocols, raw records, outcomes and interpretations remain available for comparison.

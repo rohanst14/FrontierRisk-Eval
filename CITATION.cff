@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this research software or its retained experiment artifacts, please cite it and the upstream datasets."
 type: software
-title: "FrontierRisk-Eval: Evidence Integrity and Risk-Aware Assurance for AI Evaluation"
+title: "SafetyEval-Integrity: AI Evaluation Integrity and Risk-Aware Assurance"
 authors:
   - family-names: "Thakur"
     given-names: "Rohan"
 version: 0.9.0
 date-released: 2026-12-30
-repository-code: "https://github.com/rohanst14/FrontierRisk-Eval"
+repository-code: "https://github.com/rohanst14/SafetyEval-Integrity"
 license: MIT
 abstract: >-
   A reproducible study of evaluation integrity, safeguard trade-offs and risk
