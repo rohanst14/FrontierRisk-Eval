@@ -25,3 +25,5 @@ protocols, raw records, outcomes and interpretations remain available for compar
 ## Methodological audit
 
 [Zero-clearance audit](v09/zero-clearance-audit.md) explains the oracle baseline, abstention accounting and source-integrity stress fixtures.
+
+[Research-design review](v09/research-review.md) covers annotation sensitivity, paired diagnostics, forecast baselines and fault-family reweighting.

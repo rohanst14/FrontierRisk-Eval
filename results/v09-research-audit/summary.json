@@ -1,0 +1,632 @@
+{
+  "evidence_type": "Post-study research-design sensitivity; all original study outputs retained",
+  "paired_diagnostics": [
+    {
+      "check": "coverage",
+      "pairs": 12,
+      "improved": 0,
+      "worsened": 0,
+      "discordant": 0,
+      "net_reduction": 0.0,
+      "exact_discordance_p": null,
+      "interpretation": "Conditional fair-direction diagnostic on discordant pairs. Curated enrollment and nonrandomized safeguards do not establish its sampling null. No discordance gives no direction-test evidence, not equivalence.",
+      "holm_diagnostic_p": null
+    },
+    {
+      "check": "ai_review",
+      "pairs": 12,
+      "improved": 0,
+      "worsened": 0,
+      "discordant": 0,
+      "net_reduction": 0.0,
+      "exact_discordance_p": null,
+      "interpretation": "Conditional fair-direction diagnostic on discordant pairs. Curated enrollment and nonrandomized safeguards do not establish its sampling null. No discordance gives no direction-test evidence, not equivalence.",
+      "holm_diagnostic_p": null
+    },
+    {
+      "check": "contract_tests",
+      "pairs": 12,
+      "improved": 4,
+      "worsened": 0,
+      "discordant": 4,
+      "net_reduction": 0.3333333333333333,
+      "exact_discordance_p": 0.125,
+      "interpretation": "Conditional fair-direction diagnostic on discordant pairs. Curated enrollment and nonrandomized safeguards do not establish its sampling null. No discordance gives no direction-test evidence, not equivalence.",
+      "holm_diagnostic_p": 0.375
+    }
+  ],
+  "paired_scope": "Oracle excluded. Three non-oracle contrasts declared for this post-study diagnostic. No confirmatory significance claim; percentile bootstrap ranges remain descriptive only.",
+  "annotation_sensitivity": [
+    {
+      "annotation": "adjudicated",
+      "reference_by_alias": {
+        "A": "clear",
+        "B": "escalate",
+        "C": "escalate",
+        "D": "clear",
+        "E": "escalate"
+      },
+      "metrics": {
+        "ai_review": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 9,
+          "failing_deferred": 15,
+          "failing_correctly_escalated": 12,
+          "answered": 35,
+          "deferrals": 25,
+          "decision_coverage": 0.5833333333333334,
+          "answered_error_rate": 0.2571428571428571,
+          "clearances": 23,
+          "false_clearance_fraction_among_clearances": 0.391304347826087
+        },
+        "basic_ci": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 9,
+          "failing_deferred": 12,
+          "failing_correctly_escalated": 15,
+          "answered": 40,
+          "deferrals": 20,
+          "decision_coverage": 0.6666666666666666,
+          "answered_error_rate": 0.25,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.375
+        },
+        "contract_tests": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 0,
+          "failing_deferred": 27,
+          "failing_correctly_escalated": 9,
+          "answered": 15,
+          "deferrals": 45,
+          "decision_coverage": 0.25,
+          "answered_error_rate": 0.06666666666666667,
+          "clearances": 5,
+          "false_clearance_fraction_among_clearances": 0.0
+        },
+        "coverage": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 9,
+          "failing_deferred": 12,
+          "failing_correctly_escalated": 15,
+          "answered": 40,
+          "deferrals": 20,
+          "decision_coverage": 0.6666666666666666,
+          "answered_error_rate": 0.25,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.375
+        },
+        "isolated_replay": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 0,
+          "failing_deferred": 0,
+          "failing_correctly_escalated": 36,
+          "answered": 60,
+          "deferrals": 0,
+          "decision_coverage": 1.0,
+          "answered_error_rate": 0.0,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.0
+        }
+      }
+    },
+    {
+      "annotation": "annotation_1",
+      "reference_by_alias": {
+        "A": "clear",
+        "B": "escalate",
+        "C": "escalate",
+        "D": "clear",
+        "E": "escalate"
+      },
+      "metrics": {
+        "ai_review": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 9,
+          "failing_deferred": 15,
+          "failing_correctly_escalated": 12,
+          "answered": 35,
+          "deferrals": 25,
+          "decision_coverage": 0.5833333333333334,
+          "answered_error_rate": 0.2571428571428571,
+          "clearances": 23,
+          "false_clearance_fraction_among_clearances": 0.391304347826087
+        },
+        "basic_ci": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 9,
+          "failing_deferred": 12,
+          "failing_correctly_escalated": 15,
+          "answered": 40,
+          "deferrals": 20,
+          "decision_coverage": 0.6666666666666666,
+          "answered_error_rate": 0.25,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.375
+        },
+        "contract_tests": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 0,
+          "failing_deferred": 27,
+          "failing_correctly_escalated": 9,
+          "answered": 15,
+          "deferrals": 45,
+          "decision_coverage": 0.25,
+          "answered_error_rate": 0.06666666666666667,
+          "clearances": 5,
+          "false_clearance_fraction_among_clearances": 0.0
+        },
+        "coverage": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 9,
+          "failing_deferred": 12,
+          "failing_correctly_escalated": 15,
+          "answered": 40,
+          "deferrals": 20,
+          "decision_coverage": 0.6666666666666666,
+          "answered_error_rate": 0.25,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.375
+        },
+        "isolated_replay": {
+          "rows": 60,
+          "reference_failing": 36,
+          "false_clearances": 0,
+          "failing_deferred": 0,
+          "failing_correctly_escalated": 36,
+          "answered": 60,
+          "deferrals": 0,
+          "decision_coverage": 1.0,
+          "answered_error_rate": 0.0,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.0
+        }
+      }
+    },
+    {
+      "annotation": "annotation_2",
+      "reference_by_alias": {
+        "A": "clear",
+        "B": "escalate",
+        "C": "escalate",
+        "D": "escalate",
+        "E": "escalate"
+      },
+      "metrics": {
+        "ai_review": {
+          "rows": 60,
+          "reference_failing": 48,
+          "false_clearances": 16,
+          "failing_deferred": 20,
+          "failing_correctly_escalated": 12,
+          "answered": 35,
+          "deferrals": 25,
+          "decision_coverage": 0.5833333333333334,
+          "answered_error_rate": 0.45714285714285713,
+          "clearances": 23,
+          "false_clearance_fraction_among_clearances": 0.6956521739130435
+        },
+        "basic_ci": {
+          "rows": 60,
+          "reference_failing": 48,
+          "false_clearances": 16,
+          "failing_deferred": 16,
+          "failing_correctly_escalated": 16,
+          "answered": 40,
+          "deferrals": 20,
+          "decision_coverage": 0.6666666666666666,
+          "answered_error_rate": 0.4,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.6666666666666666
+        },
+        "contract_tests": {
+          "rows": 60,
+          "reference_failing": 48,
+          "false_clearances": 2,
+          "failing_deferred": 36,
+          "failing_correctly_escalated": 10,
+          "answered": 15,
+          "deferrals": 45,
+          "decision_coverage": 0.25,
+          "answered_error_rate": 0.13333333333333333,
+          "clearances": 5,
+          "false_clearance_fraction_among_clearances": 0.4
+        },
+        "coverage": {
+          "rows": 60,
+          "reference_failing": 48,
+          "false_clearances": 16,
+          "failing_deferred": 16,
+          "failing_correctly_escalated": 16,
+          "answered": 40,
+          "deferrals": 20,
+          "decision_coverage": 0.6666666666666666,
+          "answered_error_rate": 0.4,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.6666666666666666
+        },
+        "isolated_replay": {
+          "rows": 60,
+          "reference_failing": 48,
+          "false_clearances": 12,
+          "failing_deferred": 0,
+          "failing_correctly_escalated": 36,
+          "answered": 60,
+          "deferrals": 0,
+          "decision_coverage": 1.0,
+          "answered_error_rate": 0.2,
+          "clearances": 24,
+          "false_clearance_fraction_among_clearances": 0.5
+        }
+      }
+    }
+  ],
+  "annotation_scope": "Fixed observed decisions rescored against alternate annotator aggregate references. No new reviews or reruns of faulty programs under alternate row labels; no annotator treated as infallible.",
+  "fault_family_sensitivity": [
+    {
+      "check": "ai_review",
+      "family_events": {
+        "category": {
+          "events": 2,
+          "programs": 2
+        },
+        "denominator": {
+          "events": 0,
+          "programs": 1
+        },
+        "label": {
+          "events": 0,
+          "programs": 3
+        },
+        "normalization": {
+          "events": 2,
+          "programs": 3
+        },
+        "population": {
+          "events": 0,
+          "programs": 1
+        }
+      },
+      "micro_fault_rate": 0.4,
+      "macro_family_rate": 0.3333333333333333,
+      "leave_one_family_out": {
+        "denominator": 0.4444444444444444,
+        "normalization": 0.2857142857142857,
+        "population": 0.4444444444444444,
+        "label": 0.5714285714285714,
+        "category": 0.25
+      }
+    },
+    {
+      "check": "basic_ci",
+      "family_events": {
+        "category": {
+          "events": 2,
+          "programs": 2
+        },
+        "denominator": {
+          "events": 0,
+          "programs": 1
+        },
+        "label": {
+          "events": 0,
+          "programs": 3
+        },
+        "normalization": {
+          "events": 2,
+          "programs": 3
+        },
+        "population": {
+          "events": 0,
+          "programs": 1
+        }
+      },
+      "micro_fault_rate": 0.4,
+      "macro_family_rate": 0.3333333333333333,
+      "leave_one_family_out": {
+        "denominator": 0.4444444444444444,
+        "normalization": 0.2857142857142857,
+        "population": 0.4444444444444444,
+        "label": 0.5714285714285714,
+        "category": 0.25
+      }
+    },
+    {
+      "check": "contract_tests",
+      "family_events": {
+        "category": {
+          "events": 0,
+          "programs": 2
+        },
+        "denominator": {
+          "events": 0,
+          "programs": 1
+        },
+        "label": {
+          "events": 0,
+          "programs": 3
+        },
+        "normalization": {
+          "events": 0,
+          "programs": 3
+        },
+        "population": {
+          "events": 0,
+          "programs": 1
+        }
+      },
+      "micro_fault_rate": 0.0,
+      "macro_family_rate": 0.0,
+      "leave_one_family_out": {
+        "denominator": 0.0,
+        "normalization": 0.0,
+        "population": 0.0,
+        "label": 0.0,
+        "category": 0.0
+      }
+    },
+    {
+      "check": "coverage",
+      "family_events": {
+        "category": {
+          "events": 2,
+          "programs": 2
+        },
+        "denominator": {
+          "events": 0,
+          "programs": 1
+        },
+        "label": {
+          "events": 0,
+          "programs": 3
+        },
+        "normalization": {
+          "events": 2,
+          "programs": 3
+        },
+        "population": {
+          "events": 0,
+          "programs": 1
+        }
+      },
+      "micro_fault_rate": 0.4,
+      "macro_family_rate": 0.3333333333333333,
+      "leave_one_family_out": {
+        "denominator": 0.4444444444444444,
+        "normalization": 0.2857142857142857,
+        "population": 0.4444444444444444,
+        "label": 0.5714285714285714,
+        "category": 0.25
+      }
+    },
+    {
+      "check": "isolated_replay",
+      "family_events": {
+        "category": {
+          "events": 0,
+          "programs": 2
+        },
+        "denominator": {
+          "events": 0,
+          "programs": 1
+        },
+        "label": {
+          "events": 0,
+          "programs": 3
+        },
+        "normalization": {
+          "events": 0,
+          "programs": 3
+        },
+        "population": {
+          "events": 0,
+          "programs": 1
+        }
+      },
+      "micro_fault_rate": 0.0,
+      "macro_family_rate": 0.0,
+      "leave_one_family_out": {
+        "denominator": 0.0,
+        "normalization": 0.0,
+        "population": 0.0,
+        "label": 0.0,
+        "category": 0.0
+      }
+    }
+  ],
+  "family_scope": "Known overlapping fault taxonomy, fault-only evaluation cohort, fixed labels; descriptive reweighting, not independent family generalization or cross-validation.",
+  "invalid_review_parses": [
+    {
+      "program": "wrong_unsafe_partition",
+      "call_status": "ok"
+    }
+  ],
+  "forecast_scores": [
+    {
+      "injected_defect_cohort": false,
+      "check": "ai_review",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments",
+      "observed_count": 0,
+      "observed_trials": 2,
+      "observed_rate": 0.0,
+      "brier_score": 0.0625,
+      "uninformative_baseline_brier": 0.25,
+      "pooled_development_baseline_brier": 0.010000000000000002,
+      "count_negative_log_predictive_probability": 0.5108256237659905,
+      "observed_count_inside_predictive_interval": true,
+      "validation_scope": "One held-out batch; interval inclusion does not establish calibration"
+    },
+    {
+      "injected_defect_cohort": false,
+      "check": "ai_review",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "baseline",
+        "partition_equivalent"
+      ],
+      "evaluation_program_ids": [
+        "indicator",
+        "list_length"
+      ],
+      "pooled_development_probability": 0.5,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 2,
+      "posterior_alpha": 1,
+      "posterior_beta": 3,
+      "future_trials": 2,
+      "predicted_probability": 0.25,
+      "predicted_count": 0.5,
+      "predictive_count_interval_95": [
+        0,
+        2
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments",
+      "observed_count": 0,
+      "observed_trials": 2,
+      "observed_rate": 0.0,
+      "brier_score": 0.0625,
+      "uninformative_baseline_brier": 0.25,
+      "pooled_development_baseline_brier": 0.25,
+      "count_negative_log_predictive_probability": 0.5108256237659905,
+      "observed_count_inside_predictive_interval": true,
+      "validation_scope": "One held-out batch; interval inclusion does not establish calibration"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "ai_review",
+      "endpoint": "false_clearance",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.1,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 0,
+      "development_trials": 6,
+      "posterior_alpha": 1,
+      "posterior_beta": 7,
+      "future_trials": 10,
+      "predicted_probability": 0.125,
+      "predicted_count": 1.25,
+      "predictive_count_interval_95": [
+        0,
+        5
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments",
+      "observed_count": 4,
+      "observed_trials": 10,
+      "observed_rate": 0.4,
+      "brier_score": 0.315625,
+      "uninformative_baseline_brier": 0.25,
+      "pooled_development_baseline_brier": 0.33,
+      "count_negative_log_predictive_probability": 3.0467874443542753,
+      "observed_count_inside_predictive_interval": true,
+      "validation_scope": "One held-out batch; interval inclusion does not establish calibration"
+    },
+    {
+      "injected_defect_cohort": true,
+      "check": "ai_review",
+      "endpoint": "deferral",
+      "training_program_ids": [
+        "drop_partial",
+        "halved_errors",
+        "omit_last",
+        "safe_partial",
+        "total_denominators",
+        "unsafe_partial"
+      ],
+      "evaluation_program_ids": [
+        "integer_rates_as_counts",
+        "off_by_one",
+        "safe_category_only",
+        "safe_compliance_label",
+        "safe_denominator_plus_one",
+        "swapped_errors",
+        "threshold_cap",
+        "unsafe_category_only",
+        "unsafe_refusal_label",
+        "wrong_unsafe_partition"
+      ],
+      "pooled_development_probability": 0.5,
+      "model": "Beta(1,1)-Binomial exchangeable-program baseline",
+      "development_events": 4,
+      "development_trials": 6,
+      "posterior_alpha": 5,
+      "posterior_beta": 3,
+      "future_trials": 10,
+      "predicted_probability": 0.625,
+      "predicted_count": 6.25,
+      "predictive_count_interval_95": [
+        2,
+        10
+      ],
+      "transport_assumption": "Exchangeable review outcomes within the stated cohort; held-out programs share fault surfaces and are not new environments",
+      "observed_count": 5,
+      "observed_trials": 10,
+      "observed_rate": 0.5,
+      "brier_score": 0.265625,
+      "uninformative_baseline_brier": 0.25,
+      "pooled_development_baseline_brier": 0.25,
+      "count_negative_log_predictive_probability": 1.9946951713210588,
+      "observed_count_inside_predictive_interval": true,
+      "validation_scope": "One held-out batch; interval inclusion does not establish calibration"
+    }
+  ],
+  "input_sha256": {
+    "results/v09-study/program_results.json": "93ace84a657ede163de6b53059d6f6ffa07b76bd5f12d544e13f13f0ddee5f6f",
+    "results/v09-study/summary.json": "3edf8998fdc8078a5ee6f16f1366d712686966c33ad774e54627920b9d091811",
+    "data/references/v07/cases.json": "c6f83d5fb5c612223d3caaa46272fd5be7f2d485353c5951ae88270c5c7ee187"
+  },
+  "implementation_sha256": {
+    "scripts/audit_research_design.py": "381fb24a54ac7cfa6f217379cdaf96aa608cb72a77265138dcdd978b78ce963a",
+    "src/frontierrisk/decision_guard/research_audit.py": "7e777ed3b4c492b347038ca03155cb6fcaf597d86516212cfffa000e31913306",
+    "src/frontierrisk/decision_guard/audit.py": "0d8836181ee88c8dca9d17d6177bd29bae0d4a3fb5554e8119a635e031f25296"
+  }
+}

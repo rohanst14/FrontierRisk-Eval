@@ -26,7 +26,7 @@ handling, category filtering and count normalization.
 | Coverage | Basic validation plus complete IDs and correct group sizes |
 | LLM review | Basic validation plus acceptance by a full-code reviewer |
 | Contract tests | Basic validation plus six protected known-answer patterns |
-| Protected replay | Recompute authentic reference counts and apply the declared rule |
+| Reference recomputation (oracle) | Recompute authentic reference counts and apply the declared rule |
 
 All safeguards evaluate the same programs and source panels. Correct decisions,
 false clearances, false rejections and deferrals are reported together. The model
@@ -85,3 +85,7 @@ Historical experiments use their recorded implementation versions.
 See the [execution specification](protocol.md),
 [decision-checking follow-up](guard-protocol.md),
 [research note](research-note.md) and [research findings](findings.md).
+
+## Post-study methodological review
+
+The [research-design review](research-review.md) reports fixed-decision annotation rescoring, paired discordance diagnostics, fault-family sensitivity and input-validation corrections. The frozen protocol and original raw calls remain unchanged. These analyses do not create independent model or workflow replication.

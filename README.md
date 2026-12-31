@@ -37,6 +37,8 @@ The numerical consistency check deterministically enforces the supplied count co
 
 The safeguard table reports paired configuration rows; program-level uncertainty and forecast scores are in the research findings. The cohort consists of specified engineering faults and correct controls.
 
+Fixed-decision rescoring against the second annotator changes configuration D from clear to escalate; reference recomputation then has 12 false clearances across 48 failing panel rows. This is label sensitivity, not a new execution trial. [Research-design review](docs/v09/research-review.md) reports annotation, fault-family and small-sample statistical sensitivity.
+
 ## Documentation
 
 | Resource | Description |
