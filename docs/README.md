@@ -6,7 +6,7 @@
 | [Research findings](v09/findings.md) | Measured comparisons, risk forecasts and decision-checking confirmation |
 | [Research context](v09/research-note.md) | Threat model, AGI-risk connection and primary literature |
 | [Assurance case](assurance-case.md) | Evidence, assumptions and reassessment conditions |
-| [Execution specification](v09/protocol.md) | Frozen enrollment, forecast timing and collection rules |
+| [Original collection protocol](v09/protocol.md) | Immutable enrollment, forecast timing and collection record |
 | [Decision-checking follow-up](v09/guard-protocol.md) | Repair development and fresh-case confirmation |
 | [Source attribution](../THIRD_PARTY.md) | Dataset/model provenance and terms |
 | [Mathematical validation](v09/mathematics.md) | Formula checks, numerical comparisons and statistical assumptions |
@@ -27,3 +27,5 @@ protocols, raw records, outcomes and interpretations remain available for compar
 [Zero-clearance audit](v09/zero-clearance-audit.md) explains the oracle baseline, abstention accounting and source-integrity stress fixtures.
 
 [Research-design review](v09/research-review.md) covers annotation sensitivity, paired diagnostics, forecast baselines and fault-family reweighting.
+
+[Reproduction guide](v09/reproduction.md) covers offline verification, fresh inference and source reconstruction.

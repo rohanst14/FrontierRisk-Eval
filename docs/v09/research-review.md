@@ -1,7 +1,6 @@
 # Research-design review
 
-This post-study review examines what the released evidence can support, rather than
-optimizing a headline score. The original model calls, frozen protocol, forecasts and
+This post-study review examines the conclusions supported by the released evidence. The original model calls, frozen protocol, forecasts and
 benchmark outcomes are retained. The companion audits add independent accounting,
 sensitivity analyses and software corrections without new model inference.
 
@@ -92,8 +91,7 @@ faults, multiple capable reviewer models, prespecified sampling and loss criteri
 label adjudication appropriate to the intended harm construct, and tests of adaptive
 agent behavior. The current study measures annotation-analysis integrity; it does not
 measure autonomous research sabotage or catastrophic harm. The assurance disposition
-therefore remains reassess for an operational risk decision. These evidence gaps cannot
-be resolved by changing labels, adding software tests or strengthening resume language.
+therefore remains reassess for an operational risk decision. These evidence gaps require new empirical evidence beyond the present software validation.
 
 ## Reproduction and primary references
 

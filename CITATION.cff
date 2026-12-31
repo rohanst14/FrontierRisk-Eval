@@ -3,7 +3,8 @@ message: "If you use this research software or its retained experiment artifacts
 type: software
 title: "FrontierRisk-Eval: Evidence Integrity and Risk-Aware Assurance for AI Evaluation"
 authors:
-  - name: "FrontierRisk-Eval contributors"
+  - family-names: "Thakur"
+    given-names: "Rohan"
 version: 0.9.0
 date-released: 2026-12-30
 repository-code: "https://github.com/rohanst14/FrontierRisk-Eval"

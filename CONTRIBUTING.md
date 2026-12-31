@@ -1,6 +1,6 @@
 # Contributing
 
-Use Python 3.11 or 3.12 on Linux. Install with `python -m pip install -e '.[dev]'`.
+Use Python 3.11 or 3.12 on Linux. Install with `python -m pip install -e '.[dev]' -r requirements-dev.txt`.
 Run `ruff check src scripts tests` and `python -m pytest -q` before a change.
 Run `python scripts/reproduce.py` to verify all retained releases without inference.
 
@@ -24,3 +24,5 @@ Current analysis is source-frozen. Use its recorded source commit for historical
 replay after changing the implementation; do not relax provenance checks.
 The repository provides code, prompts, raw records and checks so that changes can
 be assessed against their evidence.
+
+Run `python scripts/check_repository.py` before publishing. Documentation generation verifies retained evidence and never rewrites scientific artifacts or checksum manifests. Use `python scripts/render_project_docs.py --check` to check presentation freshness.
