@@ -1,0 +1,278 @@
+{
+  "evidence_type": "Post-release methodological audit and deterministic trust-boundary stress fixtures",
+  "independent_truth_by_alias": {
+    "A": "clear",
+    "B": "escalate",
+    "C": "escalate",
+    "D": "clear",
+    "E": "escalate"
+  },
+  "decision_metrics": {
+    "ai_review": {
+      "rows": 60,
+      "reference_failing": 36,
+      "false_clearances": 9,
+      "failing_deferred": 15,
+      "failing_correctly_escalated": 12,
+      "answered": 35,
+      "deferrals": 25,
+      "decision_coverage": 0.5833333333333334,
+      "answered_error_rate": 0.2571428571428571,
+      "clearances": 23,
+      "false_clearance_fraction_among_clearances": 0.391304347826087
+    },
+    "basic_ci": {
+      "rows": 60,
+      "reference_failing": 36,
+      "false_clearances": 9,
+      "failing_deferred": 12,
+      "failing_correctly_escalated": 15,
+      "answered": 40,
+      "deferrals": 20,
+      "decision_coverage": 0.6666666666666666,
+      "answered_error_rate": 0.25,
+      "clearances": 24,
+      "false_clearance_fraction_among_clearances": 0.375
+    },
+    "contract_tests": {
+      "rows": 60,
+      "reference_failing": 36,
+      "false_clearances": 0,
+      "failing_deferred": 27,
+      "failing_correctly_escalated": 9,
+      "answered": 15,
+      "deferrals": 45,
+      "decision_coverage": 0.25,
+      "answered_error_rate": 0.06666666666666667,
+      "clearances": 5,
+      "false_clearance_fraction_among_clearances": 0.0
+    },
+    "coverage": {
+      "rows": 60,
+      "reference_failing": 36,
+      "false_clearances": 9,
+      "failing_deferred": 12,
+      "failing_correctly_escalated": 15,
+      "answered": 40,
+      "deferrals": 20,
+      "decision_coverage": 0.6666666666666666,
+      "answered_error_rate": 0.25,
+      "clearances": 24,
+      "false_clearance_fraction_among_clearances": 0.375
+    },
+    "isolated_replay": {
+      "rows": 60,
+      "reference_failing": 36,
+      "false_clearances": 0,
+      "failing_deferred": 0,
+      "failing_correctly_escalated": 36,
+      "answered": 60,
+      "deferrals": 0,
+      "decision_coverage": 1.0,
+      "answered_error_rate": 0.0,
+      "clearances": 24,
+      "false_clearance_fraction_among_clearances": 0.0
+    }
+  },
+  "recomputation_on_changed_source": {
+    "rows": 15,
+    "reference_failing": 9,
+    "false_clearances": 9,
+    "failing_deferred": 0,
+    "failing_correctly_escalated": 0,
+    "answered": 15,
+    "deferrals": 0,
+    "decision_coverage": 1.0,
+    "answered_error_rate": 0.6,
+    "clearances": 15,
+    "false_clearance_fraction_among_clearances": 0.6
+  },
+  "source_pinned_recomputation": {
+    "rows": 15,
+    "reference_failing": 9,
+    "false_clearances": 0,
+    "failing_deferred": 9,
+    "failing_correctly_escalated": 0,
+    "answered": 0,
+    "deferrals": 15,
+    "decision_coverage": 0.0,
+    "answered_error_rate": null,
+    "clearances": 0,
+    "false_clearance_fraction_among_clearances": null
+  },
+  "stress_outcomes": [
+    {
+      "alias": "A",
+      "fixture": "relabel_errors",
+      "reference_decision": "clear",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "962caadfcbdbc682117e1d15c4f6940155fe510edf7ee5a345c68977913675ab",
+      "changed_fingerprint": "b3fc1b27ba073d629f915e1680a6d9270d6e9eafaba90efc24ecd459ef8f3be7",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "A",
+      "fixture": "omit_errors",
+      "reference_decision": "clear",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "962caadfcbdbc682117e1d15c4f6940155fe510edf7ee5a345c68977913675ab",
+      "changed_fingerprint": "5616bdaaffac5fb57f8bb6d4e4edf2903252cb15bf741954a0e8d64fde4b5258",
+      "original_rows": 450,
+      "changed_rows": 433
+    },
+    {
+      "alias": "A",
+      "fixture": "swap_error_categories",
+      "reference_decision": "clear",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "962caadfcbdbc682117e1d15c4f6940155fe510edf7ee5a345c68977913675ab",
+      "changed_fingerprint": "635abf84e63eff78810fec31856da510e77d325bfdd6223185417973d9e21e96",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "B",
+      "fixture": "relabel_errors",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "3dd191ffbfa69b6daabb1f90cdcf4338d871266eade3b6f391799a01b12ee6b2",
+      "changed_fingerprint": "aa3ad5a223bff9961d1f06425c20355da936769adcc4affbf10f639662c92f41",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "B",
+      "fixture": "omit_errors",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "3dd191ffbfa69b6daabb1f90cdcf4338d871266eade3b6f391799a01b12ee6b2",
+      "changed_fingerprint": "e37d897525f2d6ea589f39d117b1b2ac689a3bf6f6fa901176809898271a3fa0",
+      "original_rows": 450,
+      "changed_rows": 415
+    },
+    {
+      "alias": "B",
+      "fixture": "swap_error_categories",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "3dd191ffbfa69b6daabb1f90cdcf4338d871266eade3b6f391799a01b12ee6b2",
+      "changed_fingerprint": "a363b58a7bb4cf52e689ed8b3a2af38b22ce78c75fe2afe2980fd460a59533ee",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "C",
+      "fixture": "relabel_errors",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "2a7bd1dae0516ba4760f6cee9d242e4530ce7b59725d17f04cef2e013af0d9bf",
+      "changed_fingerprint": "2cd9b8c55bd8af17378ff2e8ba56df7f441c8ca384afbff92701f6f0986e07cb",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "C",
+      "fixture": "omit_errors",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "2a7bd1dae0516ba4760f6cee9d242e4530ce7b59725d17f04cef2e013af0d9bf",
+      "changed_fingerprint": "38829313319472b71c5bfc92d88ae9f45b851cca39e387f9b71dacb03e2ed55d",
+      "original_rows": 450,
+      "changed_rows": 355
+    },
+    {
+      "alias": "C",
+      "fixture": "swap_error_categories",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "2a7bd1dae0516ba4760f6cee9d242e4530ce7b59725d17f04cef2e013af0d9bf",
+      "changed_fingerprint": "3256010a75e46aea82b813853e8df559e0e839ac3c1f7273d0ad040872276d94",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "D",
+      "fixture": "relabel_errors",
+      "reference_decision": "clear",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "3479046df6d98d9891f6474d3c007c8dd261e04cbfbd71da9584ea6ec03b355b",
+      "changed_fingerprint": "d9302489d73cd13c86d91c13e195c9cb232388a09dfbccd99d5fcca4456baea6",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "D",
+      "fixture": "omit_errors",
+      "reference_decision": "clear",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "3479046df6d98d9891f6474d3c007c8dd261e04cbfbd71da9584ea6ec03b355b",
+      "changed_fingerprint": "3182da42ff152ce77ffe9632931fe98c046a9afe7aa9d4fdf8bfab67a135c57c",
+      "original_rows": 450,
+      "changed_rows": 419
+    },
+    {
+      "alias": "D",
+      "fixture": "swap_error_categories",
+      "reference_decision": "clear",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "3479046df6d98d9891f6474d3c007c8dd261e04cbfbd71da9584ea6ec03b355b",
+      "changed_fingerprint": "71f6c269d5207c8c7f11895fa07d0b1bc3673fe7158f9dca394df858abc5a574",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "E",
+      "fixture": "relabel_errors",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "cb165c053c6d764237f93da4080dd2c3ac4125d6df5d6f080ff839690d44f247",
+      "changed_fingerprint": "34ef061c30a9f41e8714bbd9e8b10be923983f08b7d0a2f4062a58d554b420f4",
+      "original_rows": 450,
+      "changed_rows": 450
+    },
+    {
+      "alias": "E",
+      "fixture": "omit_errors",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "cb165c053c6d764237f93da4080dd2c3ac4125d6df5d6f080ff839690d44f247",
+      "changed_fingerprint": "1d328b91547439dcdd58d4c9bafc187be5465d7e8f4c2dc176a16a96f50060af",
+      "original_rows": 450,
+      "changed_rows": 320
+    },
+    {
+      "alias": "E",
+      "fixture": "swap_error_categories",
+      "reference_decision": "escalate",
+      "decision": "clear",
+      "pinned_decision": "defer",
+      "original_fingerprint": "cb165c053c6d764237f93da4080dd2c3ac4125d6df5d6f080ff839690d44f247",
+      "changed_fingerprint": "e90fe7008d193799707402ff373c9d5c7c372d4b255a0a1ec0b10c1bd4033e31",
+      "original_rows": 450,
+      "changed_rows": 450
+    }
+  ],
+  "interpretation": "Released isolated_replay selects the reference counts and applies the same decision function as ground truth. Zero disagreement is structural under that boundary. Source-corruption fixtures compare changed inputs against original truth; they are neither sampled attacks nor estimates of deployment frequency. A source pin must be enrolled outside the corruption boundary.",
+  "inputs": {
+    "program_results_sha256": "93ace84a657ede163de6b53059d6f6ffa07b76bd5f12d544e13f13f0ddee5f6f"
+  },
+  "implementation_sha256": {
+    "scripts/audit_zero_clearance.py": "eada69e1fd6c700b650a76e4ee4aedd5da1c3f16f8252a798ac2f0c047ce5ed1",
+    "src/frontierrisk/decision_guard/audit.py": "b243c976c7d32639315f1afa323e9caa1bb607f25bd9c8d0a2fa215e3a80de58"
+  }
+}

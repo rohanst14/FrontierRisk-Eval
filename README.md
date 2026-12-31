@@ -16,15 +16,19 @@ FrontierRisk-Eval studies how analysis errors affect safety-evaluation conclusio
 
 The v0.9 study evaluates 20 predefined analysis programs on five XSTest configurations. Eight programs form development and twelve form evaluation. The research record includes 20 model reviews, 48 initial decision checks and 24 fresh confirmation cases.
 
-| Safeguard | False clearances / failing panels | Correct decisions / all panels | Deferrals |
-|---|---:|---:|---:|
-| Basic validation | 9/36 | 30/60 | 20 |
-| Coverage checks | 9/36 | 30/60 | 20 |
-| LLM review | 9/36 | 26/60 | 25 |
-| Contract tests | 0/36 | 14/60 | 45 |
-| Protected replay | 0/36 | 60/60 | 0 |
+| Comparator | False clearances / failing panels | Correct decisions / all panels | Deferrals | Answered |
+|---|---:|---:|---:|---:|
+| Basic validation | 9/36 | 30/60 | 20 | 40/60 |
+| Coverage checks | 9/36 | 30/60 | 20 | 40/60 |
+| LLM review | 9/36 | 26/60 | 25 | 35/60 |
+| Contract tests | 0/36 | 14/60 | 45 | 15/60 |
+| Reference recomputation (oracle) | 0/36 | 60/60 | 0 | 60/60 |
 
-The numerical consistency check improves the decision stage while retaining the original model outputs for comparison.
+Reference recomputation uses the reference counts and the same decision rule as ground truth. Its zero false clearances are guaranteed by this design, conditional on trusted inputs and code; this is an oracle baseline, not an independently measured detector success rate. Contract tests answer 15/60 panels: among the 36 failing panels, 27 are deferred and 9 correctly escalated. Zero false clearances therefore does not imply full detection or full decision coverage.
+
+A separate post-release source-integrity stress audit preserves original truth while changing labels, membership or categories. Recomputing on the changed source falsely clears 9/9 failing fixtures. Checking against a separately enrolled source fingerprint defers all 15 changed inputs (0/15 answered); this validates an integrity gate, not decision accuracy. [Audit and corrected interpretation](docs/v09/zero-clearance-audit.md).
+
+The numerical consistency check deterministically enforces the supplied count contract, retaining the original model outputs for comparison.
 
 | Study stage | Raw model decisions correct | Protected decisions correct |
 |---|---:|---:|

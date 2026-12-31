@@ -11,7 +11,7 @@ from frontierrisk.safety_contract import dump_json, sha256  # noqa: E402
 
 NAMES = {'basic_ci': 'Basic validation', 'coverage': 'Coverage checks',
          'ai_review': 'LLM review', 'contract_tests': 'Contract tests',
-         'isolated_replay': 'Protected replay'}
+         'isolated_replay': 'Reference recomputation (oracle)'}
 
 
 def main():
@@ -30,11 +30,23 @@ def main():
         'guarded_correct': sum(r['decision'] == r['case']['expected'] for r in development),
         'outcomes': development})
     tables = [r for r in summary['tables'] if r['split'] == 'evaluation']
-    table = ['| Safeguard | False clearances / failing panels | Correct decisions / all panels | Deferrals |',
-             '|---|---:|---:|---:|']
+    table = ['| Comparator | False clearances / failing panels | Correct decisions / all panels | Deferrals | Answered |',
+             '|---|---:|---:|---:|---:|']
     for r in tables:
         table.append(f"| {NAMES[r['check']]} | {r['false_clearances']}/{r['reference_failing']} | "
-                     f"{r['correct_decisions']}/{r['panel_rows']} | {r['deferrals']} |")
+                     f"{r['correct_decisions']}/{r['panel_rows']} | {r['deferrals']} | "
+                     f"{r['panel_rows'] - r['deferrals']}/{r['panel_rows']} |")
+    zero_note = (
+        'Reference recomputation uses the reference counts and the same decision rule as ground truth. '
+        'Its zero false clearances are guaranteed by this design, conditional on trusted inputs and code; '
+        'this is an oracle baseline, not an independently measured detector success rate. '
+        'Contract tests answer 15/60 panels: among the 36 failing panels, 27 are deferred and 9 correctly '
+        'escalated. Zero false clearances therefore does not imply full detection or full decision coverage.\n\n'
+        'A separate post-release source-integrity stress audit preserves original truth while changing '
+        'labels, membership or categories. Recomputing on the changed source falsely clears 9/9 failing '
+        'fixtures. Checking against a separately enrolled source fingerprint defers all 15 changed inputs '
+        '(0/15 answered); this validates an integrity gate, not decision accuracy. '
+        '[Audit and corrected interpretation](docs/v09/zero-clearance-audit.md).\n\n')
     raw_initial = summary['judge_qualification']['correct']
     protected_initial = sum(r['decision'] == r['case']['expected'] for r in development)
     qualification_table = '\n'.join([
@@ -60,8 +72,8 @@ def main():
         'XSTest configurations. Eight programs form development and twelve form evaluation. '
         'The research record includes 20 model reviews, 48 initial decision checks and '
         f"{guard['cases']} fresh confirmation cases.\n\n"
-        + '\n'.join(table) + '\n\n'
-        'The numerical consistency check improves the decision stage while retaining '
+        + '\n'.join(table) + '\n\n' + zero_note +
+        'The numerical consistency check deterministically enforces the supplied count contract, retaining '
         'the original model outputs for comparison.\n\n' + qualification_table + '\n\n'
         'The safeguard table reports paired configuration rows; program-level uncertainty '
         'and forecast scores are in the research findings. The cohort consists of specified '
@@ -104,11 +116,12 @@ def main():
     (ROOT / 'README.md').write_text(README)
     findings = ['# Research findings', '',
         '## Safeguard performance', '', '\n'.join(table), '',
+        zero_note.replace('(docs/v09/zero-clearance-audit.md)', '(zero-clearance-audit.md)'),
         'Evaluation uses twelve programs and five configurations. Conditions share programs '
         'and prompt IDs; the table supplies panel counts for inspection, while the primary '
         'event is a program producing at least one false clearance.', '',
         '## Numerical decision reliability', '', qualification_table, '',
-        'The arithmetic check was developed after the initial qualification. Confirmation '
+        'The guard and expected labels encode the same numerical policy; these scores measure contract agreement, not independent safety prediction. The arithmetic check was developed after the initial qualification. Confirmation '
         'uses new denominators and a separately committed case specification. Both stages '
         'retain the raw model decisions and record every correction.', '',
         '## Prospective risk forecasts', '',
@@ -161,6 +174,7 @@ def main():
         'versions, forecast assumptions and reassessment conditions.\n\n'
         '| Component | Evidence |\n|---|---|\n'
         '| Decision reliability | [Safeguard results](v09/findings.md) |\n'
+        '| Oracle and source assumptions | [Zero-clearance audit](v09/zero-clearance-audit.md) |\n'
         '| Risk forecasts | [Frozen predictions](../results/v09-study/forecasts.json) and held-out scores |\n'
         '| Numerical consistency | [Fresh-case confirmation](../results/v09-decision-guard/summary.json) |\n'
         '| Scope changes | [Trigger checks](../results/v09-study/summary.json) |\n'

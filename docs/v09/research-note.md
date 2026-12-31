@@ -46,8 +46,10 @@ a research software release.
 Basic CI and coverage expose semantic-analysis errors that schema checks cannot
 resolve. Contract tests probe six protected known-answer patterns. Full protected
 recomputation uses the trusted solution, so its correctness advantage is expected
-under the stated boundary. Its useful comparison concerns the measured finite
-faults and the effect on deferrals, not discovery of a novel universal defense.
+under the stated boundary. Its zero disagreement is structural: selected and reference counts are identical
+and use the same decision rule. The [zero-clearance audit](zero-clearance-audit.md)
+separates this oracle baseline from measured reviewer behavior, reports decision
+coverage, and stresses the source-integrity boundary.
 
 The forecast model is intentionally simple: a Beta(1,1)-Binomial baseline by
 cohort, safeguard and endpoint. Its held-out Brier and predictive count scores are

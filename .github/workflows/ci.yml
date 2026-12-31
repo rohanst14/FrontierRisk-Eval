@@ -30,6 +30,8 @@ jobs:
       - name: Verify asymmetric contract-test repair
         if: hashFiles('results/v09-contract-checks/checksums.json') != ''
         run: python scripts/check_contract_coverage.py --verify
+      - name: Verify oracle accounting and source-integrity stress audit
+        run: python scripts/audit_zero_clearance.py --verify
       # Historical manifests bind the complete v0.7 source-file set and hashes.
       # Test current assurance code above; replay historical evidence with its
       # immutable implementation instead of weakening those provenance checks.
