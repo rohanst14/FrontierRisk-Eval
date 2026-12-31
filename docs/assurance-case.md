@@ -5,6 +5,7 @@ The v0.9 case links evaluation claims to retained evidence, source and model ver
 | Component | Evidence |
 |---|---|
 | Decision reliability | [Safeguard results](v09/findings.md) |
+| Oracle and source assumptions | [Zero-clearance audit](v09/zero-clearance-audit.md) |
 | Risk forecasts | [Frozen predictions](../results/v09-study/forecasts.json) and held-out scores |
 | Numerical consistency | [Fresh-case confirmation](../results/v09-decision-guard/summary.json) |
 | Scope changes | [Trigger checks](../results/v09-study/summary.json) |

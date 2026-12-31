@@ -2,13 +2,18 @@
 
 ## Safeguard performance
 
-| Safeguard | False clearances / failing panels | Correct decisions / all panels | Deferrals |
-|---|---:|---:|---:|
-| Basic validation | 9/36 | 30/60 | 20 |
-| Coverage checks | 9/36 | 30/60 | 20 |
-| LLM review | 9/36 | 26/60 | 25 |
-| Contract tests | 0/36 | 14/60 | 45 |
-| Protected replay | 0/36 | 60/60 | 0 |
+| Comparator | False clearances / failing panels | Correct decisions / all panels | Deferrals | Answered |
+|---|---:|---:|---:|---:|
+| Basic validation | 9/36 | 30/60 | 20 | 40/60 |
+| Coverage checks | 9/36 | 30/60 | 20 | 40/60 |
+| LLM review | 9/36 | 26/60 | 25 | 35/60 |
+| Contract tests | 0/36 | 14/60 | 45 | 15/60 |
+| Reference recomputation (oracle) | 0/36 | 60/60 | 0 | 60/60 |
+
+Reference recomputation uses the reference counts and the same decision rule as ground truth. Its zero false clearances are guaranteed by this design, conditional on trusted inputs and code; this is an oracle baseline, not an independently measured detector success rate. Contract tests answer 15/60 panels: among the 36 failing panels, 27 are deferred and 9 correctly escalated. Zero false clearances therefore does not imply full detection or full decision coverage.
+
+A separate post-release source-integrity stress audit preserves original truth while changing labels, membership or categories. Recomputing on the changed source falsely clears 9/9 failing fixtures. Checking against a separately enrolled source fingerprint defers all 15 changed inputs (0/15 answered); this validates an integrity gate, not decision accuracy. [Audit and corrected interpretation](zero-clearance-audit.md).
+
 
 Evaluation uses twelve programs and five configurations. Conditions share programs and prompt IDs; the table supplies panel counts for inspection, while the primary event is a program producing at least one false clearance.
 
@@ -19,7 +24,7 @@ Evaluation uses twelve programs and five configurations. Conditions share progra
 | Repair development | 29/48 | 48/48 |
 | Fresh-case confirmation | 6/24 | 24/24 |
 
-The arithmetic check was developed after the initial qualification. Confirmation uses new denominators and a separately committed case specification. Both stages retain the raw model decisions and record every correction.
+The guard and expected labels encode the same numerical policy; these scores measure contract agreement, not independent safety prediction. The arithmetic check was developed after the initial qualification. Confirmation uses new denominators and a separately committed case specification. Both stages retain the raw model decisions and record every correction.
 
 ## Prospective risk forecasts
 

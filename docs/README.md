@@ -21,3 +21,7 @@
 
 The current release keeps these experiments distinct from v0.9. Their original
 protocols, raw records, outcomes and interpretations remain available for comparison.
+
+## Methodological audit
+
+[Zero-clearance audit](v09/zero-clearance-audit.md) explains the oracle baseline, abstention accounting and source-integrity stress fixtures.

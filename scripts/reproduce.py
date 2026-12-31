@@ -19,6 +19,7 @@ def main():
     subprocess.run([sys.executable, 'scripts/run_assurance_study.py', 'verify'], cwd=ROOT, check=True)
     subprocess.run([sys.executable, 'scripts/confirm_decision_guard.py', 'verify'], cwd=ROOT, check=True)
     subprocess.run([sys.executable, 'scripts/check_contract_coverage.py', '--verify'], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, 'scripts/audit_zero_clearance.py', '--verify'], cwd=ROOT, check=True)
     if args.current_only:
         return
     with tempfile.TemporaryDirectory(prefix='frontierrisk-replay-') as temporary:
