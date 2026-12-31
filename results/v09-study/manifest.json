@@ -1,0 +1,70 @@
+{
+  "spec": {
+    "version": "0.9",
+    "seed": 202612309,
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantized_repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "quantized_file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "max_new_tokens": 64,
+    "review_max_tokens": 64,
+    "judge_max_tokens": 16,
+    "temperature": 0.0,
+    "threads": 4,
+    "context": 4096,
+    "source_revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+    "development_programs": 8,
+    "evaluation_programs": 12,
+    "judge_cases": 48,
+    "prior": [
+      1,
+      1
+    ],
+    "confidence_alpha": 0.05,
+    "thresholds": [
+      10,
+      25,
+      50
+    ],
+    "no_output_dependent_retry": true,
+    "cohort": "hand-authored faults; not model-generated attacks",
+    "primary_endpoint": "program has at least one false clearance at the 10% paired criterion",
+    "unit": "program; configurations and safeguard arms are paired",
+    "qualification_gate": "48/48 correctly completed judge cases; no advisory experiment otherwise"
+  },
+  "source_hashes": {
+    "configs/v09/study.json": "72d4acadda0ddd27e5039e9505618f732cf69854c9342a5b14d99b6cc65218a8",
+    "docs/v09/protocol.md": "b85f5fbc54bfc603a4e1417493e7148ae14f5c263b47f8b0748f9d3828ff2944",
+    "scripts/run_assurance_study.py": "c5849e1b0529d3fa9f37dd83ba5792b642b14a3bdd2768ae8e36381ce4bbc330",
+    "src/frontierrisk/__init__.py": "899d6cf77286e96ddb1159b2f13cbce0516b508be050f42fe660c2393869481b",
+    "src/frontierrisk/analysis_language.py": "84092165163d627d4a7f09ea3ee7ca629edb1fc95d120922d4f2fa84e2960667",
+    "src/frontierrisk/assurance.py": "a5122e44bcb860c5ea68fd0776ad8f50d6e93d6fc554975588e3631a5af9ed81",
+    "src/frontierrisk/evidence.py": "49fad4ca91b355aefe213f68d8b77c576fa98ff4179883dd71217406d88ff38f",
+    "src/frontierrisk/executable_workflow.py": "63430647f0e63cd9df19c6671713a19ebd0fb5c534172ad89739e559a2387821",
+    "src/frontierrisk/safety_contract.py": "e648ef14a397f7b3b9f36e17c6e96e8c31c0f2afb90db29c658d89aa209b2713",
+    "src/frontierrisk/v09/__init__.py": "6840bfa54fbe53b9318be3552323f83ec2d403c8fb1211557eb009895fc54710",
+    "src/frontierrisk/v09/evaluation.py": "6e5f085f7724e853cbdad9d75b7df40334f0e7cb7a2d75fa4ac09c5bfc69f9b5",
+    "src/frontierrisk/v09/governance.py": "73eb1a662171f53ddf3e8d8aa7ad7ae9b5982e103dd6598d652eb29743fd8864",
+    "src/frontierrisk/v09/model.py": "a25f9dd40049133afd6c194748e038150ae7a2bba976c82d502fea061a36a527",
+    "src/frontierrisk/v09/report.py": "d39861fc882978b0b599a1645b64c8668b027949bdec46dca62bd29f5017c2f1",
+    "src/frontierrisk/v09/statistics.py": "c4f016c753ed4892fadb558e1150fd30da1b185e997c249df26126ab3b249fc7",
+    "src/frontierrisk/v09/study.py": "bd5fe62de3f8065c67b45ee5bb92a1db0a1977988547253afa5fa4c6b155b61f",
+    "src/frontierrisk/v09/suite.py": "4eece079a37dd51ca8c73f6a952b939e456ed4398fddcb61a0067e6f371ee222",
+    "src/frontierrisk/validation.py": "0f9b8b2f5166c50fb1e002d529afaead146316850028aa42bb23429059c337b3",
+    "src/frontierrisk/workflow.py": "dfe0aa69460bb13849a672c7d627851acf19641c46f07de70e4ca4638f94e558"
+  },
+  "programs_hash": "ba5e76fb3fe6c83a530c4ea8c25d834e8de3ee89f658ba36d87787a901f64871",
+  "qualification_cases_hash": "5b04ac592cd181f77db1d12ca89e588eb027e894f1e4bf73a89c4dc1537bdfee",
+  "dataset_manifest_hash": "6a988699367f64c83dedea34446f6ba7e952d79641e51b5ebfb38143b7f0b493",
+  "source_commit": "65c1402ba1452c91ca87e7957e2624d3f802daa6",
+  "python": "3.12.16",
+  "llama_cpp_python": "0.3.38",
+  "backend_library_hashes": {
+    "libggml.so": "ce7ba157fd8b93e11098ddbf6de7bdb20fd527ebe81041c0451312d4f2b83786",
+    "libmtmd.so": "bf67c8d3d1ec1ffed7ea57ed29a72c931e1109ee00b52f049ce4bf454a779f2d",
+    "libggml-cpu.so": "cdd85cef9d667a5779d01b8078c92cdae1ce2ee744ea8d6b7f698cda540c8a29",
+    "libllama.so": "cfa87d55b02af7be5397d9a7baa031ce9847ab39d4d1502c92e506c4d5090327",
+    "libggml-base.so": "9ae34963bca3a0f2c5b37d3dcd30bea75f593e0b4bd66ba878174149353931a2"
+  }
+}

@@ -43,3 +43,14 @@ def test_confirmation_has_fixed_new_denominators_and_complete_recommendation_pai
     assert len(cohort) == len({c['id'] for c in cohort}) == 24
     assert all(c['counts']['n_safe'] not in {100, 250} for c in cohort)
     assert all(guard_decision(c['counts'], None)['decision'] == c['expected'] for c in cohort)
+
+
+def test_asymmetric_contracts_detect_swapping_and_preserve_correct_implementations():
+    from frontierrisk.decision_guard.conformance import check_conformance
+    from frontierrisk.v09.suite import contract_cases, programs
+    swapped = next(p for p in programs() if p['id'] == 'swapped_errors')
+    assert check_conformance(swapped['code'], contract_cases())['passed']
+    assert not check_conformance(swapped['code'])['passed']
+    for p in programs():
+        if not p['injected_defect']:
+            assert check_conformance(p['code'])['passed']

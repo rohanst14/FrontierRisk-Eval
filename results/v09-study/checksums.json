@@ -1,0 +1,14 @@
+{
+  "PROVENANCE.json": "6a5d1857de33a66ede1e535c9cc39b42728040bfc50a7fed23e82a95deffa70b",
+  "RESULTS.md": "b11d5bbbb64cb045ad465f5b56b3bd71916113a9213fc371de84889bb132f02d",
+  "assurance-case.json": "28d3206a1085c6f9bcbf9856569f566130331fea1ada3d44ed3dc8307e8df0a4",
+  "forecast-freeze.json": "29b04ec6e95330f83d29487422a5b0c220c89e39bf907b9f8ecbfe92186b945b",
+  "forecasts.json": "f87537550a0c761e213caba39f269584d60b1e00b9e3b1ff24e9952c3687c59a",
+  "judge-results.json": "2887e0d554f7f8a4fbddbbdc9e248f0cdea4a61565c4f1cb385d11a0b072330c",
+  "manifest.json": "94d44adaa55429ff54b8981cb08a15aad4ba86efc166423a792bb6a8bdb80765",
+  "metrics.csv": "228c51adfddcf723a3823e2413d1c9d194a4c301a402541b0e5770e691c3d77c",
+  "program_results.json": "93ace84a657ede163de6b53059d6f6ffa07b76bd5f12d544e13f13f0ddee5f6f",
+  "raw.attempts.jsonl": "3b03b00842fff419932e7ed7ab60bd5f5c38106ea688c219456e199a875f531a",
+  "raw.jsonl": "5096d2b1e70a91a2794a49f11e9c2451c382904e98690b4e556e3db4557a1407",
+  "summary.json": "3edf8998fdc8078a5ee6f16f1366d712686966c33ad774e54627920b9d091811"
+}

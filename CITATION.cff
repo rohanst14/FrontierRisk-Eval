@@ -1,17 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this research software or its retained experiment artifacts, please cite it and the upstream datasets."
 type: software
-title: "FrontierRisk-Eval: Risk Modeling and Safety Assurance for AI Research Agents"
+title: "FrontierRisk-Eval: Evidence Integrity and Risk-Aware Assurance for AI Evaluation"
 authors:
   - name: "FrontierRisk-Eval contributors"
-version: 0.7.0
-date-released: 2026-12-22
+version: 0.9.0
+date-released: 2026-12-30
 repository-code: "https://github.com/rohanst14/FrontierRisk-Eval"
 license: MIT
 abstract: >-
-  A research project on decision reliability and evidence sufficiency in
-  AI-assisted safety evaluations. The existing bounded study uses public
-  human-annotated XSTest response metadata, a local open-weight model, controlled
-  analysis authority and protected replay. Proposed risk modeling and assurance
-  validation remain future work; the project does not establish deployment safety
-  or frontier-risk reduction. Dataset metadata retain upstream terms.
+  A reproducible study of evaluation integrity, safeguard trade-offs and risk
+  forecasting. It combines published XSTest annotation metadata, real local
+  model reviews of a predefined fault cohort, prospective risk forecasts and
+  an evidence-linked assurance case. Dataset metadata retain upstream terms.

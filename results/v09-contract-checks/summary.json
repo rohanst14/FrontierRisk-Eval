@@ -1,0 +1,15 @@
+{
+  "evidence_type": "Post-study engineering repair validation; no new model calls",
+  "faults": 16,
+  "controls": 4,
+  "original_faults_rejected": 15,
+  "expanded_faults_rejected": 16,
+  "original_controls_accepted": 4,
+  "expanded_controls_accepted": 4,
+  "repaired_misses": [
+    "swapped_errors"
+  ],
+  "original_patterns": 6,
+  "expanded_patterns": 10,
+  "scope": "Finite conformance test coverage on the known program cohort; asymmetric populations and errors expose count-swapping. This is repair-development validation, not independent confirmation."
+}

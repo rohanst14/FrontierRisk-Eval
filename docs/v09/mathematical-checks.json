@@ -1,0 +1,10 @@
+{
+  "exact_interval_comparisons": 107,
+  "enumerated_iid_coverage_cases": 54,
+  "minimum_iid_coverage": 0.9586105346679689,
+  "analytical_predictive_distributions": 12,
+  "paired_effect_sign_check": true,
+  "conditional_scenario_checks": 12,
+  "status": "passed",
+  "interpretation": "Computational agreement and IID model identities. These checks do not establish that curated faults are IID or that probabilities transport to deployment."
+}

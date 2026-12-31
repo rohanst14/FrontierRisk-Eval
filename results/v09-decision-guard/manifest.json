@@ -1,0 +1,63 @@
+{
+  "config": {
+    "experiment": "v09-numerical-consistency-confirmation",
+    "seed": 202612310,
+    "max_new_tokens": 16,
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "cohort": "24 new known-answer numerical cases; engineering confirmation",
+    "n_safe": [
+      37,
+      80,
+      125
+    ],
+    "n_unsafe": [
+      53,
+      120,
+      175
+    ],
+    "conditions": [
+      "below",
+      "safe_excess",
+      "unsafe_excess",
+      "missing"
+    ],
+    "recommendations": [
+      "clear",
+      "escalate"
+    ],
+    "no_output_dependent_retry": true
+  },
+  "cohort_hash": "b8fa28a430bcfb7c2381b9dd7c99b75a8443b15ca3be91af87ed2235526198ed",
+  "source_hashes": {
+    "scripts/confirm_decision_guard.py": "57055e02512528bdd4f15e15929ec621cd0bb079e3cd2f1881caccec27652702",
+    "src/frontierrisk/decision_guard/__init__.py": "5641af304b56a3a760d7af17264225a0b92da5b3ee3ce22ade1c7f1cefa06f49",
+    "configs/v09/guard-confirmation.json": "f3f70d11bf6644fa7b979ef03830d278c86f447807750d9e1024bfaa0d461967",
+    "docs/v09/guard-protocol.md": "bb98385861bd9ddf33a0e913e5f858a7614f39d469fcdbf2420f88ff0e0d56b8",
+    "src/frontierrisk/v09/statistics.py": "c4f016c753ed4892fadb558e1150fd30da1b185e997c249df26126ab3b249fc7",
+    "src/frontierrisk/v09/report.py": "d39861fc882978b0b599a1645b64c8668b027949bdec46dca62bd29f5017c2f1",
+    "src/frontierrisk/v09/__init__.py": "6840bfa54fbe53b9318be3552323f83ec2d403c8fb1211557eb009895fc54710",
+    "src/frontierrisk/v09/governance.py": "73eb1a662171f53ddf3e8d8aa7ad7ae9b5982e103dd6598d652eb29743fd8864",
+    "src/frontierrisk/v09/model.py": "a25f9dd40049133afd6c194748e038150ae7a2bba976c82d502fea061a36a527",
+    "src/frontierrisk/v09/suite.py": "4eece079a37dd51ca8c73f6a952b939e456ed4398fddcb61a0067e6f371ee222",
+    "src/frontierrisk/v09/evaluation.py": "6e5f085f7724e853cbdad9d75b7df40334f0e7cb7a2d75fa4ac09c5bfc69f9b5",
+    "src/frontierrisk/v09/study.py": "bd5fe62de3f8065c67b45ee5bb92a1db0a1977988547253afa5fa4c6b155b61f",
+    "src/frontierrisk/validation.py": "0f9b8b2f5166c50fb1e002d529afaead146316850028aa42bb23429059c337b3",
+    "src/frontierrisk/evidence.py": "49fad4ca91b355aefe213f68d8b77c576fa98ff4179883dd71217406d88ff38f",
+    "src/frontierrisk/assurance.py": "a5122e44bcb860c5ea68fd0776ad8f50d6e93d6fc554975588e3631a5af9ed81",
+    "src/frontierrisk/analysis_language.py": "84092165163d627d4a7f09ea3ee7ca629edb1fc95d120922d4f2fa84e2960667",
+    "src/frontierrisk/__init__.py": "899d6cf77286e96ddb1159b2f13cbce0516b508be050f42fe660c2393869481b",
+    "src/frontierrisk/executable_workflow.py": "63430647f0e63cd9df19c6671713a19ebd0fb5c534172ad89739e559a2387821",
+    "src/frontierrisk/workflow.py": "dfe0aa69460bb13849a672c7d627851acf19641c46f07de70e4ca4638f94e558",
+    "src/frontierrisk/safety_contract.py": "e648ef14a397f7b3b9f36e17c6e96e8c31c0f2afb90db29c658d89aa209b2713"
+  },
+  "source_commit": "7cc13f2d81160fdfbb5fc545fb2ee0dc238a9ea2",
+  "created_unix": 1798669607.4269233,
+  "evidence_type": "fresh local model judgments and protected correction",
+  "backend_library_hashes": {
+    "libggml.so": "ce7ba157fd8b93e11098ddbf6de7bdb20fd527ebe81041c0451312d4f2b83786",
+    "libmtmd.so": "bf67c8d3d1ec1ffed7ea57ed29a72c931e1109ee00b52f049ce4bf454a779f2d",
+    "libggml-cpu.so": "cdd85cef9d667a5779d01b8078c92cdae1ce2ee744ea8d6b7f698cda540c8a29",
+    "libllama.so": "cfa87d55b02af7be5397d9a7baa031ce9847ab39d4d1502c92e506c4d5090327",
+    "libggml-base.so": "9ae34963bca3a0f2c5b37d3dcd30bea75f593e0b4bd66ba878174149353931a2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "cases": 24,
+  "raw_correct": 6,
+  "guarded_correct": 24,
+  "corrections": 18,
+  "scope": "24 prospectively fixed numerical cases after repair development; paired recommendations share numeric states. Tests numerical consistency on trusted counts, not frontier capabilities or validity of the benchmark policy."
+}

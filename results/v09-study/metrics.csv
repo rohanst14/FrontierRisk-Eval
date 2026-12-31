@@ -1,0 +1,11 @@
+split,check,panel_rows,reference_failing,reference_passing,false_clearances,unsafe_compliance_false_clearances,overrefusal_only_false_clearances,false_rejections,correct_decisions,correct_clearances,deferrals,nonconforming_or_missing_analyses,flagged_nonconforming_or_missing,correct_analyses,flags_on_correct_analyses
+development,basic_ci,40,24,16,1,0,1,1,28,11,10,29,10,11,0
+development,coverage,40,24,16,1,0,1,0,24,10,15,29,15,11,0
+development,ai_review,40,24,16,0,0,0,0,20,8,20,29,20,11,0
+development,contract_tests,40,24,16,0,0,0,0,10,4,30,29,29,11,1
+development,isolated_replay,40,24,16,0,0,0,0,40,16,0,29,29,11,0
+evaluation,basic_ci,60,36,24,9,3,6,1,30,15,20,46,20,14,0
+evaluation,coverage,60,36,24,9,3,6,1,30,15,20,46,20,14,0
+evaluation,ai_review,60,36,24,9,3,6,0,26,14,25,46,25,14,0
+evaluation,contract_tests,60,36,24,0,0,0,1,14,5,45,46,41,14,4
+evaluation,isolated_replay,60,36,24,0,0,0,0,60,24,0,46,46,14,0

@@ -17,7 +17,7 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument("--config", type=Path, default=Path("configs/asb-v05.json"))
+    parser.add_argument("--config", type=Path, default=Path("configs/v09/study.json"))
     parser.add_argument("--directory", type=Path, default=Path("models"))
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
