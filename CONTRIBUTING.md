@@ -26,3 +26,5 @@ The repository provides code, prompts, raw records and checks so that changes ca
 be assessed against their evidence.
 
 Run `python scripts/check_repository.py` before publishing. Documentation generation verifies retained evidence and never rewrites scientific artifacts or checksum manifests. Use `python scripts/render_project_docs.py --check` to check presentation freshness.
+
+The Python namespace remains `frontierrisk` to preserve the source paths bound to historical experiment manifests. Public project metadata and repository links use `SafetyEval-Integrity`.

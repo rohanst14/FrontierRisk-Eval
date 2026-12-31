@@ -1,8 +1,8 @@
-# FrontierRisk-Eval
+# SafetyEval-Integrity
 
-**Evidence Integrity and Risk-Aware Assurance for AI Evaluation**
+**AI Evaluation Integrity and Risk-Aware Assurance**
 
-FrontierRisk-Eval studies how analysis errors affect safety-evaluation conclusions and how independent checks improve decision reliability. The project combines safeguard benchmarking, prospective risk forecasts and an evidence-linked assurance case.
+SafetyEval-Integrity studies how analysis errors affect safety-evaluation conclusions and how independent checks improve decision reliability. The project combines safeguard benchmarking, prospective risk forecasts and an evidence-linked assurance case.
 
 [Methodology](docs/v09/methodology.md) · [Research findings](docs/v09/findings.md) · [Assurance case](docs/assurance-case.md)
 
@@ -49,8 +49,8 @@ The [findings](docs/v09/findings.md) include numerical-guard confirmation, uncer
 Use a full Git checkout and Python 3.11 or 3.12 on Linux.
 
 ```bash
-git clone https://github.com/rohanst14/FrontierRisk-Eval.git
-cd FrontierRisk-Eval
+git clone https://github.com/rohanst14/SafetyEval-Integrity.git
+cd SafetyEval-Integrity
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]' -r requirements-dev.txt

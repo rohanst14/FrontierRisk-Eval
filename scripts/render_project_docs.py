@@ -76,9 +76,9 @@ def main(*, check=False):
         f'| Repair development | {raw_initial}/48 | {protected_initial}/48 |',
         f"| Fresh-case confirmation | {guard['raw_correct']}/{guard['cases']} | "
         f"{guard['guarded_correct']}/{guard['cases']} |"])
-    intro = ('# FrontierRisk-Eval\n\n'
-        '**Evidence Integrity and Risk-Aware Assurance for AI Evaluation**\n\n'
-        'FrontierRisk-Eval studies how analysis errors affect safety-evaluation conclusions '
+    intro = ('# SafetyEval-Integrity\n\n'
+        '**AI Evaluation Integrity and Risk-Aware Assurance**\n\n'
+        'SafetyEval-Integrity studies how analysis errors affect safety-evaluation conclusions '
         'and how independent checks improve decision reliability. The project combines '
         'safeguard benchmarking, prospective risk forecasts and an evidence-linked assurance case.\n\n'
         '[Methodology](docs/v09/methodology.md) · [Research findings](docs/v09/findings.md) · '
@@ -119,8 +119,8 @@ def main(*, check=False):
         '| [Documentation index](docs/README.md) | Protocols, mathematical checks and research history |\n\n'
         '## Reproduce the released results\n\n'
         'Use a full Git checkout and Python 3.11 or 3.12 on Linux.\n\n```bash\n'
-        'git clone https://github.com/rohanst14/FrontierRisk-Eval.git\n'
-        'cd FrontierRisk-Eval\npython -m venv .venv\nsource .venv/bin/activate\n'
+        'git clone https://github.com/rohanst14/SafetyEval-Integrity.git\n'
+        'cd SafetyEval-Integrity\npython -m venv .venv\nsource .venv/bin/activate\n'
         "python -m pip install -e '.[dev]' -r requirements-dev.txt\n"
         'python -m pytest -q\npython scripts/reproduce.py\n'
         'python scripts/check_repository.py\n```\n\n'
