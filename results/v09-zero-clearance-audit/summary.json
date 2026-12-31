@@ -273,6 +273,6 @@
   },
   "implementation_sha256": {
     "scripts/audit_zero_clearance.py": "eada69e1fd6c700b650a76e4ee4aedd5da1c3f16f8252a798ac2f0c047ce5ed1",
-    "src/frontierrisk/decision_guard/audit.py": "b243c976c7d32639315f1afa323e9caa1bb607f25bd9c8d0a2fa215e3a80de58"
+    "src/frontierrisk/decision_guard/audit.py": "0d8836181ee88c8dca9d17d6177bd29bae0d4a3fb5554e8119a635e031f25296"
   }
 }

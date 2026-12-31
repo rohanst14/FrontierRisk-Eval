@@ -78,6 +78,11 @@ def main():
         'The safeguard table reports paired configuration rows; program-level uncertainty '
         'and forecast scores are in the research findings. The cohort consists of specified '
         'engineering faults and correct controls.\n\n'
+        'Fixed-decision rescoring against the second annotator changes configuration D from clear to escalate; '
+        'reference recomputation then has 12 false clearances across 48 failing panel rows. '
+        'This is label sensitivity, not a new execution trial. '
+        '[Research-design review](docs/v09/research-review.md) reports annotation, fault-family '
+        'and small-sample statistical sensitivity.\n\n'
         '## Documentation\n\n'
         '| Resource | Description |\n|---|---|\n'
         '| [Methodology](docs/v09/methodology.md) | Dataset, design, model settings and statistical methods |\n'
@@ -125,13 +130,13 @@ def main():
         'uses new denominators and a separately committed case specification. Both stages '
         'retain the raw model decisions and record every correction.', '',
         '## Prospective risk forecasts', '',
-        '| Safeguard | Cohort | Event | Predicted count | Observed count | Brier | Pooled baseline |',
-        '|---|---|---|---:|---:|---:|---:|']
+        '| Safeguard | Cohort | Event | Predicted count | Observed count | Brier | 0.5 baseline | Pooled baseline |',
+        '|---|---|---|---:|---:|---:|---:|---:|']
     for f in summary['forecast_scores']:
         if f['check'] == 'ai_review':
             findings.append(f"| {f['check']} | {'fault' if f['injected_defect_cohort'] else 'control'} | "
                 f"{f['endpoint']} | {f['predicted_count']:.2f} | {f['observed_count']} | "
-                f"{f['brier_score']:.4f} | {f['pooled_development_baseline_brier']:.4f} |")
+                f"{f['brier_score']:.4f} | {f['uninformative_baseline_brier']:.4f} | {f['pooled_development_baseline_brier']:.4f} |")
     findings += ['',
         'The forecasts were frozen after eight development reviews and before evaluation '
         'calls. The complete record includes predictive count ranges, uninformative '
@@ -147,6 +152,14 @@ def main():
         f"{conformance['original_faults_rejected']}/{conformance['faults']}; the added patterns expose "
         'the count-swapping blind spot. This is engineering repair validation on the known '
         'cohort, reported separately from the prospective model-review study.', '',
+        '## Research-design sensitivity', '',
+        'Configuration D changes to escalate under the second annotator. Rescoring fixed observed '
+        'decisions against that reference gives the oracle 12/48 false clearances. This is '
+        'alternate-reference scoring, not re-execution under alternate labels. The contract-test '
+        'comparison has four improved and zero worsened program events; the two-sided exact '
+        'discordance diagnostic is 0.125 (Holm diagnostic 0.375 across three non-oracle comparisons). '
+        'The curated, nonrandomized design does not support a confirmatory significance claim. '
+        'See the [research review](research-review.md) for family sensitivity and all corrections.', '',
         '## Assurance', '',
         f"All {len(summary['assurance_trigger_checks'])} specified change-trigger checks pass. "
         'The assurance case records scope, evidence, assumptions and remaining information '

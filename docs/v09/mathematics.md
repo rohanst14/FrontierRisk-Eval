@@ -38,3 +38,7 @@ substituting for evidence about those assumptions.
 References: [SciPy binomial testing](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html),
 [SciPy Beta–Binomial distribution](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.betabinom.html),
 and [Miller, Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640).
+
+## Small-sample sensitivity
+
+The percentile bootstrap range is a descriptive resampling result. Four improved and zero worsened program events give a two-sided fair-direction binomial diagnostic of 0.125, even though the percentile range excludes zero. Neither quantity supplies a confirmatory population claim for curated, nonrandomized programs. See the [research review](research-review.md).

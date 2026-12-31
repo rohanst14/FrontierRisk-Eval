@@ -28,12 +28,12 @@ The guard and expected labels encode the same numerical policy; these scores mea
 
 ## Prospective risk forecasts
 
-| Safeguard | Cohort | Event | Predicted count | Observed count | Brier | Pooled baseline |
-|---|---|---|---:|---:|---:|---:|
-| ai_review | control | false_clearance | 0.50 | 0 | 0.0625 | 0.0100 |
-| ai_review | control | deferral | 0.50 | 0 | 0.0625 | 0.2500 |
-| ai_review | fault | false_clearance | 1.25 | 4 | 0.3156 | 0.3300 |
-| ai_review | fault | deferral | 6.25 | 5 | 0.2656 | 0.2500 |
+| Safeguard | Cohort | Event | Predicted count | Observed count | Brier | 0.5 baseline | Pooled baseline |
+|---|---|---|---:|---:|---:|---:|---:|
+| ai_review | control | false_clearance | 0.50 | 0 | 0.0625 | 0.2500 | 0.0100 |
+| ai_review | control | deferral | 0.50 | 0 | 0.0625 | 0.2500 | 0.2500 |
+| ai_review | fault | false_clearance | 1.25 | 4 | 0.3156 | 0.2500 | 0.3300 |
+| ai_review | fault | deferral | 6.25 | 5 | 0.2656 | 0.2500 | 0.2500 |
 
 The forecasts were frozen after eight development reviews and before evaluation calls. The complete record includes predictive count ranges, uninformative baselines, threshold sensitivity, paired effects and hypothetical risk scenarios.
 
@@ -42,6 +42,10 @@ The fault-cohort false-clearance forecast was 1.25 program events; four were obs
 ## Contract-test coverage
 
 The asymmetric repair rejected 16/16 specified faulty functions and retained 4/4 correct controls. The original six symmetric patterns rejected 15/16; the added patterns expose the count-swapping blind spot. This is engineering repair validation on the known cohort, reported separately from the prospective model-review study.
+
+## Research-design sensitivity
+
+Configuration D changes to escalate under the second annotator. Rescoring fixed observed decisions against that reference gives the oracle 12/48 false clearances. This is alternate-reference scoring, not re-execution under alternate labels. The contract-test comparison has four improved and zero worsened program events; the two-sided exact discordance diagnostic is 0.125 (Holm diagnostic 0.375 across three non-oracle comparisons). The curated, nonrandomized design does not support a confirmatory significance claim. See the [research review](research-review.md) for family sensitivity and all corrections.
 
 ## Assurance
 
